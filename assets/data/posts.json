@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "id": "posts",
+    "title": "文章数据",
+    "version": 1,
+    "createdAt": "2026-11-18T09:30:00+08:00",
+    "updatedAt": "2026-11-27T18:00:00+08:00"
+  },
+  "items": [
+    {
+      "id": "post-json-driven-site",
+      "slug": "json-driven-static-site",
+      "title": "把站点做成数据：一次 JSON 驱动的重构",
+      "excerpt": "为什么我把所有文案、作品和工具都挪进 JSON，并且只保留一个 CSS 入口和一个 JS 入口。",
+      "tags": [
+        "工程化",
+        "静态站点"
+      ],
+      "publishedAt": "2026-11-18T09:00:00+08:00",
+      "readingTime": 6,
+      "createdAt": "2026-11-18T09:00:00+08:00",
+      "updatedAt": "2026-11-18T09:30:00+08:00"
+    },
+    {
+      "id": "post-media-recorder",
+      "slug": "media-recorder-screen-capture",
+      "title": "用 MediaRecorder 在浏览器里录屏",
+      "excerpt": "getDisplayMedia 加上 MediaRecorder，足够做一个不上传文件的小型录屏工具。",
+      "tags": [
+        "Web API",
+        "工具"
+      ],
+      "publishedAt": "2026-11-17T21:30:00+08:00",
+      "readingTime": 5,
+      "createdAt": "2026-11-17T21:30:00+08:00",
+      "updatedAt": "2026-11-18T09:30:00+08:00"
+    },
+    {
+      "id": "post-old-hardware-server",
+      "slug": "old-hardware-minecraft-server",
+      "title": "旧硬件也能跑 Minecraft 服务器",
+      "excerpt": "一台 E3 1220L V2、4GB 内存的小机器，如何撑起一个二十人的原版生存服。",
+      "tags": [
+        "Minecraft",
+        "运维"
+      ],
+      "publishedAt": "2026-11-10T19:00:00+08:00",
+      "readingTime": 7,
+      "createdAt": "2026-11-10T19:00:00+08:00",
+      "updatedAt": "2026-11-18T09:30:00+08:00"
+    },
+    {
+      "id": "post-age-gate-joke",
+      "slug": "age-gate-joke",
+      "title": "一个满 18 岁才能看的页面",
+      "excerpt": "旧站里的一个搞恶页面：三个按钮，三种去向。现在只留下文字记录。",
+      "tags": [
+        "闲话",
+        "网页"
+      ],
+      "publishedAt": "2026-07-17T14:27:00+08:00",
+      "readingTime": 1,
+      "createdAt": "2026-07-17T14:27:00+08:00",
+      "updatedAt": "2026-07-17T14:27:00+08:00"
+    },
+    {
+      "id": "post-vmware-vt-x-troubleshooting",
+      "slug": "vmware-vt-x-troubleshooting",
+      "title": "VMware 打不开 VT-x：一次完整的排查记录",
+      "excerpt": "BIOS 里找不到 VT-x、关掉 VBS 又弄坏了 PIN，最后发现问题在桥接组件和嵌套虚拟化。记录整条排查路径和踩过的坑。",
+      "tags": [
+        "Windows",
+        "虚拟化",
+        "排错"
+      ],
+      "publishedAt": "2026-07-17T10:00:00+08:00",
+      "readingTime": 5,
+      "createdAt": "2026-07-17T10:00:00+08:00",
+      "updatedAt": "2026-07-17T10:00:00+08:00"
+    },
+    {
+      "id": "post-windows-shortcuts",
+      "slug": "windows-shortcuts",
+      "title": "Windows 快捷键大全",
+      "excerpt": "整理自微软文档的 Windows 11 快捷键清单，覆盖系统、窗口、文件资源管理器和任务栏，可以按关键词筛选。",
+      "tags": [
+        "Windows",
+        "快捷键",
+        "效率"
+      ],
+      "publishedAt": "2026-07-17T09:00:00+08:00",
+      "readingTime": 14,
+      "createdAt": "2026-07-17T09:00:00+08:00",
+      "updatedAt": "2026-07-17T09:00:00+08:00"
+    },
+    {
+      "id": "post-back-after-exams",
+      "slug": "back-after-exams",
+      "title": "停更一年之后，站点重新开始",
+      "excerpt": "高考结束后，我把旧站从结构到视觉重做了一遍。这篇说明停更的原因、这次改了什么，以及之后的更新节奏。",
+      "tags": [
+        "随笔",
+        "站务"
+      ],
+      "publishedAt": "2026-07-15T20:00:00+08:00",
+      "readingTime": 2,
+      "createdAt": "2026-07-15T20:00:00+08:00",
+      "updatedAt": "2026-07-15T20:00:00+08:00"
+    },
+    {
+      "id": "post-seo-basics",
+      "slug": "seo-basics",
+      "title": "SEO 入门：让搜索引擎找到你的网站",
+      "excerpt": "从关键词、标题、描述到 sitemap 和 robots.txt，整理一套能直接照着做的 SEO 基础流程。",
+      "tags": [
+        "SEO",
+        "前端",
+        "搜索引擎"
+      ],
+      "publishedAt": "2025-10-06T10:00:00+08:00",
+      "readingTime": 7,
+      "createdAt": "2025-10-06T10:00:00+08:00",
+      "updatedAt": "2025-10-06T10:00:00+08:00"
+    },
+    {
+      "id": "post-dll-explained",
+      "slug": "dll-explained",
+      "title": "DLL 是什么，缺了怎么修",
+      "excerpt": "DLL 是 Windows 的共享函数库。这篇讲清它的作用、为什么会缺失，以及安全的修复顺序。",
+      "tags": [
+        "Windows",
+        "系统",
+        "排错"
+      ],
+      "publishedAt": "2025-09-05T10:00:00+08:00",
+      "readingTime": 6,
+      "createdAt": "2025-09-05T10:00:00+08:00",
+      "updatedAt": "2025-09-05T10:00:00+08:00"
+    },
+    {
+      "id": "post-windows-guide",
+      "slug": "windows-guide",
+      "title": "Windows 使用指南：从基础操作到系统设置",
+      "excerpt": "从第一次开机、桌面和文件操作，到环境变量、注册表、组策略和远程访问。写给刚接触 Windows 的人，也写给想弄清系统设置的人。滚动更新。",
+      "tags": [
+        "Windows",
+        "教程",
+        "系统设置",
+        "入门"
+      ],
+      "publishedAt": "2025-01-30T10:00:00+08:00",
+      "readingTime": 40,
+      "createdAt": "2025-01-30T10:00:00+08:00",
+      "updatedAt": "2026-11-27T18:00:00+08:00"
+    },
+    {
+      "id": "post-flag-law-online-use",
+      "slug": "flag-law-online-use",
+      "title": "《国旗法》要点：网络上怎么正确使用国旗",
+      "excerpt": "把《国旗法》里和网络使用国旗有关的条款梳理一遍：哪些场景可以放心使用，哪些做法会损害国旗尊严，标准图案从哪里下载。",
+      "tags": [
+        "法律",
+        "网络"
+      ],
+      "publishedAt": "2024-02-28T09:00:00+08:00",
+      "readingTime": 4,
+      "createdAt": "2024-02-28T09:00:00+08:00",
+      "updatedAt": "2025-07-27T18:00:00+08:00"
+    }
+  ]
+}
