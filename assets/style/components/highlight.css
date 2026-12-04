@@ -1,0 +1,62 @@
+/* highlight.js theme for the site's dark code surface.
+   Code blocks keep the same dark ground in both page themes, so the token
+   colours are intentionally theme-independent. */
+
+.code-block .hljs {
+  background: transparent;
+  color: #f0eff7;
+}
+
+.code-block .hljs-comment,
+.code-block .hljs-quote {
+  color: #8e8aa5;
+  font-style: italic;
+}
+
+.code-block .hljs-keyword,
+.code-block .hljs-selector-tag,
+.code-block .hljs-literal,
+.code-block .hljs-doctag,
+.code-block .hljs-name,
+.code-block .hljs-strong {
+  color: #b0b8ff;
+}
+
+.code-block .hljs-string,
+.code-block .hljs-regexp,
+.code-block .hljs-addition,
+.code-block .hljs-attribute,
+.code-block .hljs-attr,
+.code-block .hljs-template-variable,
+.code-block .hljs-variable {
+  color: #b2e8fb;
+}
+
+.code-block .hljs-number,
+.code-block .hljs-symbol,
+.code-block .hljs-bullet,
+.code-block .hljs-link,
+.code-block .hljs-meta,
+.code-block .hljs-selector-pseudo,
+.code-block .hljs-selector-attr {
+  color: #b4d8ff;
+}
+
+.code-block .hljs-title,
+.code-block .hljs-title.class_,
+.code-block .hljs-title.function_,
+.code-block .hljs-section,
+.code-block .hljs-built_in,
+.code-block .hljs-type,
+.code-block .hljs-selector-class,
+.code-block .hljs-selector-id {
+  color: #b49cf8;
+}
+
+.code-block .hljs-deletion {
+  color: #ff9a9a;
+}
+
+.code-block .hljs-emphasis {
+  font-style: italic;
+}
