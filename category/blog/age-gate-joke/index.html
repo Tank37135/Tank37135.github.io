@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0a14">
+  <script data-theme-boot>
+    (function () {
+      try {
+        var t = localStorage.getItem("tank37135-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "light" ? "#f1f9fe" : "#0b0a14");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html { background: #0b0a14; }
+    html[data-theme="light"] { background: #f1f9fe; }
+  </style>
+  <title>一个满 18 岁才能看的页面 | Tank37135</title>
+  <meta name="description" content="旧站里的一个搞恶页面：三个按钮，三种去向。现在只留下文字记录。">
+  <meta name="author" content="Tank37135">
+  <link rel="canonical" href="https://tank37135.com/category/blog/age-gate-joke/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tank37135">
+  <meta property="og:title" content="一个满 18 岁才能看的页面">
+  <meta property="og:description" content="旧站里的一个搞恶页面：三个按钮，三种去向。现在只留下文字记录。">
+  <meta property="og:url" content="https://tank37135.com/category/blog/age-gate-joke/">
+  <meta property="og:image" content="https://tank37135.com/assets/img/LOGO/logo-1024x1024.png">
+  <link rel="icon" href="../../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../../assets/img/LOGO/logo-128x128.png">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+</head>
+
+<body data-page="article" data-section="blog" data-slug="age-gate-joke">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <div class="container" id="article-root">
+      <article class="article">
+        <a class="article__back" href="../">
+          <span class="icon icon--arrow-left" aria-hidden="true"></span>
+          <span>返回博客</span>
+        </a>
+        <header>
+          <h1 class="heading-2 article__title">一个满 18 岁才能看的页面</h1>
+          <div class="article__meta">
+            <time datetime="2026-07-17T14:27:00+08:00" aria-label="发布于 2026年7月17日">2026.07.17</time>
+            <span>·</span>
+            <span>1 分钟阅读</span>
+            <span>·</span>
+            <span>最后修改 2026年7月17日</span>
+          </div>
+          <div class="article__tags"><span class="chip chip--brand">闲话</span><span class="chip chip--brand">网页</span></div>
+        </header>
+        <div class="article__body rich-text">
+<div class="callout callout--warning"><span class="callout__icon" aria-hidden="true"><span class="icon icon--warning" aria-hidden="true"></span></span><div class="callout__body"><p class="callout__title">先说清楚</p><div class="callout__text">这是一个玩笑页面，不包含成人内容。原页面的外部链接可能已经失效。</div></div></div>
+<p>旧站里有一个单独的页面，打开后会先问你有没有满 18 岁。无论选哪个，都会跳到一个和问题无关的地方。</p>
+<h2 class="rich-heading" id="section-1">当时的三个选项<a class="rich-heading__anchor" href="#section-1" aria-label="链接到「当时的三个选项」">#</a></h2>
+<ul class="rich-list"><li><strong>已满 18 周岁</strong>：跳到一个视频链接。</li><li><strong>刚满 18 岁</strong>：跳到作业帮的下载页。</li><li><strong>未满 18 岁</strong>：跳到国家中小学智慧教育平台。</li></ul>
+<h2 class="rich-heading" id="section-2">为什么把它留下来<a class="rich-heading__anchor" href="#section-2" aria-label="链接到「为什么把它留下来」">#</a></h2>
+<p>这个页面的笑点在于：它把“年龄验证”做成了一个完全无意义的选择题。认真回答的人反而会被送到最不相关的地方。</p>
+<p>现在把这段文字收进博客，当作旧站的一个注脚。原页面不再单独维护。</p>
+        </div>
+        <footer class="article__footer"></footer>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="../../../assets/vendor/highlight/highlight.min.js"></script>
+  <script defer src="../../../assets/vendor/highlight/dos.min.js"></script>
+  <script defer src="../../../assets/vendor/highlight/powershell.min.js"></script>
+  <script type="module" src="../../../assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0a14">
+  <script data-theme-boot>
+    (function () {
+      try {
+        var t = localStorage.getItem("tank37135-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "light" ? "#f1f9fe" : "#0b0a14");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html { background: #0b0a14; }
+    html[data-theme="light"] { background: #f1f9fe; }
+  </style>
+  <title>旧硬件也能跑 Minecraft 服务器 | Tank37135</title>
+  <meta name="description" content="一台 E3 1220L V2、4GB 内存的小机器，如何撑起一个二十人的原版生存服。">
+  <meta name="author" content="Tank37135">
+  <link rel="canonical" href="https://tank37135.com/category/blog/old-hardware-minecraft-server/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tank37135">
+  <meta property="og:title" content="旧硬件也能跑 Minecraft 服务器">
+  <meta property="og:description" content="一台 E3 1220L V2、4GB 内存的小机器，如何撑起一个二十人的原版生存服。">
+  <meta property="og:url" content="https://tank37135.com/category/blog/old-hardware-minecraft-server/">
+  <meta property="og:image" content="https://tank37135.com/assets/img/LOGO/logo-1024x1024.png">
+  <link rel="icon" href="../../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../../assets/img/LOGO/logo-128x128.png">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+</head>
+
+<body data-page="article" data-section="blog" data-slug="old-hardware-minecraft-server">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <div class="container" id="article-root">
+      <article class="article">
+        <a class="article__back" href="../">
+          <span class="icon icon--arrow-left" aria-hidden="true"></span>
+          <span>返回博客</span>
+        </a>
+        <header>
+          <h1 class="heading-2 article__title">旧硬件也能跑 Minecraft 服务器</h1>
+          <div class="article__meta">
+            <time datetime="2026-11-10T19:00:00+08:00" aria-label="发布于 2026年11月10日">2026.11.10</time>
+            <span>·</span>
+            <span>7 分钟阅读</span>
+            <span>·</span>
+            <span>最后修改 2026年11月18日</span>
+          </div>
+          <div class="article__tags"><span class="chip chip--brand">Minecraft</span><span class="chip chip--brand">运维</span></div>
+        </header>
+        <div class="article__body rich-text">
+<p>潮汐回响跑在一台很旧的机器上：E3 1220L V2、两条 4GB DDR3、一块 500GB 的西部数据蓝盘。它不快，但足够稳定。</p>
+<h2 class="rich-heading" id="section-1">先确定边界<a class="rich-heading__anchor" href="#section-1" aria-label="链接到「先确定边界」">#</a></h2>
+<p>满载二十人、原版生存、少量辅助模组，是这台机器能接受的边界。与其追求更多插件，不如先把视距、模拟距离和备份策略调好。</p>
+<ul class="rich-list"><li>视距控制在 8 到 10 个区块</li><li>模拟距离不超过 6</li><li>每天固定时间备份存档</li><li>用 systemd 或计划任务保证崩溃后自动重启</li></ul>
+<h2 class="rich-heading" id="section-2">备份比优化更重要<a class="rich-heading__anchor" href="#section-2" aria-label="链接到「备份比优化更重要」">#</a></h2>
+<p>旧硬盘的故障率不低。与其花时间榨性能，不如把自动备份做扎实：本地一份、异机一份，保留最近七天的版本。</p>
+<h2 class="rich-heading" id="section-3">什么时候该升级<a class="rich-heading__anchor" href="#section-3" aria-label="链接到「什么时候该升级」">#</a></h2>
+<p>当 TPS 长期低于 18，或者内存频繁触发 GC，就该考虑升级了。先加内存，再换 CPU，最后才是硬盘。</p>
+<p>这台机器的意义不是性能，而是让一个小社区有一个固定的地方。硬件会老，存档和人的记忆不会。</p>
+        </div>
+        <footer class="article__footer"></footer>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="../../../assets/vendor/highlight/highlight.min.js"></script>
+  <script defer src="../../../assets/vendor/highlight/dos.min.js"></script>
+  <script defer src="../../../assets/vendor/highlight/powershell.min.js"></script>
+  <script type="module" src="../../../assets/js/main.js"></script>
+</body>
+
+</html>
