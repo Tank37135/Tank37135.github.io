@@ -1,134 +1,60 @@
 <!DOCTYPE html>
-<html lang="cn-zh">
+<html lang="zh-CN">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 你好像迷路啦</title>
-    <style>
-        * {
-            margin: 0;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0a14">
+  <script data-theme-boot>
+    (function () {
+      try {
+        var t = localStorage.getItem("tank37135-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         }
-
-        html {
-            font-size: clamp(16px, calc(0.8vw + 8px), 24px);
-        }
-
-        body {
-            background-color: #e6f2fe;
-            color: #7087a0;
-            font-family: "Segoe UI", "Microsoft YaHei", "微软雅黑", sans-serif;
-        }
-
-        h1 {
-            font-size: clamp(4rem, 15vw, 9rem);
-        }
-
-        div,
-        p,
-        h1,
-        span {
-            padding: 0.28rem 2rem 0.5rem 2rem;
-        }
-
-        .span1 {
-            font-size: 3rem;
-        }
-
-        .p1 {
-            font-size: 1.28rem;
-        }
-
-        .restart-btn {
-            display: none;
-            margin-top: 2rem;
-            margin-left: 2rem;
-            background: transparent;
-            color: #7087a0;
-            border: 1px solid rgba(112, 125, 160, 0.8);
-            padding: 0.6em 2em;
-            font-size: clamp(14px, 1.6vw, 20px);
-            font-family: inherit;
-            cursor: pointer;
-        }
-
-        .link {
-            font-size: clamp(14px, 1.6vw, 20px);
-            color: #7087a0;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(142, 158, 201, 0.8);
-        }
-
-        .restart-btn:hover {
-            background: rgba(255, 255, 255, 0.395);
-        }
-
-        .link:hover {
-            border-bottom-color: #7087a0;
-            ;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 6vh 6vw;
-            }
-
-            div,
-            p,
-            h1,
-            span {
-                padding: 0.28rem;
-            }
-
-            .restart-btn {
-                margin-left: 0.28rem;
-            }
-
-            .span1 {
-                font-size: 2rem;
-            }
-        }
-
-        #progress {
-            padding: 0;
-        }
-    </style>
+        document.documentElement.dataset.theme = t;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "light" ? "#f1f9fe" : "#0b0a14");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html { background: #0b0a14; }
+    html[data-theme="light"] { background: #f1f9fe; }
+  </style>
+  <meta name="robots" content="noindex">
+  <title>404 | Tank37135</title>
+  <meta name="description" content="你访问的页面不存在。">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 
+<body data-page="error">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header"></header>
 
-<body>
-    <h1>:&lpar;</h1>
-    <span class="span1">404 NOT FOUND</span>
-    <p class="p1">你的URL遇到问题，需要重新定向。我们只浪费你的一些时间，然后为你重定向。</p>
-    <div class="progress">
-        <span id="progress">0</span>% 完成
+  <main id="main" tabindex="-1" class="container">
+    <div class="error-page">
+      <p class="error-page__code" data-copy="error.code"></p>
+      <h1 class="heading-2 error-page__title" data-copy="error.title"></h1>
+      <p class="error-page__text body-3" data-copy="error.body"></p>
+      <p class="caption-5" data-copy="error.hint"></p>
+      <div class="error-page__actions">
+        <a class="btn btn--primary" href="/" data-copy="error.home"></a>
+        <a class="btn btn--secondary" href="/category/works/" data-copy="error.works"></a>
+      </div>
+      <svg class="error-page__art" viewBox="0 0 520 160" fill="none" stroke="currentColor" stroke-width="2"
+        aria-hidden="true">
+        <path d="M0 40c43-30 87-30 130 0s87 30 130 0 87-30 130 0 87 30 130 0" />
+        <path d="M0 85c43-30 87-30 130 0s87 30 130 0 87-30 130 0 87 30 130 0" />
+        <path d="M0 130c43-30 87-30 130 0s87 30 130 0 87-30 130 0 87 30 130 0" />
+      </svg>
     </div>
-    <p>如果要了解更多信息，可以搜索此错误：404_PAGE_NOT_FOUND</p>
-    <div>
-        有关此问题的详细信息和可能的解决方法，请访问<a class="link" href="https://Tank37135.com" target="_blank"
-            rel="noopener">https://Tank37135.com</a></div>
-    <button class="restart-btn" id="restartBtn" onclick="location.href='/'">
-        重新定向
-    </button>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="/assets/js/main.js"></script>
 </body>
-<script>
-    (function () {
-        const progressEl = document.getElementById('progress');
-        const restartBtn = document.getElementById('restartBtn');
-        let progress = 0;
-
-        const timer = setInterval(() => {
-            progress += Math.floor(Math.random() * 10) + 1;
-
-            if (progress >= 100) {
-                progress = 100;
-                clearInterval(timer);
-                restartBtn.style.display = 'inline-block';
-            }
-
-            progressEl.textContent = progress;
-        }, 300);
-    })();
-</script>
 
 </html>

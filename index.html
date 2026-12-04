@@ -1,224 +1,189 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tank37135 的个人网站 | 分享C++/Java实战、Web开发、效率工具开发心得，3D作品与极客生活记录">
-  <meta name="keywords" content="Tank37135, 博客, 技术博客, C++, Java, Web开发, 编程">
-  <meta name="msvalidate.01" content="52C62D292F6FA1FDA95F9F7305E3BC9E" />
-  <title>Tank37135 | 记录生活，分享技术</title>
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" media="screen" href="https://fontlibrary.org//face/source-code-pro" type="text/css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="assets/style/main.css">
-  <link rel="stylesheet" href="assets/style/style.css">
-  <link rel="stylesheet" href="assets/style/subassembly.css">
-  <link rel="stylesheet" href="assets/style/background.css">
-</head>
-<body>
-
-  <div class="loading-overlay" id="loadingOverlay">
-    <div class="loading-overlay__spinner">
-      <div class="loading-overlay__core"></div>
-      <div class="loading-overlay__ring loading-overlay__ring--outer"></div>
-      <div class="loading-overlay__ring loading-overlay__ring--inner"></div>
-    </div>
-    <div class="loading-overlay__text">Loading</div>
-  </div>
-
-  <canvas id="canvas"></canvas>
-
-  <header class="nav" role="navigation">
-    <div class="nav__brand" onclick="location.href='index.html'">
-      <img class="nav__logo" src="assets/images/png/home.png" alt="Tank37135 Logo">
-      <span class="nav__brand-text">Tank37135</span>
-    </div>
-    <div class="nav__toggle" aria-label="Toggle menu">
-      <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
-    </div>
-    <nav class="nav__menu">
-      <a class="nav__link nav__link--active" href="index.html">首页</a>
-      <a class="nav__link" href="category/article/">文章</a>
-      <a class="nav__link" href="blog/">博客</a>
-      <a class="nav__link" href="category/">分类</a>
-      <a class="nav__link" href="category/tools/">工具</a>
-      <a class="nav__link" href="#about">关于</a>
-    </nav>
-  </header>
-
-  <section class="hero" id="hero">
-    <div class="hero__bg">
-      <div class="hero__bg-gradient"></div>
-      <div class="hero__bg-grid"></div>
-      <div class="hero__orb hero__orb--1"></div>
-      <div class="hero__orb hero__orb--2"></div>
-      <div class="hero__orb hero__orb--3"></div>
-    </div>
-    <div class="hero__content">
-      <div class="hero__badge"><span class="hero__badge-dot"></span>Tank37135 的个人空间</div>
-      <h1 class="hero__title"><span class="hero__title-gradient">记录生活</span><br><span class="hero__title-sub">分享技术</span></h1>
-      <p class="hero__subtitle">一个热爱编程的极客，用代码构建数字世界</p>
-      <div class="hero__typewriter"><span id="typewriter-text"></span><span class="hero__typewriter-cursor"></span></div>
-      <div class="hero__actions">
-        <a href="category/article/" class="btn btn--primary">浏览文章 <i class="bi bi-arrow-right btn__icon"></i></a>
-        <a href="#about" class="btn btn--ghost"><i class="bi bi-person btn__icon"></i> 关于我</a>
-      </div>
-    </div>
-    <div class="hero__scroll-indicator"><div class="hero__scroll-mouse"></div><span>向下探索</span></div>
-  </section>
-
-  <section class="section" id="articles">
-    <div class="section__header">
-      <h2 class="section__title section__title--gradient">最新内容</h2>
-      <p class="section__subtitle">探索技术前沿，发现有趣的项目</p>
-    </div>
-    
-    <div class="articles-grid" id="articleResults" data-json="assets/json/articles.json">
-    <!-- Cards loaded from JSON -->
-    </div><div class="articles-more">
-      <a href="category/article/" class="btn btn--ghost">查看全部文章 <i class="bi bi-grid-3x3-gap btn__icon"></i></a>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="section__header">
-      <h2 class="section__title section__title--gradient">关于我</h2>
-      <p class="section__subtitle">一个热爱编程、设计与游戏的极客</p>
-    </div>
-    <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-lg);margin-bottom:var(--space-2xl);">
-      <div class="avatar" style="width:140px;height:140px;background:url('assets/images/png/home.png') center/cover, linear-gradient(135deg,var(--color-primary),var(--color-accent));"></div>
-      <p style="color:var(--color-white-glass);font-size:1.05rem;max-width:500px;text-align:center;line-height:1.8;">用代码构建世界，用文字记录生活。<br>6 年全栈开发经验，热衷于探索新技术、分享实战心得。</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-md);max-width:700px;margin:0 auto var(--space-2xl);">
-      <div class="card" style="text-align:center;cursor:default;padding:var(--space-lg) var(--space-md);"><div style="font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">6</div><div style="font-size:0.8rem;color:var(--color-white-glass);margin-top:var(--space-xs);">年编程经验</div></div>
-      <div class="card" style="text-align:center;cursor:default;padding:var(--space-lg) var(--space-md);"><div style="font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">8</div><div style="font-size:0.8rem;color:var(--color-white-glass);margin-top:var(--space-xs);">篇技术文章</div></div>
-      <div class="card" style="text-align:center;cursor:default;padding:var(--space-lg) var(--space-md);"><div style="font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2</div><div style="font-size:0.8rem;color:var(--color-white-glass);margin-top:var(--space-xs);">个开源项目</div></div>
-      <div class="card" style="text-align:center;cursor:default;padding:var(--space-lg) var(--space-md);"><div style="font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--color-primary),var(--color-primary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">∞</div><div style="font-size:0.8rem;color:var(--color-white-glass);margin-top:var(--space-xs);">对技术的热爱</div></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section__header">
-      <h2 class="section__title section__title--gradient">技术栈</h2>
-      <p class="section__subtitle">日常使用的技术与工具</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-lg);">
-      <div class="card" style="cursor:default;"><h3 class="card__title" style="font-size:1rem;margin-bottom:var(--space-md);"><i class="bi bi-code-slash" style="color:var(--color-primary-light);margin-right:var(--space-sm);"></i>前端开发</h3><div class="card__tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Vue</span><span class="tag">Tailwind</span></div></div>
-      <div class="card" style="cursor:default;"><h3 class="card__title" style="font-size:1rem;margin-bottom:var(--space-md);"><i class="bi bi-server" style="color:var(--color-primary-light);margin-right:var(--space-sm);"></i>后端开发</h3><div class="card__tags"><span class="tag">C++</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">SQL</span></div></div>
-      <div class="card" style="cursor:default;"><h3 class="card__title" style="font-size:1rem;margin-bottom:var(--space-md);"><i class="bi bi-tools" style="color:var(--color-primary-light);margin-right:var(--space-sm);"></i>工具 &amp; 平台</h3><div class="card__tags"><span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">VS Code</span><span class="tag">Figma</span></div></div>
-      <div class="card" style="cursor:default;"><h3 class="card__title" style="font-size:1rem;margin-bottom:var(--space-md);"><i class="bi bi-palette" style="color:var(--color-primary-light);margin-right:var(--space-sm);"></i>创意 &amp; 设计</h3><div class="card__tags"><span class="tag">Blender</span><span class="tag">3D建模</span><span class="tag">UI设计</span><span class="tag">Minecraft</span></div></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section__header">
-      <h2 class="section__title section__title--gradient">与我联系</h2>
-      <p class="section__subtitle">对我感兴趣？或者想讨论潜在的机会？</p>
-    </div>
-    <div style="display:flex;justify-content:center;gap:var(--space-lg);flex-wrap:wrap;">
-      <a href="https://github.com/Tank37135" target="_blank" rel="noopener" class="btn btn--ghost"><i class="bi bi-github btn__icon"></i> GitHub</a>
-      <a href="mailto:Tank37135@outlook.com" class="btn btn--ghost"><i class="bi bi-envelope btn__icon"></i> 发送邮件</a>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="footer__content">
-      <div class="footer__links">
-        <a class="footer__link" href="https://github.com/Tank37135" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
-        <a class="footer__link" href="mailto:Tank37135@outlook.com"><i class="bi bi-envelope"></i></a>
-        <a class="footer__link" href="index.html"><i class="bi bi-house"></i></a>
-      </div>
-      <p>&copy; 2025 Tank37135. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <div class="float-bar">
-    <button class="float-bar__btn float-bar__btn--hidden" id="toTopBtn" title="回到顶部"><i class="bi bi-arrow-up"></i></button>
-    <button class="float-bar__btn" id="toBottomBtn" title="回到底部"><i class="bi bi-arrow-down"></i></button>
-  </div>
-
-  <script>
-    (function() {
-      var o = document.getElementById("loadingOverlay");
-      if (!o) return;
-      document.body.style.overflow = "hidden";
-      var total = document.querySelectorAll("link[rel=stylesheet], script[src]").length, loaded = 0, hidden = false;
-      function hide() { if (hidden) return; hidden = true; o.classList.add("loading-overlay--hidden"); setTimeout(function() { o.style.display = "none"; document.body.style.overflow = ""; }, 600); }
-      function c() { loaded++; if (loaded >= total) hide(); }
-      window.addEventListener("load", hide); setTimeout(hide, 180000);
-      if (total === 0) { hide(); return; }
-      document.querySelectorAll("link[rel=stylesheet], script[src]").forEach(function(r) {
-        if (r.tagName === "LINK") { r.onload = c; r.onerror = c; }
-        else { if (r.src) { r.onload = c; r.onerror = c; } else { c(); } }
-      });
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0a14">
+  <script data-theme-boot>
+    (function () {
+      try {
+        var t = localStorage.getItem("tank37135-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "light" ? "#f1f9fe" : "#0b0a14");
+      } catch (e) { }
     })();
   </script>
-  <script src="assets/script/background.js"></script>
-  <script src="assets/script/script.js"></script>
-  <script src="assets/script/subassembly.js"></script>
-
-<script>
-(function() {
-  var grid = document.querySelector("#articleResults[data-json]");
-  if (!grid) return;
-  var jsonPath = grid.getAttribute("data-json");
-  
-  function renderCards(data) {
-    grid.innerHTML = "";
-    data.slice(0, 6).forEach(function(item) {
-      var card = document.createElement("article");
-      card.className = "card";
-      card.setAttribute("data-tags", (item.tags || []).join(","));
-      
-      var dateDiv = document.createElement("div");
-      dateDiv.className = "card__date";
-      dateDiv.innerHTML = '<i class="bi bi-calendar3"></i> ' + (item.date || "");
-      card.appendChild(dateDiv);
-      
-      var title = document.createElement("h3");
-      title.className = "card__title";
-      title.textContent = item.title;
-      card.appendChild(title);
-      
-      var excerpt = document.createElement("p");
-      excerpt.className = "card__excerpt";
-      excerpt.textContent = item.excerpt;
-      card.appendChild(excerpt);
-      
-      var tagsDiv = document.createElement("div");
-      tagsDiv.className = "card__tags";
-      (item.tags || []).forEach(function(tag) {
-        var span = document.createElement("span");
-        span.className = "tag";
-        span.textContent = tag;
-        tagsDiv.appendChild(span);
-      });
-      card.appendChild(tagsDiv);
-      
-      var link = document.createElement("a");
-      link.className = "card__read-more";
-      link.href = item.link;
-      link.innerHTML = "阅读更多 <i class=\"bi bi-arrow-right\"></i>";
-      card.appendChild(link);
-      
-      grid.appendChild(card);
-    });
-  }
-  
-  var xhr = new XMLHttpRequest();
-  xhr.open("GET", jsonPath, true);
-  xhr.onload = function() {
-    if (xhr.status >= 200 && xhr.status < 400) {
-      try {
-        var data = JSON.parse(xhr.responseText);
-        renderCards(data);
-      } catch(e) { console.error("JSON error:", e); }
+  <style>
+    html {
+      background: #0b0a14;
     }
-  };
-  xhr.send();
-})();
-</script></body>
+
+    html[data-theme="light"] {
+      background: #f1f9fe;
+    }
+  </style>
+  <title>Tank37135 | Web 开发者与 Minecraft 服主</title>
+  <meta name="description" content="Tank37135 的个人网站：Web 开发、浏览器工具，以及一台自建的 Minecraft 生存服务器。">
+  <meta name="keywords" content="Tank37135, Web 开发, 浏览器工具, Minecraft, 服务器, 作品集">
+  <meta name="author" content="Tank37135">
+  <link rel="canonical" href="https://tank37135.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tank37135">
+  <meta property="og:title" content="Tank37135 | Web 开发者与 Minecraft 服主">
+  <meta property="og:description" content="Web 开发、浏览器工具，以及一台自建的 Minecraft 生存服务器。">
+  <meta property="og:url" content="https://tank37135.com/">
+  <meta property="og:image" content="https://tank37135.com/assets/img/works/personal-site.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/LOGO/logo-128x128.png">
+  <link rel="preload" href="assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Tank37135",
+      "url": "https://tank37135.com/",
+      "description": "Web 开发者、视觉设计爱好者，潮汐回响与 TK重工的维护者。",
+      "knowsAbout": ["Web 开发", "C++", "Java", "JavaScript", "Minecraft", "Blender"]
+    }
+  </script>
+</head>
+
+<body data-page="home" data-section="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__content hero-enter">
+        <h1 class="heading-1 hero__title" id="hero-title" data-copy="home.hero.title"></h1>
+        <p class="hero__subtitle" data-copy="home.hero.subtitle"></p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="category/works/" data-copy="home.hero.cta"></a>
+          <a class="link-arrow" href="category/tools/">
+            <span data-copy="home.hero.ctaNote"></span>
+            <span class="icon icon--arrow-right" aria-hidden="true"></span>
+          </a>
+        </div>
+        <p class="hero__proof" data-copy="home.hero.proof"></p>
+      </div>
+
+      <div class="hero__visual">
+        <figure class="app-frame">
+          <div class="app-frame__bar" aria-hidden="true">
+            <span class="app-frame__dot"></span>
+            <span class="app-frame__dot"></span>
+            <span class="app-frame__dot"></span>
+            <span class="app-frame__path">tank37135.com/tools/tone-analyzer/</span>
+          </div>
+          <img class="app-frame__image" src="assets/img/tools/analyzer.jpg" alt="声波探测工具界面，显示实时频谱、音名 G4 与频率读数"
+            width="1280" height="800" loading="eager" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="home-works-title">
+      <div class="section__head">
+        <div class="section__intro">
+          <h2 class="heading-2" id="home-works-title" data-copy="home.works.title"></h2>
+          <p class="section__desc" data-copy="home.works.subtitle"></p>
+        </div>
+        <a class="link-arrow" href="category/works/">
+          <span data-copy="home.works.cta"></span>
+          <span class="icon icon--arrow-right" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="works-grid works-grid--home" id="home-works" data-skeleton="work:3" aria-busy="true"></div>
+    </section>
+
+    <section class="section container" aria-labelledby="home-tools-title">
+      <div class="section__head">
+        <div class="section__intro">
+          <h2 class="heading-2" id="home-tools-title" data-copy="home.tools.title"></h2>
+          <p class="section__desc" data-copy="home.tools.subtitle"></p>
+        </div>
+        <a class="link-arrow" href="category/tools/">
+          <span data-copy="home.tools.cta"></span>
+          <span class="icon icon--arrow-right" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="tools-grid" id="home-tools" data-skeleton="tool:2" aria-busy="true"></div>
+    </section>
+
+    <section class="tagline container" aria-labelledby="tagline-title">
+      <div class="tagline__statement">
+        <h2 class="visually-hidden" id="tagline-title" data-copy="home.taglineLabel"></h2>
+        <p class="tagline__text" id="tagline-text" data-copy="home.tagline"></p>
+      </div>
+
+      <aside class="tagline__aside" aria-labelledby="tagline-aside-title">
+        <div class="tagline__aside-head">
+          <p class="tagline__aside-title" id="tagline-aside-title" data-copy="home.taglineAsideLabel"></p>
+          <p class="tagline__aside-meta" id="home-archive-count"></p>
+        </div>
+        <div class="tagline-archive" id="home-archive"></div>
+        <a class="link-arrow" href="archive/">
+          <span data-copy="home.taglineAsideCta"></span>
+          <span class="icon icon--arrow-right" aria-hidden="true"></span>
+        </a>
+      </aside>
+    </section>
+
+    <section class="section container" aria-labelledby="home-about-title">
+      <div class="about-grid">
+        <div>
+          <h2 class="heading-2" id="home-about-title" data-copy="home.about.title"></h2>
+          <div class="about-copy body-3" data-copy-list="home.about.body"></div>
+        </div>
+        <aside class="about-aside">
+          <div class="project-map">
+            <p class="project-map__title" data-copy="home.about.mapTitle"></p>
+            <div class="project-map__list" id="project-map"></div>
+          </div>
+          <div>
+            <p class="about-aside__title" data-copy="home.skills.title"></p>
+            <div class="chip-list" data-list="skills"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="home-posts-title">
+      <div class="section__head">
+        <div class="section__intro">
+          <h2 class="heading-2" id="home-posts-title" data-copy="home.posts.title"></h2>
+          <p class="section__desc" data-copy="home.posts.subtitle"></p>
+        </div>
+        <a class="link-arrow" href="category/blog/">
+          <span data-copy="home.posts.cta"></span>
+          <span class="icon icon--arrow-right" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="post-list" id="home-posts" data-skeleton="post:3" aria-busy="true"></div>
+    </section>
+  </main>
+
+  <section class="closing">
+    <div class="container closing__inner">
+      <h2 class="heading-2 closing__title" data-copy="home.cta.title"></h2>
+      <p class="closing__text" data-copy="home.cta.body"></p>
+      <div class="closing__actions">
+        <a class="btn btn--primary" href="category/works/" data-copy="home.hero.cta"></a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+
 </html>
