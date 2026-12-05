@@ -1,6 +1,28 @@
 {
   "months": [
     {
+      "id": "2026-11",
+      "label": "2026年9月",
+      "rows": [
+        {
+          "date": "2026-11-25",
+          "source": "qianchuan 赞助",
+          "amount": 50,
+          "registrar": "Tank37135",
+          "tag": "赞助收入",
+          "tagClass": "tag-sponsor"
+        },
+        {
+          "date": "2026-11-18",
+          "source": "xiaoyu080823 赞助",
+          "amount": 50,
+          "registrar": "Tank37135",
+          "tag": "赞助收入",
+          "tagClass": "tag-sponsor"
+        }
+      ]
+    },
+    {
       "id": "2026-10",
       "label": "2026年10月",
       "rows": [
