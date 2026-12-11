@@ -1,29 +1,29 @@
 <StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:local="clr-namespace:PCL;assembly=Plain Craft Launcher 2"
-            Margin="16"
-            Spacing="12">
+            Margin="16">
 
     <!-- 顶部提示横幅 -->
-    <local:MyHint Theme="Green" Text="欢迎！本主页自动从服务器更新，留意最新公告" />
+    <local:MyHint Theme="Green" Text="欢迎！本主页自动从服务器更新，留意最新公告" Margin="0,0,0,12"/>
 
     <!-- 服务器卡片 -->
     <local:MyCard Title="🏰 服务器信息" CanSwap="True">
-        <StackPanel Margin="18" Spacing="8">
-            <TextBlock FontSize="15" TextWrapping="Wrap">
+        <StackPanel Margin="18">
+            <TextBlock FontSize="15" TextWrapping="Wrap" Margin="0,0,0,8">
                 服务器地址：<Run FontWeight="SemiBold">mc.example.com</Run>
             </TextBlock>
-            <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap">
+            <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,8">
                 游戏版本：1.20.1｜支持 Fabric｜正版/离线均可
             </TextBlock>
-            <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap">
+            <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,10">
                 开服时间：全天开放，维护时间会在公告通知
             </TextBlock>
 
-            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                 <local:MyButton Text="🎮 一键进入服务器"
                                 EventType="启动游戏"
-                                EventData="1.20.1|mc.example.com"/>
+                                EventData="1.20.1|mc.example.com"
+                                Margin="0,0,10,0"/>
                 <local:MyButton Text="📢 服务器群"
                                 EventType="打开链接"
                                 EventData="https://qq.com"/>
@@ -32,12 +32,12 @@
     </local:MyCard>
 
     <!-- 公告卡片 -->
-    <local:MyCard Title="📜 最新公告">
-        <StackPanel Margin="18" Spacing="6">
-            <TextBlock FontSize="14" TextWrapping="Wrap">
+    <local:MyCard Title="📜 最新公告" Margin="0,12,0,0">
+        <StackPanel Margin="18">
+            <TextBlock FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6">
                 • 活动：周末双倍资源，欢迎来游玩！
             </TextBlock>
-            <TextBlock FontSize="14" TextWrapping="Wrap">
+            <TextBlock FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6">
                 • 注意：请勿使用作弊模组，发现直接封禁。
             </TextBlock>
             <TextBlock FontSize="14" Foreground="#888888" TextWrapping="Wrap">
@@ -47,9 +47,9 @@
     </local:MyCard>
 
     <!-- 更新日志 -->
-    <local:MyCard Title="📋 更新日志">
-        <StackPanel Margin="18" Spacing="5">
-            <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap">
+    <local:MyCard Title="📋 更新日志" Margin="0,12,0,0">
+        <StackPanel Margin="18">
+            <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,0,0,5">
                 2026-12-11 · 完善主页，增加公告和快捷按钮
             </TextBlock>
             <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap">
@@ -59,7 +59,7 @@
     </local:MyCard>
 
     <!-- 底部小提示 -->
-    <TextBlock FontSize="12" Foreground="#666666" Margin="0,8,0,0" HorizontalAlignment="Center">
+    <TextBlock FontSize="12" Foreground="#666666" Margin="0,12,0,0" HorizontalAlignment="Center">
         由服务器提供主页｜刷新即可获取最新内容
     </TextBlock>
 
