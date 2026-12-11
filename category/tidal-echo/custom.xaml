@@ -3,46 +3,45 @@
             xmlns:local="clr-namespace:PCL;assembly=Plain Craft Launcher 2"
             Margin="16">
 
-    <!-- 提示条：三选一 Blue / Yellow / Red -->
-    <local:MyHint Theme="Blue" Text="欢迎！本主页自动从服务器更新，留意最新公告" />
+    <!-- 提示条：Theme 仅支持 Blue / Yellow / Red，不能填 Green -->
+    <local:MyHint Theme="Blue" Text="潮汐回响 · 原版生存 SMP｜地址与白名单请加群获取" />
 
     <!-- 服务器信息卡片 -->
-    <local:MyCard Title="🏰 服务器信息" CanSwap="True">
+    <local:MyCard Title="🌊 潮汐回响 | 服务器信息" CanSwap="True">
         <StackPanel Margin="20">
             <TextBlock FontSize="15" TextWrapping="Wrap" Margin="0,0,0,8">
-                服务器地址：<Run FontWeight="SemiBold">mc.example.com</Run>
+                服务器类型：<Run FontWeight="SemiBold">原版生存 SMP</Run>｜满载 <Run FontWeight="SemiBold">20 人</Run>
             </TextBlock>
-            <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,8">
-                游戏版本：1.20.1｜支持 Fabric｜正版/离线均可
+            <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,6">
+                游戏版本：Java 版 1.20.1（参考，具体以群内公告为准）｜支持 Fabric 辅助模组
+            </TextBlock>
+            <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,6">
+                运营节奏：7×17.5 小时稳定运行，定期备份存档
             </TextBlock>
             <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,12">
-                开服时间：全天开放，维护时间会在公告通知
+                社区守则：友善交流，禁止破坏、恶意偷窃与恶意 PvP
             </TextBlock>
 
             <StackPanel Orientation="Horizontal">
                 <local:MyButton Margin="0,0,10,0" Height="35" Padding="15,0,15,0"
-                                Text="🎮 一键进入服务器"
-                                EventType="启动游戏"
-                                EventData="1.20.1|mc.example.com"/>
-                <local:MyButton Height="35" Padding="15,0,15,0"
-                                Text="📢 服务器群"
+                                Text="📢 加入玩家群（获取地址 / 白名单）"
                                 EventType="打开网页"
-                                EventData="https://qq.com"/>
+                                EventData="https://qm.qq.com/cgi-bin/qm/qr?k=827425090"/>
             </StackPanel>
         </StackPanel>
     </local:MyCard>
 
-    <!-- 公告卡片 -->
-    <local:MyCard Title="📜 最新公告" Margin="0,12,0,0">
+    <!-- 公告卡片：内容来自官网 -->
+    <local:MyCard Title="📜 服务器公告" Margin="0,12,0,0">
         <StackPanel Margin="20">
             <TextBlock FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6">
-                • 活动：周末双倍资源，欢迎来游玩！
+                • 目前服务器依据内网穿透协议，<Run FontWeight="SemiBold">暂时不对外公开招人</Run>，未商量入服的新玩家可能会被封号，待隧道迁移后解除。
             </TextBlock>
             <TextBlock FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6">
-                • 注意：请勿使用作弊模组，发现直接封禁。
+                • 建议各位玩家周日至周四晚上 <Run FontWeight="SemiBold">23:30 前断开</Run>，方便在校园网关闭前保存数据。
             </TextBlock>
             <TextBlock FontSize="14" Foreground="#888888" TextWrapping="Wrap">
-                • 如有问题，请联系管理员。
+                • 加群后请先阅读群公告，地址、白名单和管理咨询统一在群内处理。
             </TextBlock>
         </StackPanel>
     </local:MyCard>
@@ -51,17 +50,17 @@
     <local:MyCard Title="📋 更新日志" Margin="0,12,0,0">
         <StackPanel Margin="20">
             <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,0,0,5">
-                2026-12-11 · 修复主题报错
+                2026-12-11 · 按官网信息重构主页，修复 Theme 报错，移除示例 IP，改为群内获取地址
             </TextBlock>
             <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap">
-                2026-12-10 · 修复部分区块生成问题
+                2026-12-10 · 上一版本基础样式
             </TextBlock>
         </StackPanel>
     </local:MyCard>
 
-    <!-- 底部小提示 -->
+    <!-- 底部提示 -->
     <TextBlock FontSize="12" Foreground="#666666" Margin="0,12,0,0" HorizontalAlignment="Center">
-        由服务器提供主页｜刷新即可获取最新内容
+        潮汐回响 · 纯净生存，小而美｜信息来自服务器官网
     </TextBlock>
 
 </StackPanel>
