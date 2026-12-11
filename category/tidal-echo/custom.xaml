@@ -3,7 +3,7 @@
             xmlns:local="clr-namespace:PCL;assembly=Plain Craft Launcher 2"
             Margin="16">
 
-    <!-- 顶部提示横幅（官方支持主题：Blue / Yellow / Red） -->
+    <!-- 提示条：三选一 Blue / Yellow / Red -->
     <local:MyHint Theme="Blue" Text="欢迎！本主页自动从服务器更新，留意最新公告" />
 
     <!-- 服务器信息卡片 -->
@@ -51,7 +51,7 @@
     <local:MyCard Title="📋 更新日志" Margin="0,12,0,0">
         <StackPanel Margin="20">
             <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,0,0,5">
-                2026-12-11 · 完善主页，修复报错
+                2026-12-11 · 修复主题报错
             </TextBlock>
             <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap">
                 2026-12-10 · 修复部分区块生成问题
