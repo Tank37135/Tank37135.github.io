@@ -4,29 +4,37 @@
             Margin="16">
 
     <!-- 提示条：增加下边距，与卡片分开 -->
-    <local:MyHint Margin="0,0,0,12" Theme="Blue" Text="潮汐回响 · 原版生存 SMP｜地址与白名单请加群获取" />
+    <local:MyHint Margin="0,0,0,14" Theme="Blue" Text="潮汐回响 · 当前服务器状态：活着" />
 
     <!-- 服务器信息卡片 -->
     <local:MyCard Title="🌊 潮汐回响 | 服务器信息" CanSwap="True">
         <StackPanel Margin="24,40,24,15">
             <TextBlock FontSize="15" TextWrapping="Wrap" Margin="0,0,0,8">
-                服务器类型：<Run FontWeight="SemiBold">原版生存 SMP</Run>｜满载 <Run FontWeight="SemiBold">20 人</Run>
+                服务器类型：<Run FontWeight="SemiBold">原版生存</Run>｜满载 <Run FontWeight="SemiBold">20 人</Run>
             </TextBlock>
             <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,6">
-                游戏版本：Java 版 1.20.1（参考，具体以群内公告为准）｜支持 Fabric 辅助模组
+                游戏版本：JAVA 26.3 | 服务端核心：Fabric
             </TextBlock>
             <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,6">
-                运营节奏：7×17.5 小时稳定运行，定期备份存档
+                运营节奏：7×17.5 小时稳定运行，每周六备份世界
             </TextBlock>
             <TextBlock FontSize="14" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,12">
-                社区守则：友善交流，禁止破坏、恶意偷窃与恶意 PvP
+                社区守则：友善交流，禁止恶意 PvP
             </TextBlock>
 
             <StackPanel Orientation="Horizontal">
                 <local:MyButton Margin="0,0,10,0" Height="35" Padding="15,0,15,0"
-                                Text="📢 加入玩家群（获取地址 / 白名单）"
+                                Text="加入玩家群"
                                 EventType="打开网页"
-                                EventData="https://qm.qq.com/cgi-bin/qm/qr?k=827425090"/>
+                                EventData="https://qm.qq.com/cgi-bin/qm/qr?k=1131839641"/>
+                                <local:MyButton Margin="0,0,10,0" Height="35" Padding="15,0,15,0"
+                                Text="打开官网"
+                                EventType="打开网页"
+                                EventData="https://tank37135.com/category/tidal-echo/"/>
+                                <local:MyButton Height="35" Padding="15,0,15,0"
+                                Text="使用当前版本进入服务器"
+                                EventType="启动游戏"
+                                EventData="\current|mc.tank37135.cn"/>
             </StackPanel>
         </StackPanel>
     </local:MyCard>
@@ -35,10 +43,10 @@
     <local:MyCard Title="📜 服务器公告" Margin="0,12,0,0" CanSwap="True">
         <StackPanel Margin="24,40,24,15">
             <TextBlock FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6">
-                • 目前服务器依据内网穿透协议，<Run FontWeight="SemiBold">暂时不对外公开招人</Run>，未商量入服的新玩家可能会被封号，待隧道迁移后解除。
+                • 目前服务器符合内网穿透协议，<Run FontWeight="SemiBold">暂时不打算对外公开招人</Run>，但可以要求朋友加入（服务器配置太差了怕带不动qwq）
             </TextBlock>
             <TextBlock FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6">
-                • 建议各位玩家周日至周四晚上 <Run FontWeight="SemiBold">23:30 前断开</Run>，方便在校园网关闭前保存数据。
+                • 建议各位玩家周日至周四晚上 <Run FontWeight="SemiBold">23:30 前断开</Run>，方便在网络关闭前保存数据。
             </TextBlock>
             <TextBlock FontSize="14" Foreground="#888888" TextWrapping="Wrap">
                 • 加群后请先阅读群公告，地址、白名单和管理咨询统一在群内处理。
@@ -50,10 +58,10 @@
     <local:MyCard Title="📋 更新日志" Margin="0,12,0,0" CanSwap="True">
         <StackPanel Margin="24,40,24,15">
             <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,0,0,5">
-                2026-12-11 · 统一卡片内边距为 24,40,24,15，分离提示条与卡片间距
+                2026-12-11 · 更新了PCL首屏
             </TextBlock>
             <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap">
-                2026-12-10 · 移除示例 IP，改为群内获取地址
+                2026-12-10 · 复活了大肥鱼
             </TextBlock>
         </StackPanel>
     </local:MyCard>
