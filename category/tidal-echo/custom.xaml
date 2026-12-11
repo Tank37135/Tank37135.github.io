@@ -3,12 +3,12 @@
             xmlns:local="clr-namespace:PCL;assembly=Plain Craft Launcher 2"
             Margin="16">
 
-    <!-- 提示条 -->
-    <local:MyHint Theme="Blue" Text="潮汐回响 · 原版生存 SMP｜地址与白名单请加群获取" />
+    <!-- 提示条：增加下边距，与卡片分开 -->
+    <local:MyHint Margin="0,0,0,12" Theme="Blue" Text="潮汐回响 · 原版生存 SMP｜地址与白名单请加群获取" />
 
     <!-- 服务器信息卡片 -->
     <local:MyCard Title="🌊 潮汐回响 | 服务器信息" CanSwap="True">
-        <StackPanel Margin="20,40,20,20">
+        <StackPanel Margin="24,40,24,15">
             <TextBlock FontSize="15" TextWrapping="Wrap" Margin="0,0,0,8">
                 服务器类型：<Run FontWeight="SemiBold">原版生存 SMP</Run>｜满载 <Run FontWeight="SemiBold">20 人</Run>
             </TextBlock>
@@ -31,9 +31,9 @@
         </StackPanel>
     </local:MyCard>
 
-    <!-- 公告卡片 -->
-    <local:MyCard Title="📜 服务器公告" Margin="0,12,0,0">
-        <StackPanel Margin="20,40,20,20">
+    <!-- 公告卡片：通过 MyCard 自身的 Margin 控制卡片间距 -->
+    <local:MyCard Title="📜 服务器公告" Margin="0,12,0,0" CanSwap="True">
+        <StackPanel Margin="24,40,24,15">
             <TextBlock FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6">
                 • 目前服务器依据内网穿透协议，<Run FontWeight="SemiBold">暂时不对外公开招人</Run>，未商量入服的新玩家可能会被封号，待隧道迁移后解除。
             </TextBlock>
@@ -47,13 +47,13 @@
     </local:MyCard>
 
     <!-- 更新日志卡片 -->
-    <local:MyCard Title="📋 更新日志" Margin="0,12,0,0">
-        <StackPanel Margin="20,40,20,20">
+    <local:MyCard Title="📋 更新日志" Margin="0,12,0,0" CanSwap="True">
+        <StackPanel Margin="24,40,24,15">
             <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,0,0,5">
-                2026-12-11 · 修正卡片正文上边距，解决标题与内容重叠
+                2026-12-11 · 统一卡片内边距为 24,40,24,15，分离提示条与卡片间距
             </TextBlock>
             <TextBlock FontSize="13" Foreground="#CCCCCC" TextWrapping="Wrap">
-                2026-12-10 · 上一版本基础样式
+                2026-12-10 · 移除示例 IP，改为群内获取地址
             </TextBlock>
         </StackPanel>
     </local:MyCard>
