@@ -1,0 +1,376 @@
+:root {
+    --primary: #2159c8;
+    --primary-light: #17489f;
+    --primary-pale: #e7efff;
+    --action-ink: #ffffff;
+    --bg-body: #f3efe7;
+    --card-bg: #fffdf8;
+    --text-dark: #17130f;
+    --text-muted: #686055;
+    --border-light: #d9d1c4;
+    --focus-ring: #2159c8;
+    --shadow-soft: 0 12px 36px rgba(12, 10, 8, 0.08);
+    --shadow-hover: 0 18px 48px rgba(12, 10, 8, 0.13);
+    --radius: 8px;
+    --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-smooth: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    --site-header-height: 72px;
+}
+
+body {
+    background: var(--bg-body);
+    color: var(--text-dark);
+    font-family: "Mona Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.site-header .container {
+    width: min(100% - 48px, 1280px);
+    max-width: none;
+}
+
+.banner {
+    display: flex;
+    width: 100%;
+    height: auto !important;
+    min-height: 72svh;
+    align-items: center;
+    padding: 164px 0 88px !important;
+    overflow: hidden;
+    background: #0c0a08;
+    color: #fffdf8;
+    text-align: left;
+}
+
+.banner-bg,
+.banner-waves,
+.banner-glow {
+    display: none !important;
+}
+
+.banner::before {
+    position: absolute;
+    top: 0;
+    right: max(24px, calc((100vw - 1280px) / 2));
+    bottom: 0;
+    width: 1px;
+    background: rgba(91, 157, 255, 0.34);
+    content: "";
+}
+
+.banner-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px !important;
+    margin: 0 auto;
+    padding: 0 24px;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.banner h1 {
+    max-width: 900px;
+    margin: 0 0 20px;
+    color: #fffdf8;
+    background: none !important;
+    -webkit-text-fill-color: currentColor;
+    background-clip: border-box !important;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+    text-align: left;
+}
+
+.banner-sub {
+    margin: 0 0 16px;
+    color: #8abaff;
+    font-family: "Geist Mono", Consolas, monospace;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-align: left;
+}
+
+.banner-desc {
+    max-width: 720px;
+    margin: 0 0 32px;
+    color: #aaa195;
+    font-size: 1rem;
+    line-height: 1.75;
+    text-align: left;
+}
+
+.banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.banner-actions .btn {
+    width: auto;
+}
+
+.section {
+    padding: 88px 0;
+    background: var(--bg-body);
+}
+
+.section-title {
+    margin: 0 0 12px;
+    color: var(--text-dark);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    text-align: left;
+}
+
+.section-sub {
+    max-width: 720px;
+    margin: 0 0 40px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.divider {
+    display: none;
+}
+
+.btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform 100ms ease-out;
+}
+
+.btn-primary {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--action-ink);
+}
+
+.btn-primary:hover {
+    border-color: var(--primary-light);
+    background: var(--primary-light);
+    color: var(--action-ink);
+}
+
+.btn-outline {
+    border-color: rgba(255, 253, 248, 0.28);
+    color: #fffdf8;
+}
+
+.btn-outline:hover {
+    border-color: #fffdf8;
+    background: rgba(255, 253, 248, 0.08);
+}
+
+.footer {
+    padding: 56px 0 32px;
+    border-top: 1px solid rgba(255, 253, 248, 0.1);
+    background: #080706;
+    color: #aaa195;
+    text-align: left;
+}
+
+.footer .socials {
+    display: none;
+}
+
+.footer-info {
+    justify-content: flex-start;
+    gap: 12px 24px;
+    margin-bottom: 16px;
+}
+
+.footer small {
+    color: #756d62;
+    text-align: left;
+}
+
+.summary-cards,
+.server-config,
+.finance-container,
+.rules-card,
+.terms-section,
+.rules-section,
+.archive-card,
+.ban-card {
+    box-shadow: none !important;
+}
+
+.summary-cards > *,
+.server-config,
+.finance-container,
+.rules-card,
+.terms-section,
+.rules-section,
+.archive-card,
+.ban-card {
+    border-color: var(--border-light);
+    border-radius: var(--radius);
+}
+
+.table-wrap,
+.specs-table-wrap,
+.finance-table-wrap {
+    border-color: var(--border-light);
+    border-radius: var(--radius);
+}
+
+.tag,
+.badge,
+.status-badge,
+.tag-sponsor,
+.tag-expense,
+.tag-amortization {
+    border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+    .banner {
+        min-height: 64svh;
+        padding: 132px 0 72px !important;
+    }
+
+    .banner::before {
+        right: 24px;
+    }
+}
+
+@media (max-width: 720px) {
+    .site-header .container {
+        width: min(100% - 32px, 1280px);
+    }
+
+    .banner {
+        min-height: 58svh;
+        padding: 116px 0 64px !important;
+    }
+
+    .banner-content {
+        padding: 0 16px;
+    }
+
+    .banner h1 {
+        font-size: clamp(2.35rem, 13vw, 4rem);
+    }
+
+    .banner-desc {
+        font-size: 0.9375rem;
+    }
+
+    .banner-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .banner-actions .btn {
+        width: 100%;
+    }
+
+    .section {
+        padding: 72px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-content {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+html[data-theme="dark"] {
+    --primary: #5b9dff;
+    --primary-light: #8abaff;
+    --primary-pale: #10223b;
+    --action-ink: #06111f;
+    --bg-body: #0c0a08;
+    --card-bg: #12100d;
+    --paper: #0c0a08;
+    --paper-bright: #12100d;
+    --text-dark: #fffdf8;
+    --text-muted: #aaa195;
+    --border-light: rgba(255, 253, 248, 0.14);
+    --focus-ring: #8abaff;
+    --shadow-soft: 0 14px 42px rgba(0, 0, 0, 0.26);
+    --shadow-hover: 0 20px 56px rgba(0, 0, 0, 0.36);
+}
+
+html[data-theme="dark"] body {
+    background: var(--bg-body);
+    color: var(--text-dark);
+}
+
+html[data-theme="dark"] .section,
+html[data-theme="dark"] .legal-page {
+    background: var(--bg-body);
+}
+
+html[data-theme="dark"] .summary-card,
+html[data-theme="dark"] .finance-container,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] .server-config,
+html[data-theme="dark"] .terms-content,
+html[data-theme="dark"] .legal-content__aside,
+html[data-theme="dark"] .archive-empty,
+html[data-theme="dark"] .archive-error,
+html[data-theme="dark"] .archive-event,
+html[data-theme="dark"] .archive-retry,
+html[data-theme="dark"] .ban-appeal,
+html[data-theme="dark"] .ban-report-dialog,
+html[data-theme="dark"] .ban-report-form__close,
+html[data-theme="dark"] .form-field input:not([type="radio"]),
+html[data-theme="dark"] .form-field textarea,
+html[data-theme="dark"] .report-types__options label,
+html[data-theme="dark"] .ban-search input,
+html[data-theme="dark"] .ban-empty,
+html[data-theme="dark"] .retry-button,
+html[data-theme="dark"] .ban-table-wrap,
+html[data-theme="dark"] .ban-pagination button {
+    border-color: var(--border-light) !important;
+    background: var(--card-bg) !important;
+    color: var(--text-dark) !important;
+}
+
+html[data-theme="dark"] .terms-content .term-block,
+html[data-theme="dark"] .legal-content__body section,
+html[data-theme="dark"] .table-wrap tbody tr,
+html[data-theme="dark"] .ban-table th,
+html[data-theme="dark"] .ban-table td {
+    border-color: var(--border-light) !important;
+}
+
+html[data-theme="dark"] .terms-content .term-block p,
+html[data-theme="dark"] .terms-content .term-block ul li,
+html[data-theme="dark"] .terms-content .term-block .highlight,
+html[data-theme="dark"] .archive-event p,
+html[data-theme="dark"] .archive-empty p,
+html[data-theme="dark"] .legal-content__body p,
+html[data-theme="dark"] .legal-content__body li {
+    color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] .archive-event h4,
+html[data-theme="dark"] .archive-empty h3,
+html[data-theme="dark"] .terms-content .term-block .term-title,
+html[data-theme="dark"] .legal-content__body h2 {
+    color: var(--text-dark) !important;
+}
+
+html[data-theme="dark"] .footer {
+    background: #080706;
+    color: var(--text-muted-on-dark);
+}
