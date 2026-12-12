@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0a14">
+  <script data-theme-boot>
+    (function () {
+      try {
+        var t = localStorage.getItem("tank37135-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "light" ? "#f1f9fe" : "#0b0a14");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html { background: #0b0a14; }
+    html[data-theme="light"] { background: #f1f9fe; }
+  </style>
+  <title>DLL 是什么，缺了怎么修 | Tank37135</title>
+  <meta name="description" content="DLL 是 Windows 的共享函数库。这篇讲清它的作用、为什么会缺失，以及安全的修复顺序。">
+  <meta name="author" content="Tank37135">
+  <link rel="canonical" href="https://tank37135.com/category/blog/dll-explained/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tank37135">
+  <meta property="og:title" content="DLL 是什么，缺了怎么修">
+  <meta property="og:description" content="DLL 是 Windows 的共享函数库。这篇讲清它的作用、为什么会缺失，以及安全的修复顺序。">
+  <meta property="og:url" content="https://tank37135.com/category/blog/dll-explained/">
+  <meta property="og:image" content="https://tank37135.com/assets/img/LOGO/logo-1024x1024.png">
+  <link rel="icon" href="../../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../../assets/img/LOGO/logo-128x128.png">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+</head>
+
+<body data-page="article" data-section="blog" data-slug="dll-explained">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <div class="container" id="article-root">
+      <article class="article">
+        <a class="article__back" href="../">
+          <span class="icon icon--arrow-left" aria-hidden="true"></span>
+          <span>返回博客</span>
+        </a>
+        <header>
+          <h1 class="heading-2 article__title">DLL 是什么，缺了怎么修</h1>
+          <div class="article__meta">
+            <time datetime="2025-09-05T10:00:00+08:00" aria-label="发布于 2025年9月5日">2025.09.05</time>
+            <span>·</span>
+            <span>6 分钟阅读</span>
+            <span>·</span>
+            <span>最后修改 2025年9月5日</span>
+          </div>
+          <div class="article__tags"><span class="chip chip--brand">Windows</span><span class="chip chip--brand">系统</span><span class="chip chip--brand">排错</span></div>
+        </header>
+        <div class="article__body rich-text">
+<p>DLL 是 Dynamic Link Library 的缩写，中文常译作“动态链接库”。可以把它理解成一套公共工具：程序需要某个函数时，去对应的 DLL 里取，而不是每个程序都自带一份。</p>
+<h2 class="rich-heading" id="section-1">DLL 在系统里做什么<a class="rich-heading__anchor" href="#section-1" aria-label="链接到「DLL 在系统里做什么」">#</a></h2>
+<p>一个程序往往要用到大量通用功能：读文件、画窗口、处理网络。把这些功能做成 DLL，多个程序可以共用同一份代码，既省内存，也省开发时间。</p>
+<p>更准确地说，DLL 是函数库。程序运行时按名字加载 DLL，再调用里面的函数。</p>
+<h2 class="rich-heading" id="section-2">哪些文件本质上是 DLL<a class="rich-heading__anchor" href="#section-2" aria-label="链接到「哪些文件本质上是 DLL」">#</a></h2>
+<ul class="rich-list"><li><strong>ActiveX 控件（.ocx）</strong>：可被网页、桌面程序或 Office 调用，常见于旧式网页插件和在线办公。</li><li><strong>控制面板项（.cpl）</strong>：控制面板里的每个项目背后通常都是一个 DLL，受 Windows 文件保护机制约束。</li><li><strong>设备驱动（.drv）</strong>：负责系统和硬件之间的参数与命令传递。少了它，系统就不认识对应硬件。</li></ul>
+<h2 class="rich-heading" id="section-3">优点与代价<a class="rich-heading__anchor" href="#section-3" aria-label="链接到「优点与代价」">#</a></h2>
+<h3 class="rich-heading" id="section-4">优点<a class="rich-heading__anchor" href="#section-4" aria-label="链接到「优点」">#</a></h3>
+<ul class="rich-list"><li><strong>高效</strong>：同一份代码可以被多个程序复用。</li><li><strong>模块化</strong>：多语言、多版本可以共用一套框架，减少重复开发。</li><li><strong>可维护</strong>：更新一个 DLL，依赖它的程序可能同时获得修复。Windows 切换视觉风格时，使用默认窗口样式的程序会一起变化，就是这个原因。</li></ul>
+<h3 class="rich-heading" id="section-5">代价<a class="rich-heading__anchor" href="#section-5" aria-label="链接到「代价」">#</a></h3>
+<p>共享也意味着风险集中。DLL 缺失、损坏或版本不兼容时，所有依赖它的程序都可能打不开。开发时可以选择私有部署 DLL，避免这种连带影响。</p>
+<p>在 .NET 之后，很多依赖问题改由程序集解决。现代 Windows 通常自带 .NET Framework；如果某些旧软件仍提示缺少运行库，可以按下面的批量方案补装。</p>
+<h2 class="rich-heading" id="section-6">缺少 DLL 时怎么修<a class="rich-heading__anchor" href="#section-6" aria-label="链接到「缺少 DLL 时怎么修」">#</a></h2>
+<h3 class="rich-heading" id="section-7">定向修补<a class="rich-heading__anchor" href="#section-7" aria-label="链接到「定向修补」">#</a></h3>
+<p>定向修补就是缺什么补什么：根据报错找到具体文件名，再放到正确目录。</p>
+<p>32 位 DLL 放在 <code>C:\Windows\SysWOW64</code>，64 位 DLL 放在 <code>C:\Windows\System32</code>。命名看起来是反的，原因是历史兼容：<code>System32</code> 这个名字来自 32 位时代，在 64 位系统里存放的却是 64 位文件；<code>SysWOW64</code> 则是 64 位系统上运行 32 位程序的子系统。</p>
+<div class="callout callout--warning"><span class="callout__icon" aria-hidden="true"><span class="icon icon--warning" aria-hidden="true"></span></span><div class="callout__body"><p class="callout__title">DLL 来源必须可信</p><div class="callout__text">不要从来路不明的“DLL 下载站”随手抓文件。被替换的 DLL 可能带毒，也可能版本不匹配，导致程序崩溃甚至系统异常。优先用官方运行库或软件自带安装包。</div></div></div>
+<div class="link-list"><p class="link-list__title">常用 DLL 下载站（仍需自行核对版本）</p><ul class="link-list__items"><li class="link-list__item"><a class="link-list__link" href="https://www.dll-files.com/" target="_blank" rel="noopener noreferrer" aria-label="DLL-files（在新标签页打开）"><span class="link-list__label">DLL-files</span><span class="icon icon--arrow-up-right link-list__arrow icon--sm" aria-hidden="true"></span></a></li><li class="link-list__item"><a class="link-list__link" href="https://dllkit.com/zh" target="_blank" rel="noopener noreferrer" aria-label="DLL Kit（在新标签页打开）"><span class="link-list__label">DLL Kit</span><span class="icon icon--arrow-up-right link-list__arrow icon--sm" aria-hidden="true"></span></a></li><li class="link-list__item"><a class="link-list__link" href="https://www.driverscloud.com/" target="_blank" rel="noopener noreferrer" aria-label="DriversCloud（在新标签页打开）"><span class="link-list__label">DriversCloud</span><span class="icon icon--arrow-up-right link-list__arrow icon--sm" aria-hidden="true"></span></a></li></ul></div>
+<h3 class="rich-heading" id="section-8">批量修补<a class="rich-heading__anchor" href="#section-8" aria-label="链接到「批量修补」">#</a></h3>
+<p>批量修补用工具扫描系统，找出缺失或损坏的运行库并统一补装。比逐个下载安全，也更省事。</p>
+<div class="link-list"><p class="link-list__title">官方运行库与修复工具</p><ul class="link-list__items"><li class="link-list__item"><a class="link-list__link" href="https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist" target="_blank" rel="noopener noreferrer" aria-label="Visual C++ 运行库合集（在新标签页打开）"><span class="link-list__label">Visual C++ 运行库合集</span><span class="link-list__note">微软官方</span><span class="icon icon--arrow-up-right link-list__arrow icon--sm" aria-hidden="true"></span></a></li><li class="link-list__item"><a class="link-list__link" href="https://www.microsoft.com/en-us/download/details.aspx?id=35" target="_blank" rel="noopener noreferrer" aria-label="DirectX 修复工具（在新标签页打开）"><span class="link-list__label">DirectX 修复工具</span><span class="link-list__note">微软官方</span><span class="icon icon--arrow-up-right link-list__arrow icon--sm" aria-hidden="true"></span></a></li><li class="link-list__item"><a class="link-list__link" href="https://dotnet.microsoft.com/zh-cn/download/dotnet-framework" target="_blank" rel="noopener noreferrer" aria-label=".NET Framework 下载（在新标签页打开）"><span class="link-list__label">.NET Framework 下载</span><span class="link-list__note">微软官方</span><span class="icon icon--arrow-up-right link-list__arrow icon--sm" aria-hidden="true"></span></a></li><li class="link-list__item"><a class="link-list__link" href="https://github.com/Tank37135/4DDiG-DLL-Fixer" target="_blank" rel="noopener noreferrer" aria-label="4DDiG DLL Fixer（第三方整理）（在新标签页打开）"><span class="link-list__label">4DDiG DLL Fixer（第三方整理）</span><span class="link-list__note">非官方，谨慎使用</span><span class="icon icon--arrow-up-right link-list__arrow icon--sm" aria-hidden="true"></span></a></li></ul></div>
+<p>如果软件不是便携版或破解版，最稳妥的办法往往是重新安装它。安装程序会自动带上需要的运行库。</p>
+<h2 class="rich-heading" id="section-9">常见错误码对照<a class="rich-heading__anchor" href="#section-9" aria-label="链接到「常见错误码对照」">#</a></h2>
+<div class="data-table"><div class="data-table__scroll"><table class="data-table__table"><caption class="data-table__caption">错误码只能缩小范围，不能直接定位到唯一文件。</caption><thead><tr><th scope="col">错误代码</th><th scope="col">常见相关文件</th></tr></thead><tbody><tr><td>0x7E 或 0xC0000135</td><td>MSVCR110.dll、MSVCP120.dll、VCRUNTIME140.dll</td></tr><tr><td>0xC0000005</td><td>kernel32.dll、user32.dll、advapi32.dll</td></tr><tr><td>0x8007007E</td><td>xinput1_3.dll、d3dx9_43.dll</td></tr><tr><td>0x80004005</td><td>多个 DLL 可能都有问题，建议批量检查或重装软件</td></tr><tr><td>0x80070057</td><td>msxml.dll 或 msvcrt.dll</td></tr></tbody></table></div></div>
+<p>修复对应文件后仍然报错，建议搜索完整错误信息，或者用批量工具再扫一遍。</p>
+<h2 class="rich-heading" id="section-10">开发者资料<a class="rich-heading__anchor" href="#section-10" aria-label="链接到「开发者资料」">#</a></h2>
+<div class="link-list"><p class="link-list__title">延伸阅读</p><ul class="link-list__items"><li class="link-list__item"><a class="link-list__link" href="https://learn.microsoft.com/zh-cn/troubleshoot/windows-client/setup-upgrade-and-drivers/dynamic-link-library" target="_blank" rel="noopener noreferrer" aria-label="微软：动态链接库（DLL）（在新标签页打开）"><span class="link-list__label">微软：动态链接库（DLL）</span><span class="icon icon--arrow-up-right link-list__arrow icon--sm" aria-hidden="true"></span></a></li><li class="link-list__item"><a class="link-list__link" href="https://learn.microsoft.com/zh-cn/troubleshoot/windows-client/setup-upgrade-and-drivers/dynamic-link-library#dependency-walker" target="_blank" rel="noopener noreferrer" aria-label="Dependency Walker（在新标签页打开）"><span class="link-list__label">Dependency Walker</span><span class="icon icon--arrow-up-right link-list__arrow icon--sm" aria-hidden="true"></span></a></li></ul></div>
+<div class="callout callout--tip"><span class="callout__icon" aria-hidden="true"><span class="icon icon--check" aria-hidden="true"></span></span><div class="callout__body"><p class="callout__title">修复顺序</p><div class="callout__text">先重装软件，再补官方运行库，最后才考虑单独下载 DLL。每一步都记录改了什么，出问题才好回退。</div></div></div>
+        </div>
+        <footer class="article__footer"></footer>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="../../../assets/vendor/highlight/highlight.min.js"></script>
+  <script defer src="../../../assets/vendor/highlight/dos.min.js"></script>
+  <script defer src="../../../assets/vendor/highlight/powershell.min.js"></script>
+  <script type="module" src="../../../assets/js/main.js"></script>
+</body>
+
+</html>

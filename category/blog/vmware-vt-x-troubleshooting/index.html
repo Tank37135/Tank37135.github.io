@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0a14">
+  <script data-theme-boot>
+    (function () {
+      try {
+        var t = localStorage.getItem("tank37135-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "light" ? "#f1f9fe" : "#0b0a14");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html { background: #0b0a14; }
+    html[data-theme="light"] { background: #f1f9fe; }
+  </style>
+  <title>VMware 打不开 VT-x：一次完整的排查记录 | Tank37135</title>
+  <meta name="description" content="BIOS 里找不到 VT-x、关掉 VBS 又弄坏了 PIN，最后发现问题在桥接组件和嵌套虚拟化。记录整条排查路径和踩过的坑。">
+  <meta name="author" content="Tank37135">
+  <link rel="canonical" href="https://tank37135.com/category/blog/vmware-vt-x-troubleshooting/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tank37135">
+  <meta property="og:title" content="VMware 打不开 VT-x：一次完整的排查记录">
+  <meta property="og:description" content="BIOS 里找不到 VT-x、关掉 VBS 又弄坏了 PIN，最后发现问题在桥接组件和嵌套虚拟化。记录整条排查路径和踩过的坑。">
+  <meta property="og:url" content="https://tank37135.com/category/blog/vmware-vt-x-troubleshooting/">
+  <meta property="og:image" content="https://tank37135.com/assets/img/LOGO/logo-1024x1024.png">
+  <link rel="icon" href="../../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../../assets/img/LOGO/logo-128x128.png">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+</head>
+
+<body data-page="article" data-section="blog" data-slug="vmware-vt-x-troubleshooting">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <div class="container" id="article-root">
+      <article class="article">
+        <a class="article__back" href="../">
+          <span class="icon icon--arrow-left" aria-hidden="true"></span>
+          <span>返回博客</span>
+        </a>
+        <header>
+          <h1 class="heading-2 article__title">VMware 打不开 VT-x：一次完整的排查记录</h1>
+          <div class="article__meta">
+            <time datetime="2026-07-17T10:00:00+08:00" aria-label="发布于 2026年7月17日">2026.07.17</time>
+            <span>·</span>
+            <span>5 分钟阅读</span>
+            <span>·</span>
+            <span>最后修改 2026年7月17日</span>
+          </div>
+          <div class="article__tags"><span class="chip chip--brand">Windows</span><span class="chip chip--brand">虚拟化</span><span class="chip chip--brand">排错</span></div>
+        </header>
+        <div class="article__body rich-text">
+<p>换电脑后第一件事是装 VMware，然后在 BIOS 里找 VT-x。翻了一圈只有 VT-d，没有 VT-x。接下来是一连串排查，过程比结论更有参考价值。</p>
+<h2 class="rich-heading" id="section-1">一开始的判断<a class="rich-heading__anchor" href="#section-1" aria-label="链接到「一开始的判断」">#</a></h2>
+<p>先问主板厂商客服。第一次得到的回复是“虚拟机不是本公司产品”，这个回答没什么用。再次联系后，技术支持说这个型号默认开启了虚拟化，问题可能在 Windows 的内存完整性。</p>
+<p>于是依次关闭了内存完整性、Hyper-V、Windows 沙箱和 VirtualBox，重启后 VMware 仍然提示“此平台不支持 VT-x”。任务管理器里显示 CPU 虚拟化已启用，说明硬件层没有问题。</p>
+<h2 class="rich-heading" id="section-2">VBS 的坑<a class="rich-heading__anchor" href="#section-2" aria-label="链接到「VBS 的坑」">#</a></h2>
+<p>客服发来一篇联想百科，给出 7 种禁用 VBS 的方法，建议尝试其中两种。方法里要用第三方工具，我不太愿意装来路不明的软件，就选了官方文档里风险最低的注册表方案。</p>
+<p>照着步骤操作后，开机时 PIN 和 Windows Hello 全部失效：常用账户进不去，Administrator 的 PIN 也不可用，最后靠本地密码才登录。</p>
+<div class="callout callout--warning"><span class="callout__icon" aria-hidden="true"><span class="icon icon--warning" aria-hidden="true"></span></span><div class="callout__body"><p class="callout__title">别为了 VT-x 直接关 VBS</p><div class="callout__text">从 Windows 11 24H2 开始，PIN 和 Windows Hello 依赖虚拟化安全进程。禁用 VBS 可能让整套登录验证一起崩溃。动手前先确认本地密码可用，并准备好恢复方式。</div></div></div>
+<p>最后的处理是重装系统。文件、存档和部分软件授权都受了影响，这是这次排查里代价最大的一步。</p>
+<h2 class="rich-heading" id="section-3">真正的问题<a class="rich-heading__anchor" href="#section-3" aria-label="链接到「真正的问题」">#</a></h2>
+<p>重装后继续查资料，最后让 Codex 扫描了系统和 VMware 的配置。它发现两件事：系统缺少一个虚拟化桥接组件；虚拟机配置里开启了嵌套虚拟化。</p>
+<p>补上组件、关闭嵌套虚拟化之后，虚拟机正常启动。前面在 BIOS、Hyper-V 和 VBS 上绕的圈子，其实都没有碰到问题本身。</p>
+<h2 class="rich-heading" id="section-4">如果重来一次<a class="rich-heading__anchor" href="#section-4" aria-label="链接到「如果重来一次」">#</a></h2>
+<ol class="steps"><li class="steps__item"><span class="steps__marker" aria-hidden="true"></span><div class="steps__body"><p class="steps__title">先确认硬件与系统状态</p><div class="steps__text">任务管理器 → 性能 → CPU，确认“虚拟化：已启用”。同时记录 Hyper-V、内存完整性、VBS 的当前状态，改之前先备份。</div></div></li><li class="steps__item"><span class="steps__marker" aria-hidden="true"></span><div class="steps__body"><p class="steps__title">再检查虚拟机配置</p><div class="steps__text">在 VMware 的虚拟机设置里确认虚拟化引擎选项，尤其是嵌套虚拟化。它有时候是默认打开的。</div></div></li><li class="steps__item"><span class="steps__marker" aria-hidden="true"></span><div class="steps__body"><p class="steps__title">最后才动系统组件</p><div class="steps__text">只有在前面都排除后，才考虑桥接组件、注册表和 VBS。每次只改一项，改完立刻重启验证。</div></div></li><li class="steps__item"><span class="steps__marker" aria-hidden="true"></span><div class="steps__body"><p class="steps__title">保留退路</p><div class="steps__text">改系统级设置前，确认至少有一个账户能用本地密码登录，重要文件已经备份。</div></div></li></ol>
+<p>这件事的教训不是“客服不专业”，而是排查顺序很重要：先从最靠近目标的配置查起，再往系统底层走。反过来做，很容易把一个配置问题变成重装系统。</p>
+        </div>
+        <footer class="article__footer"></footer>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="../../../assets/vendor/highlight/highlight.min.js"></script>
+  <script defer src="../../../assets/vendor/highlight/dos.min.js"></script>
+  <script defer src="../../../assets/vendor/highlight/powershell.min.js"></script>
+  <script type="module" src="../../../assets/js/main.js"></script>
+</body>
+
+</html>
