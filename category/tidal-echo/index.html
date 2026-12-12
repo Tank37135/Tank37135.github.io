@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-type="software" data-site-kind="gaming" data-radius="soft" data-buttons="solid" data-motion>
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>潮汐回响：长期运行的 Minecraft 生存社区</title>
-    <meta name="description" content="潮汐回响是一个 20 人容量的 Minecraft 生存 SMP 服务器，公开玩家规则、硬件配置、运营流水和历史记录。">
+    <meta name="description" content="潮汐回响是一个 20 人容量的 Minecraft 生存服务器，公开玩家规则、硬件配置、运营流水和历史记录。">
     <meta name="page-type" content="software">
     <meta name="site-kind" content="gaming">
     <meta property="og:type" content="website">
     <meta property="og:title" content="潮汐回响：长期运行的 Minecraft 生存社区">
-    <meta property="og:description" content="20 人原版生存 SMP。复制服务器地址，阅读规则，再从出生点开始你的下一段存档。">
+    <meta property="og:description" content="20 人原版生存。复制服务器地址，阅读规则，再从出生点开始你的下一段存档。">
     <meta property="og:image" content="assets/images/og-cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0c0a08">
@@ -17,7 +18,9 @@
     <script src="assets/js/theme-init.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&family=Geist+Mono:wght@400..500&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="assets/css/shared.css">
     <link rel="stylesheet" href="assets/css/pages/home.css">
     <script>
@@ -28,6 +31,7 @@
         }, 800);
     </script>
 </head>
+
 <body class="home-page">
     <!-- type: gaming. deal: photo hero, black-cobalt, Mona Sans, nav-centre, footer-dark, close-type, space, solid, stack. -->
     <svg class="icon-sprite" aria-hidden="true">
@@ -78,7 +82,9 @@
         </symbol>
         <symbol id="icon-sun" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4">
+            </path>
         </symbol>
         <symbol id="icon-box" viewBox="0 0 24 24">
             <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path>
@@ -93,10 +99,13 @@
     </svg>
 
     <a class="skip-link" href="#main">跳到主要内容</a>
-    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="页面阅读进度" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="页面阅读进度" aria-valuenow="0"
+        aria-valuemin="0" aria-valuemax="100"></div>
 
     <div id="toast" class="toast" role="status" aria-live="polite">
-        <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+        <svg class="icon" aria-hidden="true">
+            <use href="#icon-check"></use>
+        </svg>
         <span id="toastMsg">已复制服务器地址</span>
     </div>
 
@@ -104,7 +113,8 @@
         <div class="container site-header__inner">
             <a class="site-brand" href="./" aria-label="潮汐回响首页">
                 <span class="site-brand__mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round">
                         <path d="M4 8h12M7 12h13M4 16h11"></path>
                     </svg>
                 </span>
@@ -124,13 +134,22 @@
             </nav>
             <div class="site-actions">
                 <button class="ip-copy" type="button" data-copy-ip data-copy-label="复制服务器地址">
-                    <svg class="icon icon-copy-default" aria-hidden="true"><use href="#icon-copy"></use></svg>
-                    <svg class="icon icon-copy-state" aria-hidden="true"><use href="#icon-check"></use></svg>
+                    <svg class="icon icon-copy-default" aria-hidden="true">
+                        <use href="#icon-copy"></use>
+                    </svg>
+                    <svg class="icon icon-copy-state" aria-hidden="true">
+                        <use href="#icon-check"></use>
+                    </svg>
                     <span data-server-host>mc.tank37135.cn</span>
                 </button>
-                <button class="site-menu-toggle" id="siteMenuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteMenu">
-                    <svg class="icon icon-menu" aria-hidden="true"><use href="#icon-menu"></use></svg>
-                    <svg class="icon icon-close" aria-hidden="true"><use href="#icon-close"></use></svg>
+                <button class="site-menu-toggle" id="siteMenuToggle" type="button" aria-label="打开导航菜单"
+                    aria-expanded="false" aria-controls="siteMenu">
+                    <svg class="icon icon-menu" aria-hidden="true">
+                        <use href="#icon-menu"></use>
+                    </svg>
+                    <svg class="icon icon-close" aria-hidden="true">
+                        <use href="#icon-close"></use>
+                    </svg>
                 </button>
             </div>
         </div>
@@ -142,7 +161,9 @@
             <div class="site-mobile-menu__head">
                 <span class="site-mobile-menu__title" id="siteMenuTitle">导航</span>
                 <button class="site-mobile-menu__close" type="button" data-menu-close aria-label="关闭导航菜单">
-                    <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#icon-close"></use>
+                    </svg>
                 </button>
             </div>
             <nav class="site-mobile-nav" aria-label="移动端主导航">
@@ -155,8 +176,12 @@
                 </ul>
             </nav>
             <button class="ip-copy" type="button" data-copy-ip data-copy-label="复制服务器地址">
-                <svg class="icon icon-copy-default" aria-hidden="true"><use href="#icon-copy"></use></svg>
-                <svg class="icon icon-copy-state" aria-hidden="true"><use href="#icon-check"></use></svg>
+                <svg class="icon icon-copy-default" aria-hidden="true">
+                    <use href="#icon-copy"></use>
+                </svg>
+                <svg class="icon icon-copy-state" aria-hidden="true">
+                    <use href="#icon-check"></use>
+                </svg>
                 <span data-server-host>mc.tank37135.cn</span>
             </button>
         </div>
@@ -165,7 +190,8 @@
     <main id="main">
         <section class="hero" id="top" aria-labelledby="heroTitle" data-enter>
             <div class="hero__media">
-                <img class="hero__image" src="assets/images/img-chushengdian.webp" alt="潮汐回响服务器出生点与大型公共建筑" fetchpriority="high" width="1600" height="927">
+                <img class="hero__image" src="assets/images/img-chushengdian.webp" alt="潮汐回响服务器出生点与大型公共建筑"
+                    fetchpriority="high" width="1600" height="927">
             </div>
             <div class="container hero__layout">
                 <div class="hero__copy">
@@ -177,23 +203,41 @@
                         <span class="hero__line">潮汐回响，</span>
                         <span class="hero__line">长期运行的生存社区</span>
                     </h1>
-                    <p class="hero__lead" data-site-text="hero.lead">20 人容量、原版生存与 SMP 共建。规则、硬件和运营记录公开，让每一次建设都有迹可循。</p>
+                    <p class="hero__lead" data-site-text="hero.lead">20 人容量、原版生存。规则、硬件和运营记录公开，让每一次建设都有迹可循。</p>
                     <div class="hero__actions">
                         <button class="btn btn-primary" type="button" data-copy-ip data-copy-label="复制服务器地址">
-                            <svg class="icon icon-copy-default" aria-hidden="true"><use href="#icon-copy"></use></svg>
-                            <svg class="icon icon-copy-state" aria-hidden="true"><use href="#icon-check"></use></svg>
+                            <svg class="icon icon-copy-default" aria-hidden="true">
+                                <use href="#icon-copy"></use>
+                            </svg>
+                            <svg class="icon icon-copy-state" aria-hidden="true">
+                                <use href="#icon-check"></use>
+                            </svg>
                             <span data-copy-text>复制服务器地址</span>
                         </button>
                         <a class="btn btn-outline" href="rules/">
                             查看玩家规则
-                            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#icon-arrow-right"></use>
+                            </svg>
                         </a>
                     </div>
                     <dl class="hero__facts" id="heroFacts" aria-label="服务器概况">
-                        <div><dt>服务器容量</dt><dd>20 人</dd></div>
-                        <div><dt>游戏版本</dt><dd>26.3</dd></div>
-                        <div><dt>运行模式</dt><dd>生存 SMP</dd></div>
-                        <div><dt>运营方式</dt><dd>公益运营</dd></div>
+                        <div>
+                            <dt>服务器容量</dt>
+                            <dd>20 人</dd>
+                        </div>
+                        <div>
+                            <dt>游戏版本</dt>
+                            <dd>26.3</dd>
+                        </div>
+                        <div>
+                            <dt>运行模式</dt>
+                            <dd>生存</dd>
+                        </div>
+                        <div>
+                            <dt>运营方式</dt>
+                            <dd>公益运营</dd>
+                        </div>
                     </dl>
                 </div>
             </div>
@@ -212,28 +256,43 @@
                     <div>
                         <h2 class="section-title" id="statusTitle" data-site-text="serverDetails.title">服务器的运行方式</h2>
                     </div>
-                    <p class="section-head__lead" data-site-text="serverDetails.lead">当前配置、维护节奏和数据处理方式集中公开。服务器以稳定运行为先，再按实际负载逐步升级。</p>
+                    <p class="section-head__lead" data-site-text="serverDetails.lead">
+                        当前配置、维护节奏和数据处理方式集中公开。服务器以稳定运行为先，再按实际负载逐步升级。</p>
                 </div>
 
                 <div class="server-console">
                     <aside class="server-summary" aria-labelledby="serverSummaryTitle">
-                        <span class="server-summary__badge" data-site-text="serverDetails.summary.badge">SURVIVAL SMP</span>
+                        <span class="server-summary__badge" data-site-text="serverDetails.summary.badge">SURVIVAL</span>
                         <h3 id="serverSummaryTitle" data-site-text="serverDetails.summary.title">潮汐回响</h3>
-                        <p class="server-summary__description" data-site-text="serverDetails.summary.description">小型原版生存社区，保留探索、建造和协作的慢节奏。</p>
+                        <p class="server-summary__description" data-site-text="serverDetails.summary.description">
+                            小型原版生存社区，保留探索、建造和协作的慢节奏。</p>
                         <button class="server-address" type="button" data-copy-ip data-copy-label="复制服务器地址">
                             <span>
                                 <span class="server-address__label">服务器地址</span>
                                 <strong data-server-host>mc.tank37135.cn</strong>
                             </span>
                             <span class="server-address__action">
-                                <svg class="icon icon-copy-default" aria-hidden="true"><use href="#icon-copy"></use></svg>
-                                <svg class="icon icon-copy-state" aria-hidden="true"><use href="#icon-check"></use></svg>
+                                <svg class="icon icon-copy-default" aria-hidden="true">
+                                    <use href="#icon-copy"></use>
+                                </svg>
+                                <svg class="icon icon-copy-state" aria-hidden="true">
+                                    <use href="#icon-check"></use>
+                                </svg>
                             </span>
                         </button>
                         <dl class="server-summary__facts">
-                            <div><dt>容量</dt><dd data-server-capacity>20 人</dd></div>
-                            <div><dt>版本</dt><dd data-server-version>26.3</dd></div>
-                            <div><dt>运行</dt><dd data-server-runtime>7 × 17.5 小时</dd></div>
+                            <div>
+                                <dt>容量</dt>
+                                <dd data-server-capacity>20 人</dd>
+                            </div>
+                            <div>
+                                <dt>版本</dt>
+                                <dd data-server-version>26.3</dd>
+                            </div>
+                            <div>
+                                <dt>运行</dt>
+                                <dd data-server-runtime>7 × 17.5 小时</dd>
+                            </div>
                         </dl>
                         <div class="latest-update" id="latestUpdate" aria-live="polite">
                             <span class="latest-update__label">最近更新</span>
@@ -244,9 +303,12 @@
                     <div class="server-detail">
                         <div class="segmented" id="serverTabs" role="tablist" aria-label="服务器信息分类">
                             <span class="segmented__indicator" aria-hidden="true"></span>
-                            <button class="segmented__button is-active" type="button" role="tab" id="tab-rhythm" aria-selected="true" aria-controls="panel-rhythm" tabindex="0">运行节奏</button>
-                            <button class="segmented__button" type="button" role="tab" id="tab-hardware" aria-selected="false" aria-controls="panel-hardware" tabindex="-1">硬件配置</button>
-                            <button class="segmented__button" type="button" role="tab" id="tab-safety" aria-selected="false" aria-controls="panel-safety" tabindex="-1">数据与安全</button>
+                            <button class="segmented__button is-active" type="button" role="tab" id="tab-rhythm"
+                                aria-selected="true" aria-controls="panel-rhythm" tabindex="0">运行节奏</button>
+                            <button class="segmented__button" type="button" role="tab" id="tab-hardware"
+                                aria-selected="false" aria-controls="panel-hardware" tabindex="-1">硬件配置</button>
+                            <button class="segmented__button" type="button" role="tab" id="tab-safety"
+                                aria-selected="false" aria-controls="panel-safety" tabindex="-1">数据与安全</button>
                         </div>
                         <div class="server-panels" id="serverPanels">
                             <div class="server-panel" role="tabpanel" id="panel-rhythm" aria-labelledby="tab-rhythm">
@@ -267,7 +329,9 @@
                     <p class="section-head__lead" data-site-text="world.lead">从出生点出发，探索已经建成的公共空间，也留下自己的下一段存档。</p>
                 </div>
                 <div class="world-grid" id="worldGrid">
-                    <noscript><p>启用 JavaScript 后查看服务器实景。</p></noscript>
+                    <noscript>
+                        <p>启用 JavaScript 后查看服务器实景。</p>
+                    </noscript>
                 </div>
             </div>
         </section>
@@ -281,7 +345,9 @@
                     <p class="section-head__lead" data-site-text="operations.lead">服务器配置、收支、处罚和历史节点都有独立页面，玩家可以直接核对。</p>
                 </div>
                 <div class="operations-grid" id="operationsGrid">
-                    <noscript><p>启用 JavaScript 后查看运营入口。</p></noscript>
+                    <noscript>
+                        <p>启用 JavaScript 后查看运营入口。</p>
+                    </noscript>
                 </div>
             </div>
         </section>
@@ -292,10 +358,13 @@
                     <div>
                         <h2 class="section-title" id="resourcesTitle" data-site-text="resources.title">上服前先准备</h2>
                     </div>
-                    <p class="section-head__lead" data-site-text="resources.lead">客户端、材质、光影和辅助模组均使用社区常用来源，请根据设备情况自行选择。</p>
+                    <p class="section-head__lead" data-site-text="resources.lead">客户端、材质、光影和辅助模组均使用社区常用来源，请根据设备情况自行选择。
+                    </p>
                 </div>
                 <div class="resource-grid" id="resourceGrid">
-                    <noscript><p>启用 JavaScript 后查看资源入口。</p></noscript>
+                    <noscript>
+                        <p>启用 JavaScript 后查看资源入口。</p>
+                    </noscript>
                 </div>
             </div>
         </section>
@@ -309,7 +378,9 @@
                     <p class="section-head__lead" data-site-text="faq.lead">加入服务器前最常被问到的事情。</p>
                 </div>
                 <div class="faq-list" id="faqList">
-                    <noscript><p>启用 JavaScript 后查看常见问题。</p></noscript>
+                    <noscript>
+                        <p>启用 JavaScript 后查看常见问题。</p>
+                    </noscript>
                 </div>
             </div>
         </section>
@@ -324,8 +395,12 @@
                 </div>
                 <div class="footer-cta__actions">
                     <button class="btn btn-primary" type="button" data-copy-ip data-copy-label="复制服务器地址">
-                        <svg class="icon icon-copy-default" aria-hidden="true"><use href="#icon-copy"></use></svg>
-                        <svg class="icon icon-copy-state" aria-hidden="true"><use href="#icon-check"></use></svg>
+                        <svg class="icon icon-copy-default" aria-hidden="true">
+                            <use href="#icon-copy"></use>
+                        </svg>
+                        <svg class="icon icon-copy-state" aria-hidden="true">
+                            <use href="#icon-check"></use>
+                        </svg>
                         <span data-copy-text>复制服务器地址</span>
                     </button>
                     <a class="btn btn-outline" href="rules/">查看玩家规则</a>
@@ -336,7 +411,8 @@
                 <div class="footer-brand">
                     <a class="site-brand" href="./" aria-label="潮汐回响首页">
                         <span class="site-brand__mark" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round">
                                 <path d="M4 8h12M7 12h13M4 16h11"></path>
                             </svg>
                         </span>
@@ -352,7 +428,9 @@
                     </div>
                 </div>
                 <div class="footer-columns" id="footerColumns">
-                    <noscript><p>启用 JavaScript 后查看页脚导航。</p></noscript>
+                    <noscript>
+                        <p>启用 JavaScript 后查看页脚导航。</p>
+                    </noscript>
                 </div>
             </div>
 
@@ -379,4 +457,5 @@
     <script src="assets/js/lightbox.js" defer></script>
     <script src="assets/js/pages/home.js" defer></script>
 </body>
+
 </html>
