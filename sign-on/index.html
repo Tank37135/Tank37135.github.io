@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#030806" />
+  <meta name="description" content="注册 Tank37135 至尊会员账号，填写注册名、注册密码、性别与年龄。" />
+  <meta property="og:title" content="注册 Tank37135 至尊会员" />
+  <meta property="og:description" content="创建你的 Tank37135 数字身份。" />
+  <meta property="og:type" content="website" />
+  <title>注册 Tank37135 至尊会员</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23030806'/%3E%3Cpath d='M18 20h28M32 20v26' stroke='%234ade80' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #030806;
+      --surface: rgba(5, 15, 10, 0.76);
+      --surface-strong: rgba(8, 21, 15, 0.96);
+      --surface-soft: rgba(255, 255, 255, 0.035);
+      --line: rgba(220, 252, 231, 0.12);
+      --line-strong: rgba(134, 239, 172, 0.28);
+      --text: #f5fff8;
+      --text-muted: #9fb4a7;
+      --text-soft: #71897a;
+      --accent: #4ade80;
+      --accent-strong: #22c55e;
+      --accent-deep: #15803d;
+      --teal: #2dd4bf;
+      --danger: #fda4af;
+      --danger-bg: rgba(244, 63, 94, 0.09);
+      --danger-line: rgba(251, 113, 133, 0.48);
+      --focus: 0 0 0 4px rgba(74, 222, 128, 0.20);
+      --curve: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      min-width: 320px;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--text);
+      background: var(--bg);
+      font-family: "Manrope", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 8px 12px;
+      color: #031007;
+      background: var(--accent);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .no-webgl #ambient {
+      display: none;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(420px, 0.75fr);
+      align-items: center;
+      gap: 64px;
+      width: min(1180px, calc(100% - 64px));
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 40px 0;
+    }
+
+    .brand-panel {
+      min-width: 0;
+      padding: 40px 0;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 64px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      color: #031007;
+      background: var(--accent);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(34, 197, 94, 0.22);
+    }
+
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .brand-name span {
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 2px;
+      content: "";
+      background: currentColor;
+      border-radius: 99px;
+    }
+
+    .brand-title {
+      max-width: 680px;
+      margin: 0;
+      font-size: 48px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .brand-title span {
+      color: var(--accent);
+    }
+
+    .brand-copy {
+      max-width: 520px;
+      margin: 24px 0 0;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      text-wrap: pretty;
+    }
+
+    .membership-pass {
+      position: relative;
+      width: min(100%, 430px);
+      min-height: 220px;
+      margin-top: 48px;
+      padding: 24px;
+      overflow: hidden;
+      background: rgba(7, 24, 16, 0.68);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .pass-top,
+    .pass-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pass-label {
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .pass-emblem {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      color: var(--accent);
+      background: rgba(74, 222, 128, 0.10);
+      border: 1px solid rgba(74, 222, 128, 0.18);
+      border-radius: 12px;
+    }
+
+    .pass-emblem svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .pass-id {
+      margin: 40px 0;
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .pass-id span {
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .pass-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #d1fae5;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.12);
+    }
+
+    .pass-code {
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .register-panel {
+      width: 100%;
+      padding: 40px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .form-heading {
+      margin-bottom: 32px;
+    }
+
+    .form-heading h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .form-heading p {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      text-wrap: pretty;
+    }
+
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .field {
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+
+    .field-label,
+    .field legend {
+      display: block;
+      padding: 0;
+      margin-bottom: 8px;
+      color: #e9f8ee;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+
+    .input-shell {
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .input-shell:focus-within {
+      background: rgba(74, 222, 128, 0.045);
+      border-color: var(--accent);
+      box-shadow: var(--focus);
+    }
+
+    .field.has-error .input-shell {
+      background: var(--danger-bg);
+      border-color: var(--danger-line);
+    }
+
+    .field.has-error .input-shell:focus-within {
+      box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.16);
+    }
+
+    .input-shell input {
+      width: 100%;
+      min-width: 0;
+      height: 50px;
+      padding: 0 16px;
+      color: var(--text);
+      caret-color: var(--accent);
+      background: transparent;
+      border: 0;
+      outline: 0;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+    }
+
+    .input-shell input::placeholder {
+      color: var(--text-soft);
+      opacity: 1;
+    }
+
+    .input-shell input:-webkit-autofill,
+    .input-shell input:-webkit-autofill:hover,
+    .input-shell input:-webkit-autofill:focus {
+      -webkit-text-fill-color: var(--text);
+      box-shadow: 0 0 0 1000px #0a1710 inset;
+      caret-color: var(--accent);
+    }
+
+    .password-toggle {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      gap: 4px;
+      min-height: 36px;
+      padding: 8px 12px;
+      margin-right: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+    }
+
+    .password-toggle:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .password-toggle:focus-visible {
+      outline: 0;
+      box-shadow: var(--focus);
+    }
+
+    .password-toggle svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .field-help {
+      margin: 8px 0 0;
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+    }
+
+    .field-error {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 0;
+      color: var(--danger);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+    }
+
+    .field-error svg {
+      flex: 0 0 auto;
+      width: 14px;
+      height: 14px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 8px 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+    }
+
+    .choice:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(220, 252, 231, 0.22);
+    }
+
+    .choice.is-selected,
+    .choice:has(input:checked) {
+      color: #dcfce7;
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(74, 222, 128, 0.52);
+    }
+
+    .choice:has(input:focus-visible) {
+      outline: 0;
+      box-shadow: var(--focus);
+    }
+
+    .field.has-error .choice {
+      background: var(--danger-bg);
+      border-color: var(--danger-line);
+    }
+
+    .field.has-error .choice.is-selected,
+    .field.has-error .choice:has(input:checked) {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: var(--danger-line);
+    }
+
+    .choice-dot {
+      display: grid;
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      place-items: center;
+      border: 1px solid rgba(220, 252, 231, 0.32);
+      border-radius: 50%;
+    }
+
+    .choice-dot::after {
+      width: 8px;
+      height: 8px;
+      content: "";
+      background: transparent;
+      border-radius: 50%;
+    }
+
+    .choice.is-selected .choice-dot,
+    .choice:has(input:checked) .choice-dot {
+      border-color: var(--accent);
+    }
+
+    .choice.is-selected .choice-dot::after,
+    .choice:has(input:checked) .choice-dot::after {
+      background: var(--accent);
+    }
+
+    .submit-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      color: #021007;
+      cursor: pointer;
+      background: var(--accent);
+      border: 0;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(34, 197, 94, 0.22);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 700;
+      transition: transform 300ms var(--curve), opacity 300ms var(--curve);
+    }
+
+    .submit-button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .submit-button:hover {
+      background: #6ee796;
+      transform: translateY(-1px);
+    }
+
+    .submit-button:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .submit-button:focus-visible {
+      outline: 0;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.28), 0 16px 40px rgba(34, 197, 94, 0.22);
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+    }
+
+    .login-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .login-link:hover {
+      color: #86efac;
+    }
+
+    .login-link:focus-visible {
+      outline: 0;
+      border-radius: 4px;
+      box-shadow: var(--focus);
+    }
+
+    .login-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+      padding: 12px 16px;
+      color: #fff1f2;
+      pointer-events: none;
+      background: rgba(40, 12, 18, 0.96);
+      border: 1px solid var(--danger-line);
+      border-radius: 12px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.46);
+      opacity: 0;
+      transform: translate(-50%, -12px);
+      transition: opacity 300ms var(--curve), transform 300ms var(--curve);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast svg {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      color: var(--danger);
+    }
+
+    .toast span {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      text-align: left;
+      text-wrap: pretty;
+    }
+
+    @media (max-width: 920px) {
+      .page-shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        width: min(560px, calc(100% - 32px));
+        padding: 32px 0;
+      }
+
+      .brand-panel {
+        padding: 8px 0 0;
+      }
+
+      .brand-bar {
+        margin-bottom: 32px;
+      }
+
+      .brand-title {
+        font-size: 36px;
+        line-height: 40px;
+      }
+
+      .brand-copy {
+        margin-top: 16px;
+      }
+
+      .membership-pass {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-shell {
+        gap: 16px;
+        width: calc(100% - 24px);
+        padding: 16px 0;
+      }
+
+      .brand-bar {
+        margin-bottom: 16px;
+      }
+
+      .eyebrow {
+        margin-bottom: 8px;
+      }
+
+      .brand-title {
+        font-size: 30px;
+        line-height: 36px;
+      }
+
+      .brand-copy {
+        display: none;
+      }
+
+      .register-panel {
+        padding: 24px 16px;
+      }
+
+      .form-heading {
+        margin-bottom: 16px;
+      }
+
+      .form-heading h2 {
+        font-size: 24px;
+        line-height: 32px;
+      }
+
+      .register-form {
+        gap: 16px;
+      }
+
+      .choice {
+        gap: 4px;
+        padding: 8px;
+      }
+
+      .form-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .submit-button,
+      .toast {
+        transition: none;
+      }
+
+      .submit-button:hover {
+        transform: none;
+      }
+
+      .toast.is-visible {
+        transform: translate(-50%, 0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#registerTitle">跳到注册表单</a>
+  <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <section class="brand-panel" aria-labelledby="brandTitle">
+      <div class="brand-bar">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M5 6h14M12 6v13" />
+          </svg>
+        </div>
+        <span class="brand-name">TANK <span>37135</span></span>
+      </div>
+
+      <p class="eyebrow">至尊会员注册</p>
+      <h1 class="brand-title" id="brandTitle">创建你的<br />Tank37135 数字身份</h1>
+      <p class="brand-copy">填写四项基础信息，建立你的至尊会员账号。注册名用于身份展示，提交时会逐项检查其余信息是否可用。</p>
+
+      <div class="membership-pass" aria-hidden="true">
+        <div class="pass-top">
+          <span class="pass-label">Tank37135 / Member pass</span>
+          <span class="pass-emblem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+        </div>
+        <div class="pass-id">TANK <span>37135</span></div>
+        <div class="pass-bottom">
+          <span class="pass-status"><span class="status-dot"></span>待创建</span>
+          <span class="pass-code">IDENTITY / 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="register-panel" aria-labelledby="registerTitle">
+      <header class="form-heading">
+        <h2 id="registerTitle">注册账号</h2>
+        <p>以下信息均为必填。</p>
+      </header>
+
+      <form class="register-form" id="registerForm" action="#" method="post" novalidate>
+        <div class="field" id="nameField">
+          <label class="field-label" for="regName">注册名</label>
+          <div class="input-shell">
+            <input
+              id="regName"
+              name="username"
+              type="text"
+              maxlength="32"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="例如：Tank_2048"
+              aria-describedby="nameHelp nameError"
+              aria-invalid="false"
+            />
+          </div>
+          <p class="field-help" id="nameHelp">注册名会显示在你的会员身份中。</p>
+          <p class="field-error" id="nameError" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+            <span data-error-text></span>
+          </p>
+        </div>
+
+        <div class="field" id="passwordField">
+          <label class="field-label" for="regPassword">注册密码</label>
+          <div class="input-shell">
+            <input
+              id="regPassword"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              placeholder="输入注册密码"
+              aria-describedby="passwordError"
+              aria-invalid="false"
+            />
+            <button class="password-toggle" id="passwordToggle" type="button" aria-label="显示密码" aria-pressed="false">
+              <svg id="eyeShow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.06 12.35a1 1 0 0 1 0-.7C3.42 7.62 7.21 5 12 5s8.58 2.62 9.94 6.65a1 1 0 0 1 0 .7C20.58 16.38 16.79 19 12 19s-8.58-2.62-9.94-6.65Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg id="eyeHide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c4.79 0 8.58 2.62 9.94 6.65a1 1 0 0 1 0 .7 13.1 13.1 0 0 1-1.67 3.06" />
+                <path d="M14.08 14.16A3 3 0 0 1 9.84 9.92M6.61 6.61A13.32 13.32 0 0 0 2.06 11.65a1 1 0 0 0 0 .7C3.42 16.38 7.21 19 12 19a10.7 10.7 0 0 0 5.39-1.39" />
+                <path d="m2 2 20 20" />
+              </svg>
+              <span id="passwordToggleText">显示</span>
+            </button>
+          </div>
+          <p class="field-error" id="passwordError" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+            <span data-error-text></span>
+          </p>
+        </div>
+
+        <fieldset class="field" id="genderField" aria-describedby="genderError">
+          <legend>性别</legend>
+          <div class="choice-grid">
+            <label class="choice">
+              <input class="sr-only" type="radio" name="gender" value="male" aria-describedby="genderError" aria-invalid="false" />
+              <span class="choice-dot" aria-hidden="true"></span>
+              <span>男</span>
+            </label>
+            <label class="choice">
+              <input class="sr-only" type="radio" name="gender" value="female" aria-describedby="genderError" aria-invalid="false" />
+              <span class="choice-dot" aria-hidden="true"></span>
+              <span>女</span>
+            </label>
+            <label class="choice">
+              <input class="sr-only" type="radio" name="gender" value="private" aria-describedby="genderError" aria-invalid="false" />
+              <span class="choice-dot" aria-hidden="true"></span>
+              <span>保密</span>
+            </label>
+          </div>
+          <p class="field-error" id="genderError" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+            <span data-error-text></span>
+          </p>
+        </fieldset>
+
+        <div class="field" id="ageField">
+          <label class="field-label" for="regAge">年龄</label>
+          <div class="input-shell">
+            <input
+              id="regAge"
+              name="age"
+              type="number"
+              min="1"
+              max="120"
+              step="1"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="输入年龄"
+              aria-describedby="ageHelp ageError"
+              aria-invalid="false"
+            />
+          </div>
+          <p class="field-help" id="ageHelp">请输入 1 至 120 之间的数字。</p>
+          <p class="field-error" id="ageError" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+            <span data-error-text></span>
+          </p>
+        </div>
+
+        <button class="submit-button" type="submit">
+          <span>注册</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+
+        <p class="sr-only" id="formLive" aria-live="assertive" aria-atomic="true"></p>
+      </form>
+
+      <div class="form-footer">
+        <span>注册即表示你已了解信息校验规则。</span>
+        <a class="login-link" href="../sign-in/index.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          已有账号，返回登录
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 8v4M12 16h.01" />
+    </svg>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const canvas = document.getElementById("ambient");
+      if (!canvas) return;
+
+      const gl = canvas.getContext("webgl", {
+        antialias: false,
+        alpha: false,
+        powerPreference: "high-performance"
+      });
+
+      if (!gl) {
+        document.documentElement.classList.add("no-webgl");
+        return;
+      }
+
+      const vertexSource = [
+        "attribute vec2 a_pos;",
+        "void main() {",
+        "  gl_Position = vec4(a_pos, 0.0, 1.0);",
+        "}"
+      ].join("\n");
+
+      const fragmentSource = [
+        "precision highp float;",
+        "uniform float u_time;",
+        "uniform vec2 u_res;",
+        "uniform vec2 u_mouse;",
+        "float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+        "float noise(vec2 p) {",
+        "  vec2 i = floor(p);",
+        "  vec2 f = fract(p);",
+        "  vec2 u = f * f * (3.0 - 2.0 * f);",
+        "  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);",
+        "}",
+        "float fbm(vec2 p) {",
+        "  float value = 0.0;",
+        "  float amplitude = 0.5;",
+        "  for (int i = 0; i < 4; i++) {",
+        "    value += amplitude * noise(p);",
+        "    p *= 2.0;",
+        "    amplitude *= 0.5;",
+        "  }",
+        "  return value;",
+        "}",
+        "void main() {",
+        "  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);",
+        "  float t = u_time * 0.07;",
+        "  vec2 q = vec2(fbm(p * 1.9 + vec2(0.0, t)), fbm(p * 1.9 + vec2(4.7, 1.1 + t)));",
+        "  vec2 r = vec2(fbm(p * 2.1 + 3.6 * q + vec2(1.4, 8.2 + t)), fbm(p * 2.1 + 3.6 * q + vec2(7.8, 2.6 + t)));",
+        "  float f = fbm(p * 1.8 + 3.4 * r);",
+        "  vec3 dark = vec3(0.010, 0.030, 0.021);",
+        "  vec3 green = vec3(0.035, 0.280, 0.140);",
+        "  vec3 emerald = vec3(0.020, 0.220, 0.160);",
+        "  vec3 lime = vec3(0.190, 0.360, 0.080);",
+        "  vec3 color = dark;",
+        "  color = mix(color, green, smoothstep(0.12, 0.86, f) * 0.78);",
+        "  color = mix(color, emerald, smoothstep(0.35, 0.90, q.x) * 0.48);",
+        "  color = mix(color, lime, smoothstep(0.48, 0.96, q.y) * 0.36);",
+        "  color = mix(color, emerald, smoothstep(0.55, 1.0, r.x) * 0.30);",
+        "  float vig = smoothstep(1.10, 0.25, length(p * vec2(0.90, 1.0)));",
+        "  color *= mix(0.42, 1.02, vig);",
+        "  vec2 grid = fract(gl_FragCoord.xy / 64.0);",
+        "  float gridLine = step(0.985, max(grid.x, grid.y));",
+        "  color += vec3(0.10, 0.36, 0.20) * gridLine * vig * 0.08;",
+        "  vec2 mouseP = (u_mouse - 0.5 * u_res) / min(u_res.x, u_res.y);",
+        "  float mouseDistance = distance(p, mouseP);",
+        "  color += vec3(0.06, 0.30, 0.15) * smoothstep(0.42, 0.0, mouseDistance) * 0.16;",
+        "  gl_FragColor = vec4(color, 1.0);",
+        "}"
+      ].join("\n");
+
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+      const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+      if (!vertexShader || !fragmentShader) {
+        document.documentElement.classList.add("no-webgl");
+        return;
+      }
+
+      const program = gl.createProgram();
+      gl.attachShader(program, vertexShader);
+      gl.attachShader(program, fragmentShader);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        document.documentElement.classList.add("no-webgl");
+        return;
+      }
+
+      gl.useProgram(program);
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+
+      const position = gl.getAttribLocation(program, "a_pos");
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+      const timeLocation = gl.getUniformLocation(program, "u_time");
+      const resolutionLocation = gl.getUniformLocation(program, "u_res");
+      const mouseLocation = gl.getUniformLocation(program, "u_mouse");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let mouseX = window.innerWidth * 0.72;
+      let mouseY = window.innerHeight * 0.42;
+
+      function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+        const width = Math.max(1, Math.floor(canvas.clientWidth * ratio));
+        const height = Math.max(1, Math.floor(canvas.clientHeight * ratio));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+          gl.viewport(0, 0, width, height);
+        }
+      }
+
+      window.addEventListener("pointermove", function (event) {
+        if (event.pointerType === "touch") return;
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+      }, { passive: true });
+
+      window.addEventListener("resize", resize, { passive: true });
+
+      const startTime = performance.now();
+      function render(now) {
+        resize();
+        const rect = canvas.getBoundingClientRect();
+        const ratioX = canvas.width / Math.max(rect.width, 1);
+        const ratioY = canvas.height / Math.max(rect.height, 1);
+        const mouseCanvasX = (mouseX - rect.left) * ratioX;
+        const mouseCanvasY = (rect.bottom - mouseY) * ratioY;
+        const elapsed = reducedMotion.matches ? 0 : (now - startTime) / 1000;
+
+        gl.uniform1f(timeLocation, elapsed);
+        gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+        gl.uniform2f(mouseLocation, mouseCanvasX, mouseCanvasY);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        if (!reducedMotion.matches) {
+          requestAnimationFrame(render);
+        }
+      }
+
+      resize();
+      render(startTime);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const form = document.getElementById("registerForm");
+      const nameInput = document.getElementById("regName");
+      const passwordInput = document.getElementById("regPassword");
+      const ageInput = document.getElementById("regAge");
+      const passwordToggle = document.getElementById("passwordToggle");
+      const eyeShow = document.getElementById("eyeShow");
+      const eyeHide = document.getElementById("eyeHide");
+      const passwordToggleText = document.getElementById("passwordToggleText");
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      const liveRegion = document.getElementById("formLive");
+      const genderInputs = Array.from(document.querySelectorAll('input[name="gender"]'));
+      let toastTimer = 0;
+
+      function setError(fieldId, errorId, message) {
+        const field = document.getElementById(fieldId);
+        const error = document.getElementById(errorId);
+        const messageNode = error.querySelector("[data-error-text]");
+        const hasError = Boolean(message);
+
+        field.classList.toggle("has-error", hasError);
+        error.hidden = !hasError;
+        if (hasError) {
+          messageNode.textContent = message;
+        }
+
+        field.querySelectorAll("input").forEach(function (input) {
+          input.setAttribute("aria-invalid", hasError ? "true" : "false");
+        });
+      }
+
+      function clearError(fieldId, errorId) {
+        setError(fieldId, errorId, "");
+      }
+
+      function syncGenderSelection() {
+        document.querySelectorAll(".choice").forEach(function (choice) {
+          const input = choice.querySelector('input[type="radio"]');
+          choice.classList.toggle("is-selected", Boolean(input && input.checked));
+        });
+      }
+
+      function hideToast() {
+        window.clearTimeout(toastTimer);
+        toast.classList.remove("is-visible");
+      }
+
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        toastText.textContent = message;
+        toast.classList.add("is-visible");
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove("is-visible");
+        }, 2800);
+      }
+
+      passwordToggle.addEventListener("click", function () {
+        const shouldShow = passwordInput.type === "password";
+        passwordInput.type = shouldShow ? "text" : "password";
+        passwordToggle.setAttribute("aria-pressed", String(shouldShow));
+        passwordToggle.setAttribute("aria-label", shouldShow ? "隐藏密码" : "显示密码");
+        passwordToggleText.textContent = shouldShow ? "隐藏" : "显示";
+        eyeShow.hidden = shouldShow;
+        eyeHide.hidden = !shouldShow;
+        passwordInput.focus();
+      });
+
+      nameInput.addEventListener("input", function () {
+        clearError("nameField", "nameError");
+        liveRegion.textContent = "";
+        hideToast();
+      });
+
+      passwordInput.addEventListener("input", function () {
+        clearError("passwordField", "passwordError");
+        liveRegion.textContent = "";
+        hideToast();
+      });
+
+      ageInput.addEventListener("input", function () {
+        clearError("ageField", "ageError");
+        liveRegion.textContent = "";
+        hideToast();
+      });
+
+      genderInputs.forEach(function (input) {
+        input.addEventListener("change", function () {
+          syncGenderSelection();
+          clearError("genderField", "genderError");
+          liveRegion.textContent = "";
+          hideToast();
+        });
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const nameValue = nameInput.value.trim();
+        const passwordValue = passwordInput.value;
+        const genderSelected = genderInputs.some(function (input) {
+          return input.checked;
+        });
+        const ageValue = ageInput.value.trim();
+
+        const nameMessage = nameValue ? "" : "请输入注册名";
+        const passwordMessage = passwordValue ? "该密码已被占用" : "请输入注册密码";
+        const genderMessage = genderSelected ? "该性别已被占用" : "请选择性别";
+        const ageMessage = ageValue ? "该年龄已被占用" : "请输入年龄";
+
+        setError("nameField", "nameError", nameMessage);
+        setError("passwordField", "passwordError", passwordMessage);
+        setError("genderField", "genderError", genderMessage);
+        setError("ageField", "ageError", ageMessage);
+
+        const messages = [
+          nameMessage,
+          passwordMessage,
+          genderMessage,
+          ageMessage
+        ].filter(Boolean);
+        const summary = messages.join("；");
+
+        liveRegion.textContent = "注册未完成：" + summary;
+        showToast(summary);
+
+        if (!nameValue) {
+          nameInput.focus();
+        } else if (!passwordValue) {
+          passwordInput.focus();
+        } else if (!genderSelected) {
+          genderInputs[0].focus();
+        } else if (!ageValue) {
+          ageInput.focus();
+        } else {
+          passwordInput.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
