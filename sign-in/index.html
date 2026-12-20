@@ -1,66 +1,416 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#030806" />
-<title>Tank37135 至尊会员生态 - 登录</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #030806; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #fff; overflow-x: hidden; min-height: 100vh; }
-  .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  #webgl-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .grid-overlay { position: absolute; inset: 0; background-image: linear-gradient(rgba(74,222,128,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(74,222,128,0.055) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 85%); opacity: 0.8; }
-  .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 0%, rgba(3,8,6,0.35) 55%, rgba(3,8,6,0.92) 100%), linear-gradient(180deg, transparent 50%, rgba(3,8,6,0.55) 100%); }
-  .cursor-glow { position: fixed; left: 0; top: 0; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(34,197,94,0.20) 0%, rgba(132,204,22,0.10) 35%, transparent 70%); pointer-events: none; z-index: 1; mix-blend-mode: screen; opacity: 0; transition: opacity 0.5s ease; will-change: transform; }
-  .no-webgl #webgl-bg { display: none; }
-  .no-webgl .bg-layer { background: radial-gradient(ellipse 80% 60% at 20% 20%, rgba(34,197,94,0.35), transparent 60%), radial-gradient(70% 55% at 80% 30%, rgba(16,185,129,0.30), transparent 65%), radial-gradient(ellipse 70% 50% at 50% 90%, rgba(132,204,22,0.18), transparent 65%), #030806; }
-  @media (prefers-reduced-motion: reduce) { .cursor-glow { display: none; } }
-  @media (max-width: 768px) { .cursor-glow { display: none; } }
-  .content-layer { position: relative; z-index: 2; min-height: 100vh; }
-  .fade-in-up { opacity: 0; transform: translateY(28px) scale(0.96); animation: fadeInUp 0.85s cubic-bezier(0.16,1,0.3,1) forwards; }
-  .delay-1{animation-delay:.10s}.delay-2{animation-delay:.20s}.delay-3{animation-delay:.30s}.delay-4{animation-delay:.40s}.delay-5{animation-delay:.50s}.delay-6{animation-delay:.62s}
-  @keyframes fadeInUp { to { opacity: 1; transform: translateY(0) scale(1); } }
-  .input-group { position: relative; }
-  .input-field { width: 100%; padding: 1rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.10); border-radius: 0.55rem; color: #fff; outline: none; transition: all 0.3s ease; }
-  .input-field:focus { border-color: rgba(34,197,94,0.55); background: rgba(255,255,255,0.05); box-shadow: 0 0 0 4px rgba(34,197,94,0.12); }
-  .input-label { position: absolute; left: 1rem; top: 1rem; color: #9ca3af; font-size: 0.875rem; pointer-events: none; transition: all 0.3s cubic-bezier(0.16,1,0.3,1); padding: 0 0.25rem; }
-  .input-field:focus + .input-label, .input-field:not(:placeholder-shown) + .input-label { top: -0.6rem; font-size: 0.75rem; color: #4ade80; background: #07110c; }
-  /* 按钮按压反馈 —— 幅度已调小 */
-  .btn-press { transition: transform 0.28s cubic-bezier(0.22,1,0.36,1); }
-  .btn-press:hover { transform: translateY(-1px); }
-  .btn-press:active { transform: scale(0.99); }
 
-  .card-hover{cursor:pointer;transition:background .25s ease,transform .25s cubic-bezier(.22,1,.36,1)}
-  .card-hover:hover{background:rgba(255,255,255,.05);transform:translateX(3px)}
-  .modal-mask{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(2,8,5,.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:20px;opacity:0;transition:opacity .3s ease}
-  .modal-mask.show{display:flex;opacity:1}
-  .modal-card{width:100%;max-width:460px;max-height:88vh;overflow:auto;background:rgba(8,18,13,.94);border:1px solid rgba(255,255,255,.10);border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.6);transform:translateY(16px) scale(.97);transition:transform .35s cubic-bezier(.16,1,.3,1)}
-  .modal-mask.show .modal-card{transform:none}
-  .modal-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
-  .modal-x{cursor:pointer;color:#9ca3af;font-size:18px;line-height:1;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:.2s}
-  .modal-x:hover{background:rgba(255,255,255,.08);color:#fff}
-  .mbtn{cursor:pointer;border:none;border-radius:10px;padding:.7rem 1rem;font-size:.85rem;font-weight:600;color:#fff;background:linear-gradient(90deg,#16a34a,#0d9488);transition:transform .25s cubic-bezier(.22,1,.36,1);white-space:nowrap}
-  .mbtn:active{transform:scale(.98)}
-  .mini-input{width:100%;padding:.7rem .85rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;outline:none;font-size:.9rem}
-  .mini-input:focus{border-color:rgba(74,222,128,.6);box-shadow:0 0 0 3px rgba(34,197,94,.15)}
-  .bubble{max-width:80%;padding:.6rem .85rem;border-radius:14px;font-size:.9rem;line-height:1.4}
-  .bubble.me{margin-left:auto;background:linear-gradient(135deg,#16a34a,#0d9488);border-bottom-right-radius:4px}
-  .bubble.ai{margin-right:auto;background:rgba(255,255,255,.08);border-bottom-left-radius:4px}
-  .prog-track{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-  .prog-bar{height:100%;width:0;background:linear-gradient(90deg,#34d399,#14b8a6);border-radius:99px;transition:width .5s ease}
-  .toast-wrap{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
-  .toast{padding:.7rem 1.1rem;border-radius:12px;background:rgba(8,18,13,.95);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:.85rem;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(-12px);transition:.35s cubic-bezier(.16,1,.3,1);backdrop-filter:blur(10px)}
-  .toast.show{opacity:1;transform:none}
-  .scan-item{display:flex;align-items:center;gap:10px;padding:.55rem .7rem;border-radius:10px;background:rgba(255,255,255,.04);font-size:.85rem;margin-bottom:8px}
-  .pulse-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulseDot 1.2s infinite}
-  @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-  .glass-panel { background: rgba(5,15,10,0.38); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-</style>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#030806" />
+  <title>Tank37135 至尊会员生态 - 登录</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #030806;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #webgl-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(74, 222, 128, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(74, 222, 128, 0.055) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 85%);
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 85%);
+      opacity: 0.8;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, transparent 0%, rgba(3, 8, 6, 0.35) 55%, rgba(3, 8, 6, 0.92) 100%), linear-gradient(180deg, transparent 50%, rgba(3, 8, 6, 0.55) 100%);
+    }
+
+    .cursor-glow {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 640px;
+      height: 640px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.20) 0%, rgba(132, 204, 22, 0.10) 35%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      will-change: transform;
+    }
+
+    .no-webgl #webgl-bg {
+      display: none;
+    }
+
+    .no-webgl .bg-layer {
+      background: radial-gradient(ellipse 80% 60% at 20% 20%, rgba(34, 197, 94, 0.35), transparent 60%), radial-gradient(70% 55% at 80% 30%, rgba(16, 185, 129, 0.30), transparent 65%), radial-gradient(ellipse 70% 50% at 50% 90%, rgba(132, 204, 22, 0.18), transparent 65%), #030806;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor-glow {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cursor-glow {
+        display: none;
+      }
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      animation: fadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .delay-1 {
+      animation-delay: .10s
+    }
+
+    .delay-2 {
+      animation-delay: .20s
+    }
+
+    .delay-3 {
+      animation-delay: .30s
+    }
+
+    .delay-4 {
+      animation-delay: .40s
+    }
+
+    .delay-5 {
+      animation-delay: .50s
+    }
+
+    .delay-6 {
+      animation-delay: .62s
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 0.55rem;
+      color: #fff;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-field:focus {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
+    }
+
+    .input-label {
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      color: #9ca3af;
+      font-size: 0.875rem;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 0 0.25rem;
+    }
+
+    .input-field:focus+.input-label,
+    .input-field:not(:placeholder-shown)+.input-label {
+      top: -0.6rem;
+      font-size: 0.75rem;
+      color: #4ade80;
+      background: #07110c;
+    }
+
+    /* 按钮按压反馈 —— 幅度已调小 */
+    .btn-press {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-press:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-press:active {
+      transform: scale(0.99);
+    }
+
+    .card-hover {
+      cursor: pointer;
+      transition: background .25s ease, transform .25s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .card-hover:hover {
+      background: rgba(255, 255, 255, .05);
+      transform: translateX(3px)
+    }
+
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 8, 5, .68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 20px;
+      opacity: 0;
+      transition: opacity .3s ease
+    }
+
+    .modal-mask.show {
+      display: flex;
+      opacity: 1
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow: auto;
+      background: rgba(8, 18, 13, .94);
+      border: 1px solid rgba(255, 255, 255, .10);
+      border-radius: 18px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .6);
+      transform: translateY(16px) scale(.97);
+      transition: transform .35s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .modal-mask.show .modal-card {
+      transform: none
+    }
+
+    .modal-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .modal-x {
+      cursor: pointer;
+      color: #9ca3af;
+      font-size: 18px;
+      line-height: 1;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s
+    }
+
+    .modal-x:hover {
+      background: rgba(255, 255, 255, .08);
+      color: #fff
+    }
+
+    .mbtn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: .7rem 1rem;
+      font-size: .85rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg, #16a34a, #0d9488);
+      transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+      white-space: nowrap
+    }
+
+    .mbtn:active {
+      transform: scale(.98)
+    }
+
+    .mini-input {
+      width: 100%;
+      padding: .7rem .85rem;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 10px;
+      color: #fff;
+      outline: none;
+      font-size: .9rem
+    }
+
+    .mini-input:focus {
+      border-color: rgba(74, 222, 128, .6);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, .15)
+    }
+
+    .bubble {
+      max-width: 80%;
+      padding: .6rem .85rem;
+      border-radius: 14px;
+      font-size: .9rem;
+      line-height: 1.4
+    }
+
+    .bubble.me {
+      margin-left: auto;
+      background: linear-gradient(135deg, #16a34a, #0d9488);
+      border-bottom-right-radius: 4px
+    }
+
+    .bubble.ai {
+      margin-right: auto;
+      background: rgba(255, 255, 255, .08);
+      border-bottom-left-radius: 4px
+    }
+
+    .prog-track {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .08);
+      overflow: hidden
+    }
+
+    .prog-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #34d399, #14b8a6);
+      border-radius: 99px;
+      transition: width .5s ease
+    }
+
+    .toast-wrap {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      pointer-events: none
+    }
+
+    .toast {
+      padding: .7rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(8, 18, 13, .95);
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: #fff;
+      font-size: .85rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+      opacity: 0;
+      transform: translateY(-12px);
+      transition: .35s cubic-bezier(.16, 1, .3, 1);
+      backdrop-filter: blur(10px)
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: none
+    }
+
+    .scan-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: .55rem .7rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .04);
+      font-size: .85rem;
+      margin-bottom: 8px
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, .6);
+      animation: pulseDot 1.2s infinite
+    }
+
+    @keyframes pulseDot {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, .6)
+      }
+
+      70% {
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0)
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0)
+      }
+    }
+
+    .glass-panel {
+      background: rgba(5, 15, 10, 0.38);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+  </style>
 </head>
+
 <body>
   <div class="bg-layer" aria-hidden="true">
     <canvas id="webgl-bg"></canvas>
@@ -75,40 +425,92 @@
       <div class="hidden md:flex flex-col justify-center flex-1 p-12 lg:p-20">
         <div class="fade-in-up delay-1 mb-12">
           <div class="flex items-center space-x-3 mb-8">
-            <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-green-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/20">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <div
+              class="w-10 h-10 rounded-lg bg-gradient-to-tr from-green-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-green-500/20">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
             </div>
-            <span class="text-xl font-bold tracking-wider">TANK <span class="font-light text-gray-400">37135</span></span>
+            <span class="text-xl font-bold tracking-wider">TANK <span
+                class="font-light text-gray-400">37135</span></span>
           </div>
-          <h1 class="text-4xl lg:text-5xl font-bold leading-tight mb-5">注册 Tank37135<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400">尊享至尊会员生态</span></h1>
+          <h1 class="text-4xl lg:text-5xl font-bold leading-tight mb-5">注册 Tank37135<br><span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400">尊享至尊会员生态</span></h1>
           <p class="text-gray-400 text-base max-w-md">五大核动力权益，一站式重塑你的数字生活。登录后即刻激活，全部特权永久尊享。</p>
         </div>
         <div class="space-y-4 max-w-md">
-          <div class="flex items-start space-x-4 fade-in-up delay-2 card-hover rounded-xl -mx-3 px-3 py-2" data-fx="msg" role="button" tabindex="0">
-            <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-            <div><h3 class="font-semibold text-white">闪电回信引擎 · 消息秒回 <span style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3><p class="text-sm text-gray-500 mt-1">毫秒级响应 SLA，你发出的每一条消息都被光速对待。</p></div>
+          <div class="flex items-start space-x-4 fade-in-up delay-2 card-hover rounded-xl -mx-3 px-3 py-2" data-fx="msg"
+            role="button" tabindex="0">
+            <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400"><svg width="20" height="20"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg></div>
+            <div>
+              <h3 class="font-semibold text-white">闪电回信引擎 · 消息秒回 <span
+                  style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3>
+              <p class="text-sm text-gray-500 mt-1">毫秒级响应 SLA，你发出的每一条消息都被光速对待。</p>
+            </div>
           </div>
-          <div class="flex items-start space-x-4 fade-in-up delay-3 card-hover rounded-xl -mx-3 px-3 py-2" data-fx="reinstall" role="button" tabindex="0">
-            <div class="p-2 rounded-lg bg-green-500/10 text-green-400"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
-            <div><h3 class="font-semibold text-white">云端重装大师 · 免费远程装系统 <span style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3><p class="text-sm text-gray-500 mt-1">一键裸机重置，原厂纯净镜像，专家远程全程护航。</p></div>
+          <div class="flex items-start space-x-4 fade-in-up delay-3 card-hover rounded-xl -mx-3 px-3 py-2"
+            data-fx="reinstall" role="button" tabindex="0">
+            <div class="p-2 rounded-lg bg-green-500/10 text-green-400"><svg width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 18v3" />
+              </svg></div>
+            <div>
+              <h3 class="font-semibold text-white">云端重装大师 · 免费远程装系统 <span
+                  style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3>
+              <p class="text-sm text-gray-500 mt-1">一键裸机重置，原厂纯净镜像，专家远程全程护航。</p>
+            </div>
           </div>
-          <div class="flex items-start space-x-4 fade-in-up delay-4 card-hover rounded-xl -mx-3 px-3 py-2" data-fx="paste" role="button" tabindex="0">
-            <div class="p-2 rounded-lg bg-lime-500/10 text-lime-400"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg></div>
-            <div><h3 class="font-semibold text-white">粘贴造物引擎 · Ctrl+V 创作 <span style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3><p class="text-sm text-gray-500 mt-1">释放组合键的创造力，复制即灵感，粘贴即作品。</p></div>
+          <div class="flex items-start space-x-4 fade-in-up delay-4 card-hover rounded-xl -mx-3 px-3 py-2"
+            data-fx="paste" role="button" tabindex="0">
+            <div class="p-2 rounded-lg bg-lime-500/10 text-lime-400"><svg width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+                <path d="M9 13l2 2 4-4" />
+              </svg></div>
+            <div>
+              <h3 class="font-semibold text-white">粘贴造物引擎 · Ctrl+V 创作 <span
+                  style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3>
+              <p class="text-sm text-gray-500 mt-1">释放组合键的创造力，复制即灵感，粘贴即作品。</p>
+            </div>
           </div>
-          <div class="flex items-start space-x-4 fade-in-up delay-5 card-hover rounded-xl -mx-3 px-3 py-2" data-fx="bing" role="button" tabindex="0">
-            <div class="p-2 rounded-lg bg-teal-500/10 text-teal-400"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-            <div><h3 class="font-semibold text-white">Bing 智搜中枢 · 极速检索 <span style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3><p class="text-sm text-gray-500 mt-1">接入微软 Bing 强核引擎，海量信息一触即达。</p></div>
+          <div class="flex items-start space-x-4 fade-in-up delay-5 card-hover rounded-xl -mx-3 px-3 py-2"
+            data-fx="bing" role="button" tabindex="0">
+            <div class="p-2 rounded-lg bg-teal-500/10 text-teal-400"><svg width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg></div>
+            <div>
+              <h3 class="font-semibold text-white">Bing 智搜中枢 · 极速检索 <span
+                  style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3>
+              <p class="text-sm text-gray-500 mt-1">接入微软 Bing 强核引擎，海量信息一触即达。</p>
+            </div>
           </div>
-          <div class="flex items-start space-x-4 fade-in-up delay-6 card-hover rounded-xl -mx-3 px-3 py-2" data-fx="av" role="button" tabindex="0">
-            <div class="p-2 rounded-lg bg-green-500/10 text-green-400"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
-            <div><h3 class="font-semibold text-white">双擎猎毒卫士 · 360 / 猎鹰 <span style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3><p class="text-sm text-gray-500 mt-1">360 与猎鹰双引擎并发扫描，把病毒扼杀在萌芽。</p></div>
+          <div class="flex items-start space-x-4 fade-in-up delay-6 card-hover rounded-xl -mx-3 px-3 py-2" data-fx="av"
+            role="button" tabindex="0">
+            <div class="p-2 rounded-lg bg-green-500/10 text-green-400"><svg width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg></div>
+            <div>
+              <h3 class="font-semibold text-white">双擎猎毒卫士 · 360 / 猎鹰 <span
+                  style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3>
+              <p class="text-sm text-gray-500 mt-1">360 与猎鹰双引擎并发扫描，把病毒扼杀在萌芽。</p>
+            </div>
           </div>
         </div>
         <div class="mt-10 fade-in-up delay-5">
           <p class="text-xs text-gray-600 uppercase tracking-widest mb-4">已有 1,337,420 位 Tank 加入至尊生态</p>
           <div class="flex space-x-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-            <span class="font-bold text-lg">FORBES</span><span class="font-bold text-lg italic">Bloomberg</span><span class="font-black text-lg">Tank Weekly</span>
+            <span class="font-bold text-lg">FORBES</span><span class="font-bold text-lg italic">Bloomberg</span><span
+              class="font-black text-lg">Tank Weekly</span>
           </div>
         </div>
       </div>
@@ -117,7 +519,11 @@
       <div class="flex-1 flex items-center justify-center p-6 sm:p-12 glass-panel md:border-l border-white/[0.06]">
         <div class="w-full max-w-[380px]">
           <div class="md:hidden flex items-center justify-center space-x-2 mb-8 fade-in-up delay-1">
-            <div class="w-8 h-8 rounded bg-gradient-to-tr from-green-500 to-emerald-500 flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div
+              class="w-8 h-8 rounded bg-gradient-to-tr from-green-500 to-emerald-500 flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg></div>
             <span class="text-lg font-bold">TANK 37135</span>
           </div>
           <div class="mb-8 fade-in-up delay-1">
@@ -125,306 +531,575 @@
             <p class="text-sm text-gray-400 mt-2">登录你的 Tank37135 至尊账号，即刻解锁五大权益</p>
           </div>
           <form action="#" method="POST" class="space-y-5">
-            <div class="input-group fade-in-up delay-2"><input type="text" id="username" class="input-field" placeholder=" " required><label for="username" class="input-label">Tank37135 账号 / 手机号</label></div>
-            <div class="input-group fade-in-up delay-3"><input type="password" id="password" class="input-field" placeholder=" " required><label for="password" class="input-label">登录密码</label></div>
+            <div class="input-group fade-in-up delay-2"><input type="text" id="username" class="input-field"
+                placeholder=" " required><label for="username" class="input-label">Tank37135 账号 / 手机号</label></div>
+            <div class="input-group fade-in-up delay-3"><input type="password" id="password" class="input-field"
+                placeholder=" " required><label for="password" class="input-label">登录密码</label></div>
             <div class="flex items-center justify-between text-xs fade-in-up delay-4">
-              <label class="flex items-center space-x-2 text-gray-400 cursor-pointer group"><input type="checkbox" class="w-3.5 h-3.5 rounded border-white/20 bg-transparent text-green-500 focus:ring-offset-0 focus:ring-green-500/50"><span class="group-hover:text-white transition-colors">保持登录状态</span></label>
+              <label class="flex items-center space-x-2 text-gray-400 cursor-pointer group"><input type="checkbox"
+                  class="w-3.5 h-3.5 rounded border-white/20 bg-transparent text-green-500 focus:ring-offset-0 focus:ring-green-500/50"><span
+                  class="group-hover:text-white transition-colors">保持登录状态</span></label>
               <a href="#" id="forgotLink" class="text-green-400 hover:text-green-300 transition-colors">找回密码？</a>
             </div>
-            <div class="fade-in-up delay-5"><button type="submit" class="btn-press w-full py-3.5 mt-2 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 rounded-lg text-sm font-medium shadow-lg shadow-green-500/25 transition-colors duration-300">登录</button></div>
+            <div class="fade-in-up delay-5"><button type="submit"
+                class="btn-press w-full py-3.5 mt-2 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 rounded-lg text-sm font-medium shadow-lg shadow-green-500/25 transition-colors duration-300">登录</button>
+            </div>
           </form>
           <div class="mt-8 fade-in-up delay-6">
-            <div class="relative flex items-center justify-center mb-6"><div class="absolute w-full border-t border-white/[0.08]"></div><span class="relative px-3 text-xs text-gray-500 bg-[#07110c]">或使用以下方式登录</span></div>
-            <div class="grid grid-cols-2 gap-3">
-              <button class="btn-press flex items-center justify-center py-2.5 bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] transition-colors" data-login="Tank ID 一键登录"><svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.702"/></svg><span class="text-sm">Tank ID</span></button>
-              <button class="btn-press flex items-center justify-center py-2.5 bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] transition-colors" data-login="扫码授权登录"><svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span class="text-sm">扫码授权</span></button>
+            <div class="relative flex items-center justify-center mb-6">
+              <div class="absolute w-full border-t border-white/[0.08]"></div><span
+                class="relative px-3 text-xs text-gray-500 bg-[#07110c]">或使用以下方式登录</span>
             </div>
-            <button id="moreLoginToggle" class="btn-press w-full mt-3 py-2.5 text-xs text-green-300 bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:text-green-200 transition-colors">展开全部 113 种登录方式 ⌄</button>
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                class="btn-press flex items-center justify-center py-2.5 bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] transition-colors"
+                data-login="Tank ID 一键登录"><svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.702" />
+                </svg><span class="text-sm">Tank ID</span></button>
+              <button
+                class="btn-press flex items-center justify-center py-2.5 bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] transition-colors"
+                data-login="扫码授权登录"><svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                  <path
+                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                  <path
+                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                  <path
+                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                </svg><span class="text-sm">扫码授权</span></button>
+            </div>
+            <button id="moreLoginToggle"
+              class="btn-press w-full mt-3 py-2.5 text-xs text-green-300 bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:text-green-200 transition-colors">展开全部
+              113 种登录方式 ⌄</button>
             <div id="moreLoginWrap" class="hidden mt-3">
               <div class="text-[11px] text-gray-500 mb-2">更多登录方式 · 共 113 种，任选其一（部分需 Tank 睡醒后开通）</div>
               <div id="moreLoginGrid" class="grid grid-cols-2 gap-2 max-h-[240px] overflow-y-auto pr-1">
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="手机号短信验证码登录"><span class="text-green-400/80 mr-1">1</span>手机号短信验证码登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="语音电话播报验证码登录"><span class="text-green-400/80 mr-1">2</span>语音电话播报验证码登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="闪信验证码登录"><span class="text-green-400/80 mr-1">3</span>闪信验证码登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="运营商本机号码一键登录"><span class="text-green-400/80 mr-1">4</span>运营商本机号码一键登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="彩信验证登录"><span class="text-green-400/80 mr-1">5</span>彩信验证登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="短信上行登录"><span class="text-green-400/80 mr-1">6</span>短信上行登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="通话核验登录"><span class="text-green-400/80 mr-1">7</span>通话核验登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="指纹识别登录"><span class="text-green-400/80 mr-1">8</span>指纹识别登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="人脸识别人脸比对登录"><span class="text-green-400/80 mr-1">9</span>人脸识别人脸比对登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="声纹识别登录"><span class="text-green-400/80 mr-1">10</span>声纹识别登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="虹膜识别登录"><span class="text-green-400/80 mr-1">11</span>虹膜识别登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="掌纹识别登录"><span class="text-green-400/80 mr-1">12</span>掌纹识别登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="掌静脉识别登录"><span class="text-green-400/80 mr-1">13</span>掌静脉识别登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="指静脉识别登录"><span class="text-green-400/80 mr-1">14</span>指静脉识别登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="笔迹签名识别登录"><span class="text-green-400/80 mr-1">15</span>笔迹签名识别登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="心率特征识别登录"><span class="text-green-400/80 mr-1">16</span>心率特征识别登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="脑电波特征识别"><span class="text-green-400/80 mr-1">17</span>脑电波特征识别</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="App 扫码登录"><span class="text-green-400/80 mr-1">18</span>App 扫码登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="小程序扫码登录"><span class="text-green-400/80 mr-1">19</span>小程序扫码登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="硬件 UKey / 安全密钥登录"><span class="text-green-400/80 mr-1">20</span>硬件 UKey / 安全密钥登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="TOTP 动态令牌登录"><span class="text-green-400/80 mr-1">21</span>TOTP 动态令牌登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="HOTP 硬件口令令牌"><span class="text-green-400/80 mr-1">22</span>HOTP 硬件口令令牌</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="二维码 + 一次性密钥登录"><span class="text-green-400/80 mr-1">23</span>二维码 + 一次性密钥登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="NFC 卡片 / 标签触碰登录"><span class="text-green-400/80 mr-1">24</span>NFC 卡片 / 标签触碰登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="蓝牙设备就近授权登录"><span class="text-green-400/80 mr-1">25</span>蓝牙设备就近授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="微信授权登录"><span class="text-green-400/80 mr-1">26</span>微信授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="QQ 授权登录"><span class="text-green-400/80 mr-1">27</span>QQ 授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="支付宝授权登录"><span class="text-green-400/80 mr-1">28</span>支付宝授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="抖音授权登录"><span class="text-green-400/80 mr-1">29</span>抖音授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="微博授权登录"><span class="text-green-400/80 mr-1">30</span>微博授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Apple ID 登录"><span class="text-green-400/80 mr-1">31</span>Apple ID 登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Google 账号登录"><span class="text-green-400/80 mr-1">32</span>Google 账号登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="GitHub 账号登录"><span class="text-green-400/80 mr-1">33</span>GitHub 账号登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="企业统一身份 SSO 登录"><span class="text-green-400/80 mr-1">34</span>企业统一身份 SSO 登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="KFC 肯德基会员授权登录"><span class="text-green-400/80 mr-1">35</span>KFC 肯德基会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="美团账号授权登录"><span class="text-green-400/80 mr-1">36</span>美团账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="饿了么账号授权登录"><span class="text-green-400/80 mr-1">37</span>饿了么账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="京东账号授权登录"><span class="text-green-400/80 mr-1">38</span>京东账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="微软 Microsoft 账号登录"><span class="text-green-400/80 mr-1">39</span>微软 Microsoft 账号登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Discord 授权登录"><span class="text-green-400/80 mr-1">40</span>Discord 授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="B 站哔哩哔哩授权登录"><span class="text-green-400/80 mr-1">41</span>B 站哔哩哔哩授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Gitee 码云授权登录"><span class="text-green-400/80 mr-1">42</span>Gitee 码云授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="小米账号授权登录"><span class="text-green-400/80 mr-1">43</span>小米账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="淘宝账号授权登录"><span class="text-green-400/80 mr-1">44</span>淘宝账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="小红书账号授权登录"><span class="text-green-400/80 mr-1">45</span>小红书账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="网易云音乐账号授权登录"><span class="text-green-400/80 mr-1">46</span>网易云音乐账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="虎牙账号授权登录"><span class="text-green-400/80 mr-1">47</span>虎牙账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="斗鱼账号授权登录"><span class="text-green-400/80 mr-1">48</span>斗鱼账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Steam 账号授权登录"><span class="text-green-400/80 mr-1">49</span>Steam 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="原神米哈游通行证授权登录"><span class="text-green-400/80 mr-1">50</span>原神米哈游通行证授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="华为账号授权登录"><span class="text-green-400/80 mr-1">51</span>华为账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="OPPO 账号授权登录"><span class="text-green-400/80 mr-1">52</span>OPPO 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="vivo 账号授权登录"><span class="text-green-400/80 mr-1">53</span>vivo 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="荣耀账号授权登录"><span class="text-green-400/80 mr-1">54</span>荣耀账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="今日头条账号授权登录"><span class="text-green-400/80 mr-1">55</span>今日头条账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="知乎账号授权登录"><span class="text-green-400/80 mr-1">56</span>知乎账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="快手账号授权登录"><span class="text-green-400/80 mr-1">57</span>快手账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="拼多多账号授权登录"><span class="text-green-400/80 mr-1">58</span>拼多多账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Slack 授权登录"><span class="text-green-400/80 mr-1">59</span>Slack 授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Telegram 授权登录"><span class="text-green-400/80 mr-1">60</span>Telegram 授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="X 授权登录"><span class="text-green-400/80 mr-1">61</span>X 授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="LinkedIn 领英授权登录"><span class="text-green-400/80 mr-1">62</span>LinkedIn 领英授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="GitLab 授权登录"><span class="text-green-400/80 mr-1">63</span>GitLab 授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="麦当劳会员授权登录"><span class="text-green-400/80 mr-1">64</span>麦当劳会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="瑞幸会员授权登录"><span class="text-green-400/80 mr-1">65</span>瑞幸会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="星巴克会员授权登录"><span class="text-green-400/80 mr-1">66</span>星巴克会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="蜜雪冰城会员授权登录"><span class="text-green-400/80 mr-1">67</span>蜜雪冰城会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="豆瓣账号授权登录"><span class="text-green-400/80 mr-1">68</span>豆瓣账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Notion 账号授权登录"><span class="text-green-400/80 mr-1">69</span>Notion 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Figma 账号授权登录"><span class="text-green-400/80 mr-1">70</span>Figma 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="酷安账号授权登录"><span class="text-green-400/80 mr-1">71</span>酷安账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="4399 账号授权登录"><span class="text-green-400/80 mr-1">72</span>4399 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="喜茶会员授权登录"><span class="text-green-400/80 mr-1">73</span>喜茶会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="搜狐账号授权登录"><span class="text-green-400/80 mr-1">74</span>搜狐账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="芒果 TV 账号授权登录"><span class="text-green-400/80 mr-1">75</span>芒果 TV 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="爱奇艺账号授权登录"><span class="text-green-400/80 mr-1">76</span>爱奇艺账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="腾讯视频账号授权登录"><span class="text-green-400/80 mr-1">77</span>腾讯视频账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="哔哩哔哩游戏账号授权登录"><span class="text-green-400/80 mr-1">78</span>哔哩哔哩游戏账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Epic Games 账号授权登录"><span class="text-green-400/80 mr-1">79</span>Epic Games 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Origin 账号授权登录"><span class="text-green-400/80 mr-1">80</span>Origin 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Roblox 账号授权登录"><span class="text-green-400/80 mr-1">81</span>Roblox 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="飞书个人账号授权登录"><span class="text-green-400/80 mr-1">82</span>飞书个人账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="金山文档账号授权登录"><span class="text-green-400/80 mr-1">83</span>金山文档账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="语雀账号授权登录"><span class="text-green-400/80 mr-1">84</span>语雀账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="印象笔记账号授权登录"><span class="text-green-400/80 mr-1">85</span>印象笔记账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="阿里云账号授权登录"><span class="text-green-400/80 mr-1">86</span>阿里云账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="腾讯云账号授权登录"><span class="text-green-400/80 mr-1">87</span>腾讯云账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="甲骨文 Oracle 账号授权登录"><span class="text-green-400/80 mr-1">88</span>甲骨文 Oracle 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="古茗会员授权登录"><span class="text-green-400/80 mr-1">89</span>古茗会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="库迪会员授权登录"><span class="text-green-400/80 mr-1">90</span>库迪会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="必胜客会员授权登录"><span class="text-green-400/80 mr-1">91</span>必胜客会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="汉堡王会员授权登录"><span class="text-green-400/80 mr-1">92</span>汉堡王会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Pinterest 授权登录"><span class="text-green-400/80 mr-1">93</span>Pinterest 授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Reddit 授权登录"><span class="text-green-400/80 mr-1">94</span>Reddit 授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Spotify 授权登录"><span class="text-green-400/80 mr-1">95</span>Spotify 授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="YouTube 账号授权登录"><span class="text-green-400/80 mr-1">96</span>YouTube 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="Line 账号授权登录"><span class="text-green-400/80 mr-1">97</span>Line 账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="快手小游戏账号授权登录"><span class="text-green-400/80 mr-1">98</span>快手小游戏账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="米游社账号授权登录"><span class="text-green-400/80 mr-1">99</span>米游社账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="努比亚账号授权登录"><span class="text-green-400/80 mr-1">100</span>努比亚账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="realme 真我账号授权登录"><span class="text-green-400/80 mr-1">101</span>realme 真我账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="一加账号授权登录"><span class="text-green-400/80 mr-1">102</span>一加账号授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="茶百道会员授权登录"><span class="text-green-400/80 mr-1">103</span>茶百道会员授权登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="设备证书 / 设备指纹免密登录"><span class="text-green-400/80 mr-1">104</span>设备证书 / 设备指纹免密登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="推送确认登录"><span class="text-green-400/80 mr-1">105</span>推送确认登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="邮箱链接一键登录"><span class="text-green-400/80 mr-1">106</span>邮箱链接一键登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="图形手势解锁登录"><span class="text-green-400/80 mr-1">107</span>图形手势解锁登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="图案密码登录"><span class="text-green-400/80 mr-1">108</span>图案密码登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="位置可信校验登录"><span class="text-green-400/80 mr-1">109</span>位置可信校验登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="时间令牌登录"><span class="text-green-400/80 mr-1">110</span>时间令牌登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="共享设备临时授权码登录"><span class="text-green-400/80 mr-1">111</span>共享设备临时授权码登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="证书 SSL 客户端证书登录"><span class="text-green-400/80 mr-1">112</span>证书 SSL 客户端证书登录</button>
-              <button class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300" data-login="多因子组合登录"><span class="text-green-400/80 mr-1">113</span>多因子组合登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="手机号短信验证码登录"><span class="text-green-400/80 mr-1">1</span>手机号短信验证码登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="语音电话播报验证码登录"><span class="text-green-400/80 mr-1">2</span>语音电话播报验证码登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="闪信验证码登录"><span class="text-green-400/80 mr-1">3</span>闪信验证码登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="运营商本机号码一键登录"><span class="text-green-400/80 mr-1">4</span>运营商本机号码一键登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="彩信验证登录"><span class="text-green-400/80 mr-1">5</span>彩信验证登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="短信上行登录"><span class="text-green-400/80 mr-1">6</span>短信上行登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="通话核验登录"><span class="text-green-400/80 mr-1">7</span>通话核验登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="指纹识别登录"><span class="text-green-400/80 mr-1">8</span>指纹识别登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="人脸识别人脸比对登录"><span class="text-green-400/80 mr-1">9</span>人脸识别人脸比对登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="声纹识别登录"><span class="text-green-400/80 mr-1">10</span>声纹识别登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="虹膜识别登录"><span class="text-green-400/80 mr-1">11</span>虹膜识别登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="掌纹识别登录"><span class="text-green-400/80 mr-1">12</span>掌纹识别登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="掌静脉识别登录"><span class="text-green-400/80 mr-1">13</span>掌静脉识别登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="指静脉识别登录"><span class="text-green-400/80 mr-1">14</span>指静脉识别登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="笔迹签名识别登录"><span class="text-green-400/80 mr-1">15</span>笔迹签名识别登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="心率特征识别登录"><span class="text-green-400/80 mr-1">16</span>心率特征识别登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="脑电波特征识别"><span class="text-green-400/80 mr-1">17</span>脑电波特征识别</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="App 扫码登录"><span class="text-green-400/80 mr-1">18</span>App 扫码登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="小程序扫码登录"><span class="text-green-400/80 mr-1">19</span>小程序扫码登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="硬件 UKey / 安全密钥登录"><span class="text-green-400/80 mr-1">20</span>硬件 UKey / 安全密钥登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="TOTP 动态令牌登录"><span class="text-green-400/80 mr-1">21</span>TOTP 动态令牌登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="HOTP 硬件口令令牌"><span class="text-green-400/80 mr-1">22</span>HOTP 硬件口令令牌</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="二维码 + 一次性密钥登录"><span class="text-green-400/80 mr-1">23</span>二维码 + 一次性密钥登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="NFC 卡片 / 标签触碰登录"><span class="text-green-400/80 mr-1">24</span>NFC 卡片 / 标签触碰登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="蓝牙设备就近授权登录"><span class="text-green-400/80 mr-1">25</span>蓝牙设备就近授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="微信授权登录"><span class="text-green-400/80 mr-1">26</span>微信授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="QQ 授权登录"><span class="text-green-400/80 mr-1">27</span>QQ 授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="支付宝授权登录"><span class="text-green-400/80 mr-1">28</span>支付宝授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="抖音授权登录"><span class="text-green-400/80 mr-1">29</span>抖音授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="微博授权登录"><span class="text-green-400/80 mr-1">30</span>微博授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Apple ID 登录"><span class="text-green-400/80 mr-1">31</span>Apple ID 登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Google 账号登录"><span class="text-green-400/80 mr-1">32</span>Google 账号登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="GitHub 账号登录"><span class="text-green-400/80 mr-1">33</span>GitHub 账号登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="企业统一身份 SSO 登录"><span class="text-green-400/80 mr-1">34</span>企业统一身份 SSO 登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="KFC 肯德基会员授权登录"><span class="text-green-400/80 mr-1">35</span>KFC 肯德基会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="美团账号授权登录"><span class="text-green-400/80 mr-1">36</span>美团账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="饿了么账号授权登录"><span class="text-green-400/80 mr-1">37</span>饿了么账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="京东账号授权登录"><span class="text-green-400/80 mr-1">38</span>京东账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="微软 Microsoft 账号登录"><span class="text-green-400/80 mr-1">39</span>微软 Microsoft
+                  账号登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Discord 授权登录"><span class="text-green-400/80 mr-1">40</span>Discord 授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="B 站哔哩哔哩授权登录"><span class="text-green-400/80 mr-1">41</span>B 站哔哩哔哩授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Gitee 码云授权登录"><span class="text-green-400/80 mr-1">42</span>Gitee 码云授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="小米账号授权登录"><span class="text-green-400/80 mr-1">43</span>小米账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="淘宝账号授权登录"><span class="text-green-400/80 mr-1">44</span>淘宝账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="小红书账号授权登录"><span class="text-green-400/80 mr-1">45</span>小红书账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="网易云音乐账号授权登录"><span class="text-green-400/80 mr-1">46</span>网易云音乐账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="虎牙账号授权登录"><span class="text-green-400/80 mr-1">47</span>虎牙账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="斗鱼账号授权登录"><span class="text-green-400/80 mr-1">48</span>斗鱼账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Steam 账号授权登录"><span class="text-green-400/80 mr-1">49</span>Steam 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="原神米哈游通行证授权登录"><span class="text-green-400/80 mr-1">50</span>原神米哈游通行证授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="华为账号授权登录"><span class="text-green-400/80 mr-1">51</span>华为账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="OPPO 账号授权登录"><span class="text-green-400/80 mr-1">52</span>OPPO 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="vivo 账号授权登录"><span class="text-green-400/80 mr-1">53</span>vivo 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="荣耀账号授权登录"><span class="text-green-400/80 mr-1">54</span>荣耀账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="今日头条账号授权登录"><span class="text-green-400/80 mr-1">55</span>今日头条账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="知乎账号授权登录"><span class="text-green-400/80 mr-1">56</span>知乎账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="快手账号授权登录"><span class="text-green-400/80 mr-1">57</span>快手账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="拼多多账号授权登录"><span class="text-green-400/80 mr-1">58</span>拼多多账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Slack 授权登录"><span class="text-green-400/80 mr-1">59</span>Slack 授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Telegram 授权登录"><span class="text-green-400/80 mr-1">60</span>Telegram 授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="X 授权登录"><span class="text-green-400/80 mr-1">61</span>X 授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="LinkedIn 领英授权登录"><span class="text-green-400/80 mr-1">62</span>LinkedIn 领英授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="GitLab 授权登录"><span class="text-green-400/80 mr-1">63</span>GitLab 授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="麦当劳会员授权登录"><span class="text-green-400/80 mr-1">64</span>麦当劳会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="瑞幸会员授权登录"><span class="text-green-400/80 mr-1">65</span>瑞幸会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="星巴克会员授权登录"><span class="text-green-400/80 mr-1">66</span>星巴克会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="蜜雪冰城会员授权登录"><span class="text-green-400/80 mr-1">67</span>蜜雪冰城会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="豆瓣账号授权登录"><span class="text-green-400/80 mr-1">68</span>豆瓣账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Notion 账号授权登录"><span class="text-green-400/80 mr-1">69</span>Notion 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Figma 账号授权登录"><span class="text-green-400/80 mr-1">70</span>Figma 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="酷安账号授权登录"><span class="text-green-400/80 mr-1">71</span>酷安账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="4399 账号授权登录"><span class="text-green-400/80 mr-1">72</span>4399 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="喜茶会员授权登录"><span class="text-green-400/80 mr-1">73</span>喜茶会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="搜狐账号授权登录"><span class="text-green-400/80 mr-1">74</span>搜狐账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="芒果 TV 账号授权登录"><span class="text-green-400/80 mr-1">75</span>芒果 TV 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="爱奇艺账号授权登录"><span class="text-green-400/80 mr-1">76</span>爱奇艺账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="腾讯视频账号授权登录"><span class="text-green-400/80 mr-1">77</span>腾讯视频账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="哔哩哔哩游戏账号授权登录"><span class="text-green-400/80 mr-1">78</span>哔哩哔哩游戏账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Epic Games 账号授权登录"><span class="text-green-400/80 mr-1">79</span>Epic Games
+                  账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Origin 账号授权登录"><span class="text-green-400/80 mr-1">80</span>Origin 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Roblox 账号授权登录"><span class="text-green-400/80 mr-1">81</span>Roblox 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="飞书个人账号授权登录"><span class="text-green-400/80 mr-1">82</span>飞书个人账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="金山文档账号授权登录"><span class="text-green-400/80 mr-1">83</span>金山文档账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="语雀账号授权登录"><span class="text-green-400/80 mr-1">84</span>语雀账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="印象笔记账号授权登录"><span class="text-green-400/80 mr-1">85</span>印象笔记账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="阿里云账号授权登录"><span class="text-green-400/80 mr-1">86</span>阿里云账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="腾讯云账号授权登录"><span class="text-green-400/80 mr-1">87</span>腾讯云账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="甲骨文 Oracle 账号授权登录"><span class="text-green-400/80 mr-1">88</span>甲骨文 Oracle
+                  账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="古茗会员授权登录"><span class="text-green-400/80 mr-1">89</span>古茗会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="库迪会员授权登录"><span class="text-green-400/80 mr-1">90</span>库迪会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="必胜客会员授权登录"><span class="text-green-400/80 mr-1">91</span>必胜客会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="汉堡王会员授权登录"><span class="text-green-400/80 mr-1">92</span>汉堡王会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Pinterest 授权登录"><span class="text-green-400/80 mr-1">93</span>Pinterest 授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Reddit 授权登录"><span class="text-green-400/80 mr-1">94</span>Reddit 授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Spotify 授权登录"><span class="text-green-400/80 mr-1">95</span>Spotify 授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="YouTube 账号授权登录"><span class="text-green-400/80 mr-1">96</span>YouTube 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="Line 账号授权登录"><span class="text-green-400/80 mr-1">97</span>Line 账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="快手小游戏账号授权登录"><span class="text-green-400/80 mr-1">98</span>快手小游戏账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="米游社账号授权登录"><span class="text-green-400/80 mr-1">99</span>米游社账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="努比亚账号授权登录"><span class="text-green-400/80 mr-1">100</span>努比亚账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="realme 真我账号授权登录"><span class="text-green-400/80 mr-1">101</span>realme 真我账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="一加账号授权登录"><span class="text-green-400/80 mr-1">102</span>一加账号授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="茶百道会员授权登录"><span class="text-green-400/80 mr-1">103</span>茶百道会员授权登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="设备证书 / 设备指纹免密登录"><span class="text-green-400/80 mr-1">104</span>设备证书 / 设备指纹免密登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="推送确认登录"><span class="text-green-400/80 mr-1">105</span>推送确认登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="邮箱链接一键登录"><span class="text-green-400/80 mr-1">106</span>邮箱链接一键登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="图形手势解锁登录"><span class="text-green-400/80 mr-1">107</span>图形手势解锁登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="图案密码登录"><span class="text-green-400/80 mr-1">108</span>图案密码登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="位置可信校验登录"><span class="text-green-400/80 mr-1">109</span>位置可信校验登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="时间令牌登录"><span class="text-green-400/80 mr-1">110</span>时间令牌登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="共享设备临时授权码登录"><span class="text-green-400/80 mr-1">111</span>共享设备临时授权码登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="证书 SSL 客户端证书登录"><span class="text-green-400/80 mr-1">112</span>证书 SSL 客户端证书登录</button>
+                <button
+                  class="btn-press login-method px-2.5 py-2 text-[11px] leading-tight text-left bg-white/[0.03] border border-white/10 rounded-lg hover:bg-white/[0.08] hover:border-green-500/30 hover:text-white transition-colors text-gray-300"
+                  data-login="多因子组合登录"><span class="text-green-400/80 mr-1">113</span>多因子组合登录</button>
               </div>
             </div>
           </div>
-<div class="mt-8 text-center text-xs text-gray-500 fade-in-up delay-6">还没有账号？ <a href="#" class="text-gray-300 hover:text-white transition-colors">注册 Tank37135 立享全部权益</a></div>
+          <div class="mt-8 text-center text-xs text-gray-500 fade-in-up delay-6">还没有账号？ <a href="../sign-on/"
+              class="text-gray-300 hover:text-white transition-colors">注册 Tank37135 立享全部权益</a></div>
         </div>
       </div>
     </div>
   </div>
 
-<script>
-(function(){
-  'use strict';
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const canvas = document.getElementById('webgl-bg');
-  const cursorGlow = document.getElementById('cursorGlow');
-  function initWebGL(){
-    const gl = canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
-    if(!gl) return false;
-    const vsSource = 'attribute vec2 a_pos; void main(){ gl_Position = vec4(a_pos,0.0,1.0); }';
-    const fsSource = [
-      'precision highp float;',
-      'uniform float u_time; uniform vec2 u_res; uniform vec2 u_mouse; uniform float u_opacity;',
-      'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
-      'float noise(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); vec2 u=f*f*(3.0-2.0*f); return mix(mix(hash(i+vec2(0.0,0.0)),hash(i+vec2(1.0,0.0)),u.x), mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),u.x),u.y); }',
-      'float fbm(vec2 p){ float v=0.0; float a=0.5; for(int i=0;i<4;i++){ v+=a*noise(p); p*=2.0; a*=0.5;} return v; }',
-      'void main(){',
-      ' vec2 uv = gl_FragCoord.xy / u_res;',
-      ' vec2 p = (gl_FragCoord.xy - 0.5*u_res)/min(u_res.x,u_res.y);',
-      ' float t = u_time*0.12;',
-      ' vec2 q = vec2(fbm(p*2.0+vec2(0.0,t)), fbm(p*2.0+vec2(5.2,1.3+t)));',
-      ' vec2 r = vec2(fbm(p*2.0+4.0*q+vec2(1.7,9.2+t*0.5)), fbm(p*2.0+4.0*q+vec2(8.3,2.8+t*0.7)));',
-      ' float f = fbm(p*2.0+4.0*r);',
-      ' vec3 c_dark=vec3(0.006,0.018,0.011); vec3 c_green=vec3(0.060,0.520,0.250); vec3 c_lime=vec3(0.360,0.690,0.140); vec3 c_emerald=vec3(0.025,0.430,0.310); vec3 c_teal=vec3(0.030,0.500,0.420);',
-      ' vec3 col=c_dark;',
-      ' col=mix(col,c_green,smoothstep(0.00,0.70,f));',
-      ' col=mix(col,c_lime,smoothstep(0.30,0.90,q.x*0.6+0.3)*0.65);',
-      ' col=mix(col,c_emerald,smoothstep(0.40,1.00,q.y*0.5+0.4)*0.45);',
-      ' col=mix(col,c_teal,smoothstep(0.50,1.00,r.x*0.5+0.5)*0.35);',
-      ' float vig=1.0-length(p)*0.55; col*=max(vig,0.0);',
-      ' vec2 mouseUV=u_mouse/u_res; float md=distance(uv,mouseUV);',
-      ' col+=vec3(0.12,0.42,0.22)*smoothstep(0.35,0.0,md)*0.28;',
-      ' gl_FragColor=vec4(col*u_opacity,1.0);',
-      '}'
-    ].join('\n');
-    function compile(type, src){ const sh=gl.createShader(type); gl.shaderSource(sh,src); gl.compileShader(sh); if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){ console.error(gl.getShaderInfoLog(sh)); gl.deleteShader(sh); return null;} return sh; }
-    const vs=compile(gl.VERTEX_SHADER,vsSource), fs=compile(gl.FRAGMENT_SHADER,fsSource);
-    if(!vs||!fs) return false;
-    const prog=gl.createProgram(); gl.attachShader(prog,vs); gl.attachShader(prog,fs); gl.linkProgram(prog);
-    if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){ console.error(gl.getProgramInfoLog(prog)); return false; }
-    gl.useProgram(prog);
-    const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-    const posLoc=gl.getAttribLocation(prog,'a_pos'); gl.enableVertexAttribArray(posLoc); gl.vertexAttribPointer(posLoc,2,gl.FLOAT,false,0,0);
-    const timeLoc=gl.getUniformLocation(prog,'u_time'), resLoc=gl.getUniformLocation(prog,'u_res'), mouseLoc=gl.getUniformLocation(prog,'u_mouse'), opacityLoc=gl.getUniformLocation(prog,'u_opacity');
-    let mouseX=0, mouseY=0;
-    document.addEventListener('pointermove', function(e){ mouseX=e.clientX; mouseY=e.clientY; });
-    function resize(){ const isMobile=window.innerWidth<768; const dpr=isMobile?1:Math.min(window.devicePixelRatio||1,2); const w=Math.floor(canvas.clientWidth*dpr), h=Math.floor(canvas.clientHeight*dpr); if(canvas.width!==w||canvas.height!==h){ canvas.width=w; canvas.height=h; gl.viewport(0,0,w,h);} }
-    const startTime=performance.now(); let rafId=null;
-    function render(now){ resize(); const elapsed=(now-startTime)/1000; const intro=Math.min(elapsed/2.0,1); const eased=1-Math.pow(1-intro,3);
-      const rect=canvas.getBoundingClientRect(); const mx=(mouseX-rect.left)*(canvas.width/rect.width); const my=(rect.height-(mouseY-rect.top))*(canvas.height/rect.height);
-      gl.uniform1f(timeLoc, prefersReduced.matches?0.0:elapsed); gl.uniform2f(resLoc, canvas.width, canvas.height); gl.uniform2f(mouseLoc, mx, my); gl.uniform1f(opacityLoc, eased);
-      gl.drawArrays(gl.TRIANGLES,0,3); rafId=requestAnimationFrame(render); }
-    rafId=requestAnimationFrame(render);
-    document.addEventListener('visibilitychange', function(){ if(document.hidden){ if(rafId){cancelAnimationFrame(rafId); rafId=null;} } else if(!rafId){ rafId=requestAnimationFrame(render);} });
-    return true;
-  }
-  if(!initWebGL()) document.body.classList.add('no-webgl');
-  if(!prefersReduced.matches && window.matchMedia('(pointer: fine)').matches){
-    let tx=window.innerWidth/2, ty=window.innerHeight/2, cx=tx, cy=ty, visible=false;
-    document.addEventListener('pointermove', function(e){ tx=e.clientX; ty=e.clientY; if(!visible){ visible=true; cursorGlow.style.opacity='1'; } });
-    document.addEventListener('pointerleave', function(){ visible=false; cursorGlow.style.opacity='0'; });
-    function tick(){ cx+=(tx-cx)*0.15; cy+=(ty-cy)*0.15; cursorGlow.style.transform='translate('+(cx-320)+'px, '+(cy-320)+'px)'; requestAnimationFrame(tick); }
-    requestAnimationFrame(tick);
-  }
-})();
-</script>
+  <script>
+    (function () {
+      'use strict';
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const canvas = document.getElementById('webgl-bg');
+      const cursorGlow = document.getElementById('cursorGlow');
+      function initWebGL() {
+        const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+        if (!gl) return false;
+        const vsSource = 'attribute vec2 a_pos; void main(){ gl_Position = vec4(a_pos,0.0,1.0); }';
+        const fsSource = [
+          'precision highp float;',
+          'uniform float u_time; uniform vec2 u_res; uniform vec2 u_mouse; uniform float u_opacity;',
+          'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
+          'float noise(vec2 p){ vec2 i=floor(p); vec2 f=fract(p); vec2 u=f*f*(3.0-2.0*f); return mix(mix(hash(i+vec2(0.0,0.0)),hash(i+vec2(1.0,0.0)),u.x), mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),u.x),u.y); }',
+          'float fbm(vec2 p){ float v=0.0; float a=0.5; for(int i=0;i<4;i++){ v+=a*noise(p); p*=2.0; a*=0.5;} return v; }',
+          'void main(){',
+          ' vec2 uv = gl_FragCoord.xy / u_res;',
+          ' vec2 p = (gl_FragCoord.xy - 0.5*u_res)/min(u_res.x,u_res.y);',
+          ' float t = u_time*0.12;',
+          ' vec2 q = vec2(fbm(p*2.0+vec2(0.0,t)), fbm(p*2.0+vec2(5.2,1.3+t)));',
+          ' vec2 r = vec2(fbm(p*2.0+4.0*q+vec2(1.7,9.2+t*0.5)), fbm(p*2.0+4.0*q+vec2(8.3,2.8+t*0.7)));',
+          ' float f = fbm(p*2.0+4.0*r);',
+          ' vec3 c_dark=vec3(0.006,0.018,0.011); vec3 c_green=vec3(0.060,0.520,0.250); vec3 c_lime=vec3(0.360,0.690,0.140); vec3 c_emerald=vec3(0.025,0.430,0.310); vec3 c_teal=vec3(0.030,0.500,0.420);',
+          ' vec3 col=c_dark;',
+          ' col=mix(col,c_green,smoothstep(0.00,0.70,f));',
+          ' col=mix(col,c_lime,smoothstep(0.30,0.90,q.x*0.6+0.3)*0.65);',
+          ' col=mix(col,c_emerald,smoothstep(0.40,1.00,q.y*0.5+0.4)*0.45);',
+          ' col=mix(col,c_teal,smoothstep(0.50,1.00,r.x*0.5+0.5)*0.35);',
+          ' float vig=1.0-length(p)*0.55; col*=max(vig,0.0);',
+          ' vec2 mouseUV=u_mouse/u_res; float md=distance(uv,mouseUV);',
+          ' col+=vec3(0.12,0.42,0.22)*smoothstep(0.35,0.0,md)*0.28;',
+          ' gl_FragColor=vec4(col*u_opacity,1.0);',
+          '}'
+        ].join('\n');
+        function compile(type, src) { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(sh)); gl.deleteShader(sh); return null; } return sh; }
+        const vs = compile(gl.VERTEX_SHADER, vsSource), fs = compile(gl.FRAGMENT_SHADER, fsSource);
+        if (!vs || !fs) return false;
+        const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return false; }
+        gl.useProgram(prog);
+        const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const posLoc = gl.getAttribLocation(prog, 'a_pos'); gl.enableVertexAttribArray(posLoc); gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+        const timeLoc = gl.getUniformLocation(prog, 'u_time'), resLoc = gl.getUniformLocation(prog, 'u_res'), mouseLoc = gl.getUniformLocation(prog, 'u_mouse'), opacityLoc = gl.getUniformLocation(prog, 'u_opacity');
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('pointermove', function (e) { mouseX = e.clientX; mouseY = e.clientY; });
+        function resize() { const isMobile = window.innerWidth < 768; const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2); const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); } }
+        const startTime = performance.now(); let rafId = null;
+        function render(now) {
+          resize(); const elapsed = (now - startTime) / 1000; const intro = Math.min(elapsed / 2.0, 1); const eased = 1 - Math.pow(1 - intro, 3);
+          const rect = canvas.getBoundingClientRect(); const mx = (mouseX - rect.left) * (canvas.width / rect.width); const my = (rect.height - (mouseY - rect.top)) * (canvas.height / rect.height);
+          gl.uniform1f(timeLoc, prefersReduced.matches ? 0.0 : elapsed); gl.uniform2f(resLoc, canvas.width, canvas.height); gl.uniform2f(mouseLoc, mx, my); gl.uniform1f(opacityLoc, eased);
+          gl.drawArrays(gl.TRIANGLES, 0, 3); rafId = requestAnimationFrame(render);
+        }
+        rafId = requestAnimationFrame(render);
+        document.addEventListener('visibilitychange', function () { if (document.hidden) { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } } else if (!rafId) { rafId = requestAnimationFrame(render); } });
+        return true;
+      }
+      if (!initWebGL()) document.body.classList.add('no-webgl');
+      if (!prefersReduced.matches && window.matchMedia('(pointer: fine)').matches) {
+        let tx = window.innerWidth / 2, ty = window.innerHeight / 2, cx = tx, cy = ty, visible = false;
+        document.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; if (!visible) { visible = true; cursorGlow.style.opacity = '1'; } });
+        document.addEventListener('pointerleave', function () { visible = false; cursorGlow.style.opacity = '0'; });
+        function tick() { cx += (tx - cx) * 0.15; cy += (ty - cy) * 0.15; cursorGlow.style.transform = 'translate(' + (cx - 320) + 'px, ' + (cy - 320) + 'px)'; requestAnimationFrame(tick); }
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
 
   <div class="modal-mask" id="modalMask">
     <div class="modal-card" id="modalCard">
-      <div class="modal-hd"><h3 id="modalTitle" style="font-size:1rem;font-weight:700;color:#fff">标题</h3><div class="modal-x" id="modalX">✕</div></div>
+      <div class="modal-hd">
+        <h3 id="modalTitle" style="font-size:1rem;font-weight:700;color:#fff">标题</h3>
+        <div class="modal-x" id="modalX">✕</div>
+      </div>
       <div id="modalBody" style="padding:18px 20px"></div>
     </div>
   </div>
   <div class="toast-wrap" id="toastWrap"></div>
-<script>
-(function(){
-  function esc(s){return (s+'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  var mask=document.getElementById('modalMask');
-  function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;mask.classList.add('show');}
-  function closeModal(){mask.classList.remove('show');}
-  document.getElementById('modalX').onclick=closeModal;
-  mask.addEventListener('click',function(e){if(e.target===mask)closeModal();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
-  var wrap=document.getElementById('toastWrap');
-  function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;wrap.appendChild(t);requestAnimationFrame(function(){t.classList.add('show');});setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove();},400);},2600);}
+  <script>
+    (function () {
+      function esc(s) { return (s + '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      var mask = document.getElementById('modalMask');
+      function openModal(title, body) { document.getElementById('modalTitle').textContent = title; document.getElementById('modalBody').innerHTML = body; mask.classList.add('show'); }
+      function closeModal() { mask.classList.remove('show'); }
+      document.getElementById('modalX').onclick = closeModal;
+      mask.addEventListener('click', function (e) { if (e.target === mask) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+      var wrap = document.getElementById('toastWrap');
+      function toast(msg) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; wrap.appendChild(t); requestAnimationFrame(function () { t.classList.add('show'); }); setTimeout(function () { t.classList.remove('show'); setTimeout(function () { t.remove(); }, 400); }, 2600); }
 
-  function fxDemoMsg(){
-    openModal('⚡ 闪电回信引擎',['<div id="chat" class="flex flex-col gap-3 mb-4" style="max-height:240px;overflow:auto"></div>','<div class="flex gap-2"><input id="msgIn" class="mini-input" placeholder="随便说点什么，秒回…"><button class="mbtn" id="msgSend">发送</button></div>'].join(''));
-    var chat=document.getElementById('chat');
-    var replies=['收到！我 0.003 毫秒前就想回你了','你说的都对，先记小本本上了','已读 ✅（并陷入沉思）','这个需求很好，下次别加了','我不仅在听，我还在秒回','情绪价值已充值 +100'];
-    function send(){var el=document.getElementById('msgIn');var v=el.value.trim();if(!v)return;var me=document.createElement('div');me.className='bubble me';me.textContent=v;chat.appendChild(me);el.value='';chat.scrollTop=1e9;
-      setTimeout(function(){var ai=document.createElement('div');ai.className='bubble ai';ai.textContent=replies[Math.floor(Math.random()*replies.length)];var b=document.createElement('div');b.style.fontSize='10px';b.style.color='#6b7280';b.style.marginRight='auto';b.textContent='⚡ 响应 0.00'+(Math.floor(Math.random()*9)+1)+'ms';chat.appendChild(ai);chat.appendChild(b);chat.scrollTop=1e9;},120);}
-    document.getElementById('msgSend').onclick=send;
-    document.getElementById('msgIn').addEventListener('keydown',function(e){if(e.key==='Enter')send();});
-  }
+      function fxDemoMsg() {
+        openModal('⚡ 闪电回信引擎', ['<div id="chat" class="flex flex-col gap-3 mb-4" style="max-height:240px;overflow:auto"></div>', '<div class="flex gap-2"><input id="msgIn" class="mini-input" placeholder="随便说点什么，秒回…"><button class="mbtn" id="msgSend">发送</button></div>'].join(''));
+        var chat = document.getElementById('chat');
+        var replies = ['收到！我 0.003 毫秒前就想回你了', '你说的都对，先记小本本上了', '已读 ✅（并陷入沉思）', '这个需求很好，下次别加了', '我不仅在听，我还在秒回', '情绪价值已充值 +100'];
+        function send() {
+          var el = document.getElementById('msgIn'); var v = el.value.trim(); if (!v) return; var me = document.createElement('div'); me.className = 'bubble me'; me.textContent = v; chat.appendChild(me); el.value = ''; chat.scrollTop = 1e9;
+          setTimeout(function () { var ai = document.createElement('div'); ai.className = 'bubble ai'; ai.textContent = replies[Math.floor(Math.random() * replies.length)]; var b = document.createElement('div'); b.style.fontSize = '10px'; b.style.color = '#6b7280'; b.style.marginRight = 'auto'; b.textContent = '⚡ 响应 0.00' + (Math.floor(Math.random() * 9) + 1) + 'ms'; chat.appendChild(ai); chat.appendChild(b); chat.scrollTop = 1e9; }, 120);
+        }
+        document.getElementById('msgSend').onclick = send;
+        document.getElementById('msgIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
+      }
 
-  function fxDemoReinstall(){
-    openModal('💿 云端重装大师',['<div class="text-sm text-gray-300 mb-3">正在为你远程重装…</div>','<div class="prog-track"><div class="prog-bar" id="rsBar"></div></div>','<div id="rsStep" class="text-xs text-gray-400 mt-3" style="min-height:18px"></div>'].join(''));
-    var steps=['连接远程节点 tank-sg-01','拉取 Windows 纯净镜像','校验 SHA-256 完整性','格式化并写入磁盘','部署显卡 / 网卡驱动','注入开机自启灵魂','清理祖传垃圾文件','重装完成'];
-    var bar=document.getElementById('rsBar'),st=document.getElementById('rsStep'),i=0;
-    (function tick(){if(i<steps.length){st.textContent=(i+1)+'. '+steps[i];bar.style.width=Math.round((i+1)/steps.length*100)+'%';i++;setTimeout(tick,520);}else{st.innerHTML='<span style="color:#22c55e">✔ 系统已重装完成（在梦里）</span>';toast('重装完成：0 台设备，节省 ¥0.00 😄');}})();
-  }
+      function fxDemoReinstall() {
+        openModal('💿 云端重装大师', ['<div class="text-sm text-gray-300 mb-3">正在为你远程重装…</div>', '<div class="prog-track"><div class="prog-bar" id="rsBar"></div></div>', '<div id="rsStep" class="text-xs text-gray-400 mt-3" style="min-height:18px"></div>'].join(''));
+        var steps = ['连接远程节点 tank-sg-01', '拉取 Windows 纯净镜像', '校验 SHA-256 完整性', '格式化并写入磁盘', '部署显卡 / 网卡驱动', '注入开机自启灵魂', '清理祖传垃圾文件', '重装完成'];
+        var bar = document.getElementById('rsBar'), st = document.getElementById('rsStep'), i = 0;
+        (function tick() { if (i < steps.length) { st.textContent = (i + 1) + '. ' + steps[i]; bar.style.width = Math.round((i + 1) / steps.length * 100) + '%'; i++; setTimeout(tick, 520); } else { st.innerHTML = '<span style="color:#22c55e">✔ 系统已重装完成（在梦里）</span>'; toast('重装完成：0 台设备，节省 ¥0.00 😄'); } })();
+      }
 
-  function fxDemoPaste(){
-    openModal('✂️ 粘贴造物引擎',['<div class="text-sm text-gray-300 mb-3">请在下方点一下，然后按 <b>Ctrl + V</b>（Mac 用 Cmd+V）粘贴任意文字，本引擎当场为你创作一件作品。</div>','<input id="pasteBox" class="mini-input" placeholder="👈 点我，然后按 Ctrl+V" style="height:110px" readonly>','<div id="workOut" class="mt-4"></div>'].join(''));
-    var box=document.getElementById('pasteBox');box.focus();
-    box.addEventListener('paste',function(e){var txt=((e.clipboardData||window.clipboardData).getData('text')||'');if(!txt){document.getElementById('workOut').innerHTML='<div class="text-sm" style="color:#fbbf24">剪贴板空空如也，先去复制点灵感吧～</div>';return;}
-      var award=['“它重新定义了复制粘贴的边界” ——《Tank 周刊》','“看完我沉默了” —— anonymous 评委','“建议直接申报非物质文化遗产”'];
-      var a=award[Math.floor(Math.random()*award.length)];
-      document.getElementById('workOut').innerHTML='<div class="text-xs text-gray-500 mb-1">🏆 恭喜，你已成为第 '+(1337+Math.floor(Math.random()*600))+' 位创作者</div><div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px"><div class="text-sm" style="color:#86efac">《'+esc(txt.slice(0,12))+'》</div><div class="text-sm mt-2" style="white-space:pre-wrap">'+esc(txt)+'</div></div><div class="text-xs text-gray-400 mt-2">'+a+'</div>';
-      toast('创作成功！共 '+txt.length+' 字');});
-  }
+      function fxDemoPaste() {
+        openModal('✂️ 粘贴造物引擎', ['<div class="text-sm text-gray-300 mb-3">请在下方点一下，然后按 <b>Ctrl + V</b>（Mac 用 Cmd+V）粘贴任意文字，本引擎当场为你创作一件作品。</div>', '<input id="pasteBox" class="mini-input" placeholder="👈 点我，然后按 Ctrl+V" style="height:110px" readonly>', '<div id="workOut" class="mt-4"></div>'].join(''));
+        var box = document.getElementById('pasteBox'); box.focus();
+        box.addEventListener('paste', function (e) {
+          var txt = ((e.clipboardData || window.clipboardData).getData('text') || ''); if (!txt) { document.getElementById('workOut').innerHTML = '<div class="text-sm" style="color:#fbbf24">剪贴板空空如也，先去复制点灵感吧～</div>'; return; }
+          var award = ['“它重新定义了复制粘贴的边界” ——《Tank 周刊》', '“看完我沉默了” —— anonymous 评委', '“建议直接申报非物质文化遗产”'];
+          var a = award[Math.floor(Math.random() * award.length)];
+          document.getElementById('workOut').innerHTML = '<div class="text-xs text-gray-500 mb-1">🏆 恭喜，你已成为第 ' + (1337 + Math.floor(Math.random() * 600)) + ' 位创作者</div><div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px"><div class="text-sm" style="color:#86efac">《' + esc(txt.slice(0, 12)) + '》</div><div class="text-sm mt-2" style="white-space:pre-wrap">' + esc(txt) + '</div></div><div class="text-xs text-gray-400 mt-2">' + a + '</div>';
+          toast('创作成功！共 ' + txt.length + ' 字');
+        });
+      }
 
-  function fxDemoBing(){
-    openModal('🔎 Bing 智搜中枢',['<div class="text-sm text-gray-300 mb-3">输入关键词，本中枢将召唤微软 Bing 强核引擎为你极速检索。</div>','<div class="flex gap-2"><input id="bingIn" class="mini-input" placeholder="想搜点什么？"><button class="mbtn" id="bingGo">搜索</button></div>','<div class="text-xs text-gray-500 mt-3">真实跳转 Bing，秒开不翻车。</div>'].join(''));
-    function go(){var v=document.getElementById('bingIn').value.trim();if(!v){toast('先输入要搜的内容');return;}toast('正在召唤 Bing 引擎…');window.open('https://www.bing.com/search?q='+encodeURIComponent(v),'_blank');}
-    document.getElementById('bingGo').onclick=go;
-    document.getElementById('bingIn').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
-  }
+      function fxDemoBing() {
+        openModal('🔎 Bing 智搜中枢', ['<div class="text-sm text-gray-300 mb-3">输入关键词，本中枢将召唤微软 Bing 强核引擎为你极速检索。</div>', '<div class="flex gap-2"><input id="bingIn" class="mini-input" placeholder="想搜点什么？"><button class="mbtn" id="bingGo">搜索</button></div>', '<div class="text-xs text-gray-500 mt-3">真实跳转 Bing，秒开不翻车。</div>'].join(''));
+        function go() { var v = document.getElementById('bingIn').value.trim(); if (!v) { toast('先输入要搜的内容'); return; } toast('正在召唤 Bing 引擎…'); window.open('https://www.bing.com/search?q=' + encodeURIComponent(v), '_blank'); }
+        document.getElementById('bingGo').onclick = go;
+        document.getElementById('bingIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+      }
 
-  function fxDemoAV(){
-    openModal('🛡 双擎猎毒卫士',['<div class="flex items-center gap-2 text-sm text-gray-300 mb-3"><span class="pulse-dot"></span>正在用爱扫描你的系统…</div>','<div class="prog-track mb-3"><div class="prog-bar" id="avBar"></div></div>','<div id="avList"></div>'].join(''));
-    var bar=document.getElementById('avBar'),list=document.getElementById('avList');
-    var threats=[['🦠 摸鱼.exe','潜伏 8 小时/天','已击杀'],['😴 拖延症.dll','占用未来 100%','已击杀'],['🧠 内耗.sys','内存泄漏严重','已击杀'],['💸 剁手.bat','月租高企','已隔离'],['🐟 划鱼.app','反复横跳','已击杀'],['😵 摆烂.bin','拒绝启动','已修复']];
-    var i=0;bar.style.width='0';
-    (function tick(){if(i<threats.length){var t=threats[i];var d=document.createElement('div');d.className='scan-item';d.innerHTML='<span style="flex:1">'+t[0]+'</span><span class="text-gray-500" style="font-size:12px">'+t[1]+'</span><span class="text-green-400" style="font-weight:600">'+t[2]+'</span>';list.appendChild(d);bar.style.width=Math.round((i+1)/threats.length*100)+'%';i++;setTimeout(tick,600);}else{list.innerHTML+='<div class="scan-item" style="background:rgba(34,197,94,.12)"><span style="flex:1">扫描完成 · 共清除 '+(1337+Math.floor(Math.random()*88))+' 个威胁</span><span class="text-green-400" style="font-weight:700">健康度 ❤ 100%</span></div>';toast('系统已用爱修复，病毒全部歼灭！🛡');}})();
-  }
+      function fxDemoAV() {
+        openModal('🛡 双擎猎毒卫士', ['<div class="flex items-center gap-2 text-sm text-gray-300 mb-3"><span class="pulse-dot"></span>正在用爱扫描你的系统…</div>', '<div class="prog-track mb-3"><div class="prog-bar" id="avBar"></div></div>', '<div id="avList"></div>'].join(''));
+        var bar = document.getElementById('avBar'), list = document.getElementById('avList');
+        var threats = [['🦠 摸鱼.exe', '潜伏 8 小时/天', '已击杀'], ['😴 拖延症.dll', '占用未来 100%', '已击杀'], ['🧠 内耗.sys', '内存泄漏严重', '已击杀'], ['💸 剁手.bat', '月租高企', '已隔离'], ['🐟 划鱼.app', '反复横跳', '已击杀'], ['😵 摆烂.bin', '拒绝启动', '已修复']];
+        var i = 0; bar.style.width = '0';
+        (function tick() { if (i < threats.length) { var t = threats[i]; var d = document.createElement('div'); d.className = 'scan-item'; d.innerHTML = '<span style="flex:1">' + t[0] + '</span><span class="text-gray-500" style="font-size:12px">' + t[1] + '</span><span class="text-green-400" style="font-weight:600">' + t[2] + '</span>'; list.appendChild(d); bar.style.width = Math.round((i + 1) / threats.length * 100) + '%'; i++; setTimeout(tick, 600); } else { list.innerHTML += '<div class="scan-item" style="background:rgba(34,197,94,.12)"><span style="flex:1">扫描完成 · 共清除 ' + (1337 + Math.floor(Math.random() * 88)) + ' 个威胁</span><span class="text-green-400" style="font-weight:700">健康度 ❤ 100%</span></div>'; toast('系统已用爱修复，病毒全部歼灭！🛡'); } })();
+      }
 
-  function openForgot(){
-    openModal('🔑 找回密码',['<div class="text-sm text-gray-300 mb-3">为了验证你是本人，请回答以下 Tank 专属安全问题：</div>','<label class="text-xs text-gray-400">账号 / 手机号</label>','<input id="fpUser" class="mini-input" style="margin:6px 0 14px" placeholder="输入你的 Tank 账号">','<label class="text-xs text-gray-400">安全问题：Tank 的猫叫什么名字？</label>','<input id="fpAns" class="mini-input" style="margin:6px 0 16px" placeholder="提示：正确答案只有一个字">','<button class="mbtn" style="width:100%" id="fpGo">验证身份</button>'].join(''));
-    document.getElementById('fpGo').onclick=function(){var ans=document.getElementById('fpAns').value.trim();
-      if(ans==='喵'){document.getElementById('modalBody').innerHTML='<div style="text-align:center;padding:14px 6px"><div style="font-size:40px">🎉</div><div class="text-sm mt-2" style="color:#86efac">验证通过！</div><div class="text-sm text-gray-400 mt-2">重置链接已发送到你今天的记忆里，请闭上眼睛查收。<br>（如果没收到，说明你还没睡。）</div></div>';toast('密码重置链接已发往「记忆」');}
-      else{document.getElementById('modalBody').innerHTML='<div style="text-align:center;padding:14px 6px"><div style="font-size:40px">🤔</div><div class="text-sm mt-2" style="color:#fca5a5">验证失败</div><div class="text-sm text-gray-400 mt-2">很遗憾，你不是本人。真正的 Tank 会毫不犹豫地回答"喵"。<br>建议你冷静一下，或者干脆换个账号。</div></div>';}}
-  }
+      function openForgot() {
+        openModal('🔑 找回密码', ['<div class="text-sm text-gray-300 mb-3">为了验证你是本人，请回答以下 Tank 专属安全问题：</div>', '<label class="text-xs text-gray-400">账号 / 手机号</label>', '<input id="fpUser" class="mini-input" style="margin:6px 0 14px" placeholder="输入你的 Tank 账号">', '<label class="text-xs text-gray-400">安全问题：Tank 的猫叫什么名字？</label>', '<input id="fpAns" class="mini-input" style="margin:6px 0 16px" placeholder="提示：正确答案只有一个字">', '<button class="mbtn" style="width:100%" id="fpGo">验证身份</button>'].join(''));
+        document.getElementById('fpGo').onclick = function () {
+          var ans = document.getElementById('fpAns').value.trim();
+          if (ans === '喵') { document.getElementById('modalBody').innerHTML = '<div style="text-align:center;padding:14px 6px"><div style="font-size:40px">🎉</div><div class="text-sm mt-2" style="color:#86efac">验证通过！</div><div class="text-sm text-gray-400 mt-2">重置链接已发送到你今天的记忆里，请闭上眼睛查收。<br>（如果没收到，说明你还没睡。）</div></div>'; toast('密码重置链接已发往「记忆」'); }
+          else { document.getElementById('modalBody').innerHTML = '<div style="text-align:center;padding:14px 6px"><div style="font-size:40px">🤔</div><div class="text-sm mt-2" style="color:#fca5a5">验证失败</div><div class="text-sm text-gray-400 mt-2">很遗憾，你不是本人。真正的 Tank 会毫不犹豫地回答"喵"。<br>建议你冷静一下，或者干脆换个账号。</div></div>'; }
+        }
+      }
 
-  var map={msg:fxDemoMsg,reinstall:fxDemoReinstall,paste:fxDemoPaste,bing:fxDemoBing,av:fxDemoAV};
-  var nodes=document.querySelectorAll('[data-fx]');
-  for(var k=0;k<nodes.length;k++){(function(el){el.addEventListener('click',function(){var f=map[el.getAttribute('data-fx')];if(f)f();});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();var f=map[el.getAttribute('data-fx')];if(f)f();}});})(nodes[k]);}
-  var fl=document.getElementById('forgotLink');if(fl)fl.addEventListener('click',function(e){e.preventDefault();openForgot();});
-  var form=document.querySelector('form');if(form)form.addEventListener('submit',function(e){e.preventDefault();openModal('登录失败',['<div class="text-sm mt-1 font-medium text-gray-100" style="text-align:center;font-size:16px">查无此人，建议重开</div>'].join(''));toast('查无此人，建议重开');});
+      var map = { msg: fxDemoMsg, reinstall: fxDemoReinstall, paste: fxDemoPaste, bing: fxDemoBing, av: fxDemoAV };
+      var nodes = document.querySelectorAll('[data-fx]');
+      for (var k = 0; k < nodes.length; k++) { (function (el) { el.addEventListener('click', function () { var f = map[el.getAttribute('data-fx')]; if (f) f(); }); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); var f = map[el.getAttribute('data-fx')]; if (f) f(); } }); })(nodes[k]); }
+      var fl = document.getElementById('forgotLink'); if (fl) fl.addEventListener('click', function (e) { e.preventDefault(); openForgot(); });
+      var form = document.querySelector('form'); if (form) form.addEventListener('submit', function (e) { e.preventDefault(); openModal('登录失败', ['<div class="text-sm mt-1 font-medium text-gray-100" style="text-align:center;font-size:16px">查无此人，建议重开</div>'].join('')); toast('查无此人，建议重开'); });
 
-  var moreToggle=document.getElementById('moreLoginToggle');
-  if(moreToggle)moreToggle.addEventListener('click',function(){
-    var w=document.getElementById('moreLoginWrap');
-    var isHidden=w.classList.toggle('hidden');
-    moreToggle.textContent=isHidden?'展开全部 113 种登录方式 ⌄':'收起登录方式 ⌃';
-    if(!isHidden)toast('已铺开 113 种通道，慢慢挑 🐟'.replace(' 🐟',''));
-  });
-  function funLogin(name){
-    openModal('登录失败',['<div class="text-sm mt-1 font-medium text-gray-100" style="text-align:center;font-size:16px">Tank37135 不乐意你这样登录</div><div class="text-sm text-gray-400 mt-3" style="text-align:center">换个方式吧，本 Tank 今日不想被这样登录。</div>'].join(''));
-    toast('Tank37135 不乐意你这样登录');
-  }
-  function openQR(){
-    openModal('扫码登录',['<div class="text-sm text-gray-300 mb-3" style="text-align:center">请使用 Tank App 扫描下方二维码登录</div>','<div id="qrBox" style="display:flex;justify-content:center;padding:6px 0 4px"><img id="qrImg" src="https://tank37135.com/category/tidal-echo/assets/images/qr-tank.jpg" alt="登录二维码" style="width:200px;height:200px;object-fit:contain;background:#fff;border-radius:12px;padding:10px"></div>','<div class="text-xs text-gray-500 mt-2" style="text-align:center">扫码后请用 Tank37135 至尊账号确认授权</div>'].join(''));
-    var q=document.getElementById('qrImg');
-    if(q)q.onerror=function(){var box=document.getElementById('qrBox');if(box)box.innerHTML='<div style="color:#fca5a5;font-size:13px;padding:30px 0;text-align:center">二维码加载失败，Tank 把码藏起来了</div>';};
-  }
-  var lms=document.querySelectorAll('[data-login]');
-  for(var m=0;m<lms.length;m++){(function(el){el.addEventListener('click',function(){var nm=el.getAttribute('data-login');if(/扫码|二维码/.test(nm)){openQR();}else{funLogin(nm);}});})(lms[m]);}
-})();
-</script>
+      var moreToggle = document.getElementById('moreLoginToggle');
+      if (moreToggle) moreToggle.addEventListener('click', function () {
+        var w = document.getElementById('moreLoginWrap');
+        var isHidden = w.classList.toggle('hidden');
+        moreToggle.textContent = isHidden ? '展开全部 113 种登录方式 ⌄' : '收起登录方式 ⌃';
+        if (!isHidden) toast('已铺开 113 种通道，慢慢挑 🐟'.replace(' 🐟', ''));
+      });
+      function funLogin(name) {
+        openModal('登录失败', ['<div class="text-sm mt-1 font-medium text-gray-100" style="text-align:center;font-size:16px">Tank37135 不乐意你这样登录</div><div class="text-sm text-gray-400 mt-3" style="text-align:center">换个方式吧，本 Tank 今日不想被这样登录。</div>'].join(''));
+        toast('Tank37135 不乐意你这样登录');
+      }
+      function openQR() {
+        openModal('扫码登录', ['<div class="text-sm text-gray-300 mb-3" style="text-align:center">请使用 Tank App 扫描下方二维码登录</div>', '<div id="qrBox" style="display:flex;justify-content:center;padding:6px 0 4px"><img id="qrImg" src="https://tank37135.com/category/tidal-echo/assets/images/qr-tank.jpg" alt="登录二维码" style="width:200px;height:200px;object-fit:contain;background:#fff;border-radius:12px;padding:10px"></div>', '<div class="text-xs text-gray-500 mt-2" style="text-align:center">扫码后请用 Tank37135 至尊账号确认授权</div>'].join(''));
+        var q = document.getElementById('qrImg');
+        if (q) q.onerror = function () { var box = document.getElementById('qrBox'); if (box) box.innerHTML = '<div style="color:#fca5a5;font-size:13px;padding:30px 0;text-align:center">二维码加载失败，Tank 把码藏起来了</div>'; };
+      }
+      var lms = document.querySelectorAll('[data-login]');
+      for (var m = 0; m < lms.length; m++) { (function (el) { el.addEventListener('click', function () { var nm = el.getAttribute('data-login'); if (/扫码|二维码/.test(nm)) { openQR(); } else { funLogin(nm); } }); })(lms[m]); }
+    })();
+  </script>
 </body>
+
 </html>

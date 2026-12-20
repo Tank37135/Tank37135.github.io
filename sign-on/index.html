@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -10,7 +11,8 @@
   <meta property="og:description" content="创建你的 Tank37135 数字身份。" />
   <meta property="og:type" content="website" />
   <title>注册 Tank37135 至尊会员</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23030806'/%3E%3Cpath d='M18 20h28M32 20v26' stroke='%234ade80' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23030806'/%3E%3Cpath d='M18 20h28M32 20v26' stroke='%234ade80' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -36,7 +38,9 @@
       --curve: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -757,6 +761,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .submit-button,
       .toast {
         transition: none;
@@ -772,6 +777,7 @@
     }
   </style>
 </head>
+
 <body>
   <a class="skip-link" href="#registerTitle">跳到注册表单</a>
   <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
@@ -795,8 +801,10 @@
         <div class="pass-top">
           <span class="pass-label">Tank37135 / Member pass</span>
           <span class="pass-emblem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
               <path d="m9 12 2 2 4-4" />
             </svg>
           </span>
@@ -819,22 +827,14 @@
         <div class="field" id="nameField">
           <label class="field-label" for="regName">注册名</label>
           <div class="input-shell">
-            <input
-              id="regName"
-              name="username"
-              type="text"
-              maxlength="32"
-              autocomplete="username"
-              autocapitalize="none"
-              spellcheck="false"
-              placeholder="例如：Tank_2048"
-              aria-describedby="nameHelp nameError"
-              aria-invalid="false"
-            />
+            <input id="regName" name="username" type="text" maxlength="32" autocomplete="username" autocapitalize="none"
+              spellcheck="false" placeholder="例如：Tank_2048" aria-describedby="nameHelp nameError"
+              aria-invalid="false" />
           </div>
           <p class="field-help" id="nameHelp">注册名会显示在你的会员身份中。</p>
           <p class="field-error" id="nameError" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10" />
               <path d="M12 8v4M12 16h.01" />
             </svg>
@@ -845,30 +845,29 @@
         <div class="field" id="passwordField">
           <label class="field-label" for="regPassword">注册密码</label>
           <div class="input-shell">
-            <input
-              id="regPassword"
-              name="password"
-              type="password"
-              autocomplete="new-password"
-              placeholder="输入注册密码"
-              aria-describedby="passwordError"
-              aria-invalid="false"
-            />
+            <input id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="输入注册密码"
+              aria-describedby="passwordError" aria-invalid="false" />
             <button class="password-toggle" id="passwordToggle" type="button" aria-label="显示密码" aria-pressed="false">
-              <svg id="eyeShow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2.06 12.35a1 1 0 0 1 0-.7C3.42 7.62 7.21 5 12 5s8.58 2.62 9.94 6.65a1 1 0 0 1 0 .7C20.58 16.38 16.79 19 12 19s-8.58-2.62-9.94-6.65Z" />
+              <svg id="eyeShow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M2.06 12.35a1 1 0 0 1 0-.7C3.42 7.62 7.21 5 12 5s8.58 2.62 9.94 6.65a1 1 0 0 1 0 .7C20.58 16.38 16.79 19 12 19s-8.58-2.62-9.94-6.65Z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
-              <svg id="eyeHide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
-                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c4.79 0 8.58 2.62 9.94 6.65a1 1 0 0 1 0 .7 13.1 13.1 0 0 1-1.67 3.06" />
-                <path d="M14.08 14.16A3 3 0 0 1 9.84 9.92M6.61 6.61A13.32 13.32 0 0 0 2.06 11.65a1 1 0 0 0 0 .7C3.42 16.38 7.21 19 12 19a10.7 10.7 0 0 0 5.39-1.39" />
+              <svg id="eyeHide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                <path
+                  d="M10.73 5.08A10.43 10.43 0 0 1 12 5c4.79 0 8.58 2.62 9.94 6.65a1 1 0 0 1 0 .7 13.1 13.1 0 0 1-1.67 3.06" />
+                <path
+                  d="M14.08 14.16A3 3 0 0 1 9.84 9.92M6.61 6.61A13.32 13.32 0 0 0 2.06 11.65a1 1 0 0 0 0 .7C3.42 16.38 7.21 19 12 19a10.7 10.7 0 0 0 5.39-1.39" />
                 <path d="m2 2 20 20" />
               </svg>
               <span id="passwordToggleText">显示</span>
             </button>
           </div>
           <p class="field-error" id="passwordError" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10" />
               <path d="M12 8v4M12 16h.01" />
             </svg>
@@ -880,23 +879,27 @@
           <legend>性别</legend>
           <div class="choice-grid">
             <label class="choice">
-              <input class="sr-only" type="radio" name="gender" value="male" aria-describedby="genderError" aria-invalid="false" />
+              <input class="sr-only" type="radio" name="gender" value="male" aria-describedby="genderError"
+                aria-invalid="false" />
               <span class="choice-dot" aria-hidden="true"></span>
               <span>男</span>
             </label>
             <label class="choice">
-              <input class="sr-only" type="radio" name="gender" value="female" aria-describedby="genderError" aria-invalid="false" />
+              <input class="sr-only" type="radio" name="gender" value="female" aria-describedby="genderError"
+                aria-invalid="false" />
               <span class="choice-dot" aria-hidden="true"></span>
               <span>女</span>
             </label>
             <label class="choice">
-              <input class="sr-only" type="radio" name="gender" value="private" aria-describedby="genderError" aria-invalid="false" />
+              <input class="sr-only" type="radio" name="gender" value="private" aria-describedby="genderError"
+                aria-invalid="false" />
               <span class="choice-dot" aria-hidden="true"></span>
               <span>保密</span>
             </label>
           </div>
           <p class="field-error" id="genderError" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10" />
               <path d="M12 8v4M12 16h.01" />
             </svg>
@@ -907,23 +910,13 @@
         <div class="field" id="ageField">
           <label class="field-label" for="regAge">年龄</label>
           <div class="input-shell">
-            <input
-              id="regAge"
-              name="age"
-              type="number"
-              min="1"
-              max="120"
-              step="1"
-              inputmode="numeric"
-              autocomplete="off"
-              placeholder="输入年龄"
-              aria-describedby="ageHelp ageError"
-              aria-invalid="false"
-            />
+            <input id="regAge" name="age" type="number" min="1" max="120" step="1" inputmode="numeric"
+              autocomplete="off" placeholder="输入年龄" aria-describedby="ageHelp ageError" aria-invalid="false" />
           </div>
           <p class="field-help" id="ageHelp">请输入 1 至 120 之间的数字。</p>
           <p class="field-error" id="ageError" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10" />
               <path d="M12 8v4M12 16h.01" />
             </svg>
@@ -933,7 +926,8 @@
 
         <button class="submit-button" type="submit">
           <span>注册</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </button>
@@ -943,8 +937,9 @@
 
       <div class="form-footer">
         <span>注册即表示你已了解信息校验规则。</span>
-        <a class="login-link" href="../sign-in/index.html">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <a class="login-link" href="../sign-in/">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="m15 18-6-6 6-6" />
           </svg>
           已有账号，返回登录
@@ -954,7 +949,8 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10" />
       <path d="M12 8v4M12 16h.01" />
     </svg>
@@ -1266,4 +1262,5 @@
     })();
   </script>
 </body>
+
 </html>
