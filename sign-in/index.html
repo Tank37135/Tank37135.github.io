@@ -195,16 +195,6 @@
       transform: scale(0.99);
     }
 
-    .card-hover {
-      cursor: pointer;
-      transition: background .25s ease, transform .25s cubic-bezier(.22, 1, .36, 1)
-    }
-
-    .card-hover:hover {
-      background: rgba(255, 255, 255, .05);
-      transform: translateX(3px)
-    }
-
     .modal-mask {
       position: fixed;
       inset: 0;
@@ -302,41 +292,6 @@
       box-shadow: 0 0 0 3px rgba(34, 197, 94, .15)
     }
 
-    .bubble {
-      max-width: 80%;
-      padding: .6rem .85rem;
-      border-radius: 14px;
-      font-size: .9rem;
-      line-height: 1.4
-    }
-
-    .bubble.me {
-      margin-left: auto;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
-      border-bottom-right-radius: 4px
-    }
-
-    .bubble.ai {
-      margin-right: auto;
-      background: rgba(255, 255, 255, .08);
-      border-bottom-left-radius: 4px
-    }
-
-    .prog-track {
-      height: 8px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, .08);
-      overflow: hidden
-    }
-
-    .prog-bar {
-      height: 100%;
-      width: 0;
-      background: linear-gradient(90deg, #34d399, #14b8a6);
-      border-radius: 99px;
-      transition: width .5s ease
-    }
-
     .toast-wrap {
       position: fixed;
       top: 22px;
@@ -367,40 +322,6 @@
     .toast.show {
       opacity: 1;
       transform: none
-    }
-
-    .scan-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: .55rem .7rem;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, .04);
-      font-size: .85rem;
-      margin-bottom: 8px
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, .6);
-      animation: pulseDot 1.2s infinite
-    }
-
-    @keyframes pulseDot {
-      0% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, .6)
-      }
-
-      70% {
-        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0)
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0)
-      }
     }
 
     .glass-panel {
@@ -440,33 +361,28 @@
           <p class="text-gray-400 text-base max-w-md">五大核动力权益，一站式重塑你的数字生活。登录后即刻激活，全部特权永久尊享。</p>
         </div>
         <div class="space-y-4 max-w-md">
-          <div class="flex items-start space-x-4 fade-in-up delay-2 card-hover rounded-xl -mx-3 px-3 py-2" data-fx="msg"
-            role="button" tabindex="0">
+          <div class="flex items-start space-x-4 fade-in-up delay-2 rounded-xl -mx-3 px-3 py-2">
             <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400"><svg width="20" height="20"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
               </svg></div>
             <div>
-              <h3 class="font-semibold text-white">闪电回信引擎 · 消息秒回 <span
-                  style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3>
+              <h3 class="font-semibold text-white">闪电回信引擎 · 消息秒回</h3>
               <p class="text-sm text-gray-500 mt-1">毫秒级响应 SLA，你发出的每一条消息都被光速对待。</p>
             </div>
           </div>
-          <div class="flex items-start space-x-4 fade-in-up delay-3 card-hover rounded-xl -mx-3 px-3 py-2"
-            data-fx="reinstall" role="button" tabindex="0">
+          <div class="flex items-start space-x-4 fade-in-up delay-3 rounded-xl -mx-3 px-3 py-2">
             <div class="p-2 rounded-lg bg-green-500/10 text-green-400"><svg width="20" height="20" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="2" y="4" width="20" height="14" rx="2" />
                 <path d="M8 21h8M12 18v3" />
               </svg></div>
             <div>
-              <h3 class="font-semibold text-white">云端重装大师 · 免费远程装系统 <span
-                  style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3>
+              <h3 class="font-semibold text-white">云端重装大师 · 免费远程装系统</h3>
               <p class="text-sm text-gray-500 mt-1">一键裸机重置，原厂纯净镜像，专家远程全程护航。</p>
             </div>
           </div>
-          <div class="flex items-start space-x-4 fade-in-up delay-4 card-hover rounded-xl -mx-3 px-3 py-2"
-            data-fx="paste" role="button" tabindex="0">
+          <div class="flex items-start space-x-4 fade-in-up delay-4 rounded-xl -mx-3 px-3 py-2">
             <div class="p-2 rounded-lg bg-lime-500/10 text-lime-400"><svg width="20" height="20" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
@@ -474,34 +390,29 @@
                 <path d="M9 13l2 2 4-4" />
               </svg></div>
             <div>
-              <h3 class="font-semibold text-white">粘贴造物引擎 · Ctrl+V 创作 <span
-                  style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3>
+              <h3 class="font-semibold text-white">粘贴造物引擎 · Ctrl+V 创作</h3>
               <p class="text-sm text-gray-500 mt-1">释放组合键的创造力，复制即灵感，粘贴即作品。</p>
             </div>
           </div>
-          <div class="flex items-start space-x-4 fade-in-up delay-5 card-hover rounded-xl -mx-3 px-3 py-2"
-            data-fx="bing" role="button" tabindex="0">
+          <div class="flex items-start space-x-4 fade-in-up delay-5 rounded-xl -mx-3 px-3 py-2">
             <div class="p-2 rounded-lg bg-teal-500/10 text-teal-400"><svg width="20" height="20" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="7" />
                 <path d="M21 21l-4.3-4.3" />
               </svg></div>
             <div>
-              <h3 class="font-semibold text-white">Bing 智搜中枢 · 极速检索 <span
-                  style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3>
+              <h3 class="font-semibold text-white">Bing 智搜中枢 · 极速检索</h3>
               <p class="text-sm text-gray-500 mt-1">接入微软 Bing 强核引擎，海量信息一触即达。</p>
             </div>
           </div>
-          <div class="flex items-start space-x-4 fade-in-up delay-6 card-hover rounded-xl -mx-3 px-3 py-2" data-fx="av"
-            role="button" tabindex="0">
+          <div class="flex items-start space-x-4 fade-in-up delay-6 rounded-xl -mx-3 px-3 py-2">
             <div class="p-2 rounded-lg bg-green-500/10 text-green-400"><svg width="20" height="20" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <path d="M9 12l2 2 4-4" />
               </svg></div>
             <div>
-              <h3 class="font-semibold text-white">双擎猎毒卫士 · 360 / 猎鹰 <span
-                  style="font-size:11px;color:#4ade80;opacity:.75">点击体验 ›</span></h3>
+              <h3 class="font-semibold text-white">双擎猎毒卫士 · 360 / 猎鹰</h3>
               <p class="text-sm text-gray-500 mt-1">360 与猎鹰双引擎并发扫描，把病毒扼杀在萌芽。</p>
             </div>
           </div>
@@ -1009,7 +920,6 @@
   <div class="toast-wrap" id="toastWrap"></div>
   <script>
     (function () {
-      function esc(s) { return (s + '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
       var mask = document.getElementById('modalMask');
       function openModal(title, body) { document.getElementById('modalTitle').textContent = title; document.getElementById('modalBody').innerHTML = body; mask.classList.add('show'); }
       function closeModal() { mask.classList.remove('show'); }
@@ -1018,52 +928,6 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
       var wrap = document.getElementById('toastWrap');
       function toast(msg) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; wrap.appendChild(t); requestAnimationFrame(function () { t.classList.add('show'); }); setTimeout(function () { t.classList.remove('show'); setTimeout(function () { t.remove(); }, 400); }, 2600); }
-
-      function fxDemoMsg() {
-        openModal('⚡ 闪电回信引擎', ['<div id="chat" class="flex flex-col gap-3 mb-4" style="max-height:240px;overflow:auto"></div>', '<div class="flex gap-2"><input id="msgIn" class="mini-input" placeholder="随便说点什么，秒回…"><button class="mbtn" id="msgSend">发送</button></div>'].join(''));
-        var chat = document.getElementById('chat');
-        var replies = ['收到！我 0.003 毫秒前就想回你了', '你说的都对，先记小本本上了', '已读 ✅（并陷入沉思）', '这个需求很好，下次别加了', '我不仅在听，我还在秒回', '情绪价值已充值 +100'];
-        function send() {
-          var el = document.getElementById('msgIn'); var v = el.value.trim(); if (!v) return; var me = document.createElement('div'); me.className = 'bubble me'; me.textContent = v; chat.appendChild(me); el.value = ''; chat.scrollTop = 1e9;
-          setTimeout(function () { var ai = document.createElement('div'); ai.className = 'bubble ai'; ai.textContent = replies[Math.floor(Math.random() * replies.length)]; var b = document.createElement('div'); b.style.fontSize = '10px'; b.style.color = '#6b7280'; b.style.marginRight = 'auto'; b.textContent = '⚡ 响应 0.00' + (Math.floor(Math.random() * 9) + 1) + 'ms'; chat.appendChild(ai); chat.appendChild(b); chat.scrollTop = 1e9; }, 120);
-        }
-        document.getElementById('msgSend').onclick = send;
-        document.getElementById('msgIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
-      }
-
-      function fxDemoReinstall() {
-        openModal('💿 云端重装大师', ['<div class="text-sm text-gray-300 mb-3">正在为你远程重装…</div>', '<div class="prog-track"><div class="prog-bar" id="rsBar"></div></div>', '<div id="rsStep" class="text-xs text-gray-400 mt-3" style="min-height:18px"></div>'].join(''));
-        var steps = ['连接远程节点 tank-sg-01', '拉取 Windows 纯净镜像', '校验 SHA-256 完整性', '格式化并写入磁盘', '部署显卡 / 网卡驱动', '注入开机自启灵魂', '清理祖传垃圾文件', '重装完成'];
-        var bar = document.getElementById('rsBar'), st = document.getElementById('rsStep'), i = 0;
-        (function tick() { if (i < steps.length) { st.textContent = (i + 1) + '. ' + steps[i]; bar.style.width = Math.round((i + 1) / steps.length * 100) + '%'; i++; setTimeout(tick, 520); } else { st.innerHTML = '<span style="color:#22c55e">✔ 系统已重装完成（在梦里）</span>'; toast('重装完成：0 台设备，节省 ¥0.00 😄'); } })();
-      }
-
-      function fxDemoPaste() {
-        openModal('✂️ 粘贴造物引擎', ['<div class="text-sm text-gray-300 mb-3">请在下方点一下，然后按 <b>Ctrl + V</b>（Mac 用 Cmd+V）粘贴任意文字，本引擎当场为你创作一件作品。</div>', '<input id="pasteBox" class="mini-input" placeholder="👈 点我，然后按 Ctrl+V" style="height:110px" readonly>', '<div id="workOut" class="mt-4"></div>'].join(''));
-        var box = document.getElementById('pasteBox'); box.focus();
-        box.addEventListener('paste', function (e) {
-          var txt = ((e.clipboardData || window.clipboardData).getData('text') || ''); if (!txt) { document.getElementById('workOut').innerHTML = '<div class="text-sm" style="color:#fbbf24">剪贴板空空如也，先去复制点灵感吧～</div>'; return; }
-          var award = ['“它重新定义了复制粘贴的边界” ——《Tank 周刊》', '“看完我沉默了” —— anonymous 评委', '“建议直接申报非物质文化遗产”'];
-          var a = award[Math.floor(Math.random() * award.length)];
-          document.getElementById('workOut').innerHTML = '<div class="text-xs text-gray-500 mb-1">🏆 恭喜，你已成为第 ' + (1337 + Math.floor(Math.random() * 600)) + ' 位创作者</div><div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px"><div class="text-sm" style="color:#86efac">《' + esc(txt.slice(0, 12)) + '》</div><div class="text-sm mt-2" style="white-space:pre-wrap">' + esc(txt) + '</div></div><div class="text-xs text-gray-400 mt-2">' + a + '</div>';
-          toast('创作成功！共 ' + txt.length + ' 字');
-        });
-      }
-
-      function fxDemoBing() {
-        openModal('🔎 Bing 智搜中枢', ['<div class="text-sm text-gray-300 mb-3">输入关键词，本中枢将召唤微软 Bing 强核引擎为你极速检索。</div>', '<div class="flex gap-2"><input id="bingIn" class="mini-input" placeholder="想搜点什么？"><button class="mbtn" id="bingGo">搜索</button></div>', '<div class="text-xs text-gray-500 mt-3">真实跳转 Bing，秒开不翻车。</div>'].join(''));
-        function go() { var v = document.getElementById('bingIn').value.trim(); if (!v) { toast('先输入要搜的内容'); return; } toast('正在召唤 Bing 引擎…'); window.open('https://www.bing.com/search?q=' + encodeURIComponent(v), '_blank'); }
-        document.getElementById('bingGo').onclick = go;
-        document.getElementById('bingIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
-      }
-
-      function fxDemoAV() {
-        openModal('🛡 双擎猎毒卫士', ['<div class="flex items-center gap-2 text-sm text-gray-300 mb-3"><span class="pulse-dot"></span>正在用爱扫描你的系统…</div>', '<div class="prog-track mb-3"><div class="prog-bar" id="avBar"></div></div>', '<div id="avList"></div>'].join(''));
-        var bar = document.getElementById('avBar'), list = document.getElementById('avList');
-        var threats = [['🦠 摸鱼.exe', '潜伏 8 小时/天', '已击杀'], ['😴 拖延症.dll', '占用未来 100%', '已击杀'], ['🧠 内耗.sys', '内存泄漏严重', '已击杀'], ['💸 剁手.bat', '月租高企', '已隔离'], ['🐟 划鱼.app', '反复横跳', '已击杀'], ['😵 摆烂.bin', '拒绝启动', '已修复']];
-        var i = 0; bar.style.width = '0';
-        (function tick() { if (i < threats.length) { var t = threats[i]; var d = document.createElement('div'); d.className = 'scan-item'; d.innerHTML = '<span style="flex:1">' + t[0] + '</span><span class="text-gray-500" style="font-size:12px">' + t[1] + '</span><span class="text-green-400" style="font-weight:600">' + t[2] + '</span>'; list.appendChild(d); bar.style.width = Math.round((i + 1) / threats.length * 100) + '%'; i++; setTimeout(tick, 600); } else { list.innerHTML += '<div class="scan-item" style="background:rgba(34,197,94,.12)"><span style="flex:1">扫描完成 · 共清除 ' + (1337 + Math.floor(Math.random() * 88)) + ' 个威胁</span><span class="text-green-400" style="font-weight:700">健康度 ❤ 100%</span></div>'; toast('系统已用爱修复，病毒全部歼灭！🛡'); } })();
-      }
 
       function openForgot() {
         openModal('🔑 找回密码', ['<div class="text-sm text-gray-300 mb-3">为了验证你是本人，请回答以下 Tank 专属安全问题：</div>', '<label class="text-xs text-gray-400">账号 / 手机号</label>', '<input id="fpUser" class="mini-input" style="margin:6px 0 14px" placeholder="输入你的 Tank 账号">', '<label class="text-xs text-gray-400">安全问题：Tank 的猫叫什么名字？</label>', '<input id="fpAns" class="mini-input" style="margin:6px 0 16px" placeholder="提示：正确答案只有一个字">', '<button class="mbtn" style="width:100%" id="fpGo">验证身份</button>'].join(''));
@@ -1074,9 +938,6 @@
         }
       }
 
-      var map = { msg: fxDemoMsg, reinstall: fxDemoReinstall, paste: fxDemoPaste, bing: fxDemoBing, av: fxDemoAV };
-      var nodes = document.querySelectorAll('[data-fx]');
-      for (var k = 0; k < nodes.length; k++) { (function (el) { el.addEventListener('click', function () { var f = map[el.getAttribute('data-fx')]; if (f) f(); }); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); var f = map[el.getAttribute('data-fx')]; if (f) f(); } }); })(nodes[k]); }
       var fl = document.getElementById('forgotLink'); if (fl) fl.addEventListener('click', function (e) { e.preventDefault(); openForgot(); });
       var form = document.querySelector('form'); if (form) form.addEventListener('submit', function (e) { e.preventDefault(); openModal('登录失败', ['<div class="text-sm mt-1 font-medium text-gray-100" style="text-align:center;font-size:16px">查无此人，建议重开</div>'].join('')); toast('查无此人，建议重开'); });
 
