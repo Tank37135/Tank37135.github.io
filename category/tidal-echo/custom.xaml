@@ -43,6 +43,9 @@
     <local:MyCard Title="📜 服务器公告" Margin="0,12,0,0" CanSwap="True">
         <StackPanel Margin="24,40,24,15">
             <TextBlock FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6">
+                • 来QQ群参与<Run FontWeight="SemiBold">抽正版账号</Run> 2026-12-29开奖
+            </TextBlock>
+            <TextBlock FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6">
                 • 目前服务器符合内网穿透协议，<Run FontWeight="SemiBold">暂时不打算对外公开招人</Run>，但可以要求朋友加入（服务器配置太差了怕带不动qwq）
             </TextBlock>
             <TextBlock FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6">
