@@ -3,14 +3,14 @@
     {
       "id": "ban-demo-004",
       "playerId": "ws525252",
-      "bannedAt": "2026-10-21T12:35:05+08:00",
-      "unbanAt": "2026-10-24T12:35:05+08:00",
+      "bannedAt": "2026-12-27T13:54:17+08:00",
+      "unbanAt": "2026-12-30T13:54:17+08:00",
       "status": "active",
       "banTypes": [
         "login_restriction"
       ],
       "unbanType": null,
-      "reason": "疑似小号，连续多次尝试越权切换创造模式。",
+      "reason": "疑似小号,连续多次尝试越权切换创造模式。",
       "operator": "Tank37135"
     }
   ]
