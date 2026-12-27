@@ -1,6 +1,13 @@
 {
   "events": [
     {
+      "id": "history-2026-12-27",
+      "date": "2026-12-27",
+      "title": "服务器重置",
+      "summary": "一起重新开个荒吧，come on！！",
+      "type": "milestone"
+    },
+    {
       "id": "history-2026-10-23",
       "date": "2026-10-23",
       "title": "新的官网",
