@@ -3,6 +3,34 @@
     {
       "id": "ban-demo-004",
       "playerId": "ws525252",
+      "bannedAt": "2026-12-29T12:13:07+08:00",
+      "unbanAt": null,
+      "status": "active",
+      "banTypes": [
+        "login_restriction",
+        "inventory_clear"
+      ],
+      "unbanType": null,
+      "reason": "与 tou523 同 IP 小号，追封ip",
+      "operator": "服务器"
+    },
+    {
+      "id": "ban-demo-005",
+      "playerId": "tou523",
+      "bannedAt": "2026-12-29T12:12:27+08:00",
+      "unbanAt": null,
+      "status": "active",
+      "banTypes": [
+        "login_restriction",
+        "inventory_clear"
+      ],
+      "unbanType": null,
+      "reason": "破坏服务器建筑，异常移动/传送/破坏方块记录。",
+      "operator": "Tank37135"
+    },
+    {
+      "id": "ban-demo-004",
+      "playerId": "ws525252",
       "bannedAt": "2026-12-27T13:54:17+08:00",
       "unbanAt": "2026-12-30T13:54:17+08:00",
       "status": "active",
